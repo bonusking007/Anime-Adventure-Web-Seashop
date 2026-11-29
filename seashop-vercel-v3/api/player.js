@@ -36,7 +36,7 @@ function cleanTeam(value) {
     const slot = unit?.slot;
     if (!label || !Number.isInteger(slot) || slot < 1 || slot > 6 || bySlot.has(slot)) continue;
     const traits = Array.isArray(unit.traits) ? unit.traits.slice(0, 4).map(name).filter(Boolean) : [];
-    bySlot.set(slot, { slot, name: label, level: amount(unit.level), traits });
+    bySlot.set(slot, { slot, id: name(unit.id) || null, name: label, level: amount(unit.level), traits });
   }
   return [...bySlot.values()].sort((a, b) => a.slot - b.slot);
 }

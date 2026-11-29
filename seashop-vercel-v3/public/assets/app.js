@@ -38,7 +38,8 @@ let tab = 'bag';
 /* ---------- images ---------- */
 const imageKey = value => String(value ?? '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 function gameImage(group, value) {
-  const path = globalThis.seashopGameImages?.[group]?.[imageKey(value)];
+  const entries = globalThis.seashopGameImages?.[group];
+  const path = entries?.['id:' + String(value ?? '')] || entries?.[imageKey(value)];
   return typeof path === 'string' ? '/assets/' + path : null;
 }
 
@@ -90,8 +91,10 @@ function portrait(unit, className) {
   const frame = el('div', className);
   frame.title = unit.name;
   frame.setAttribute('aria-label', unit.name);
-  const path = gameImage('units', unit.name);
-  frame.append(el('span', 'portrait-placeholder', 'ไม่มีภาพ'));
+  const candidate = gameImage('units', unit.id) || gameImage('units', unit.name);
+  const path = candidate?.includes('/artwork/units/') ? candidate : null;
+  frame.append(el('span', 'portrait-placeholder', 'รอภาพใหม่'));
+  if (!path) frame.title += ' · ยังไม่มีภาพเรนเดอร์ใหม่';
   if (path) {
     frame.classList.add('has-image');
     frame.append(localPicture(path, 'portrait-image', unit.name));
@@ -235,11 +238,12 @@ function renderBag(player) {
   byId('bag-items').replaceChildren(...shown.map(item => {
     const card = el('li', 'bag-item');
     card.title = item.name + ' · ×' + count(item.amount);
-    const path = gameImage('items', item.imageId) || gameImage('items', item.id) || gameImage('items', item.name);
+    const path = gameImage('items', item.id) || gameImage('items', item.imageId) || gameImage('items', item.name);
     const art = el('span', 'bag-art');
-    art.append(el('span', 'bag-placeholder', 'ไม่มีภาพ'));
+    art.append(el('span', 'bag-placeholder', 'รอภาพใหม่'));
     if (path) {
       art.classList.add('has-image');
+      if (['starfruitblue', 'starfruitgreen'].includes(imageKey(item.name))) art.classList.add('model-item');
       art.append(localPicture(path, 'bag-icon', item.name));
     }
     card.append(art,

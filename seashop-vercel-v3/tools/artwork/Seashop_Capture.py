@@ -1,0 +1,312 @@
+"""Capture only the marked artwork square; never save a full desktop screenshot."""
+import ctypes
+import json
+import os
+import re
+import shutil
+import time
+from pathlib import Path
+from PIL import Image, ImageChops, ImageGrab, ImageDraw
+
+COLORS = [(253, 17, 179), (14, 247, 173), (251, 103, 19), (122, 26, 247)]
+CATEGORIES = {"items", "units", "traits"}
+
+
+def clean_model_item(image):
+    rgb = image.convert("RGB")
+    backdrop = rgb.getpixel((0, 0))
+    diff = ImageChops.difference(rgb, Image.new("RGB", rgb.size, backdrop))
+    bands = diff.split()
+    distance = ImageChops.lighter(ImageChops.lighter(bands[0], bands[1]), bands[2])
+    mask = distance.point([255 if n <= 4 else 0 for n in range(256)])
+    for point in [(0, 0), (rgb.width-1, 0), (0, rgb.height-1), (rgb.width-1, rgb.height-1)]:
+        if mask.getpixel(point) == 255:
+            ImageDraw.floodfill(mask, point, 128, thresh=0)
+    alpha = mask.point([0 if n == 128 else 255 for n in range(256)])
+    bounds = alpha.getbbox()
+    if not bounds:
+        raise ValueError("Model render contains only background")
+    result = rgb.convert("RGBA")
+    result.putalpha(alpha)
+    result = result.crop(bounds)
+    edge = max(result.size)
+    padding = max(8, round(edge * .09))
+    canvas = Image.new("RGBA", (edge+padding*2, edge+padding*2))
+    canvas.paste(result, ((canvas.width-result.width)//2, (canvas.height-result.height)//2))
+    return canvas
+
+
+def key(value):
+    return re.sub(r"[^a-z0-9]", "", str(value).lower())
+
+
+def atomic_json(path, value):
+    temp = path.with_suffix(".tmp")
+    temp.write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
+    os.replace(temp, path)
+
+
+def locate_art(screen, expected):
+    rgb = screen.convert("RGB")
+    positions = []
+    for color in COLORS:
+        masks = [band.point([255 if abs(n - target) <= 5 else 0 for n in range(256)])
+                 for band, target in zip(rgb.split(), color)]
+        mask = ImageChops.multiply(ImageChops.multiply(masks[0], masks[1]), masks[2])
+        box = mask.getbbox()
+        if not box:
+            raise ValueError("Keep the Roblox artwork window fully visible; four corner markers must be unobstructed")
+        if 9 <= box[2] - box[0] <= 16 and 9 <= box[3] - box[1] <= 16:
+            positions.append([box])
+            continue
+        # Artwork may contain a marker color too. Find separate solid components.
+        region = mask.crop(box)
+        points = {(i % region.width + box[0], i // region.width + box[1])
+                  for i, value in enumerate(region.getdata()) if value}
+        candidates = []
+        while points:
+            start = points.pop()
+            stack, component = [start], [start]
+            while stack:
+                x, y = stack.pop()
+                for p in ((x-1,y),(x+1,y),(x,y-1),(x,y+1)):
+                    if p in points:
+                        points.remove(p)
+                        stack.append(p)
+                        component.append(p)
+            xs, ys = zip(*component)
+            bounds = (min(xs), min(ys), max(xs)+1, max(ys)+1)
+            w, h = bounds[2]-bounds[0], bounds[3]-bounds[1]
+            if 9 <= w <= 16 and 9 <= h <= 16 and len(component) >= w*h*.85:
+                candidates.append(bounds)
+        positions.append(candidates)
+    match = None
+    for tl in positions[0]:
+        for tr in positions[1]:
+            if abs(tl[1]-tr[1]) > 2 or abs(tr[0]-tl[2]-int(expected)) > 2:
+                continue
+            for bl in positions[2]:
+                if abs(tl[0]-bl[0]) > 2 or abs(bl[1]-tl[3]-int(expected)) > 2:
+                    continue
+                for br in positions[3]:
+                    if abs(tr[2]-br[2]) <= 2 and abs(bl[3]-br[3]) <= 2:
+                        match = tl, tr, bl, br
+    if match is None:
+        raise ValueError("Corner markers do not describe one unobstructed artwork square")
+    tl, tr, bl, br = match
+    bounds = (tl[2], tl[3], tr[0], bl[1])
+    width, height = bounds[2] - bounds[0], bounds[3] - bounds[1]
+    if abs(width - height) > 2 or abs(width - int(expected)) > 2 or width < 256:
+        raise ValueError(f"Unexpected capture size {width}x{height}; expected {expected}px. Use Windows display scaling 100% or relaunch helper after changing DPI")
+    return rgb.crop(bounds)
+
+
+def validate_job(job):
+    if job.get("format") != "SeashopCaptureJobV2" or job.get("category") not in CATEGORIES:
+        raise ValueError("Unsupported capture request")
+    if not isinstance(job.get("token"), str) or not job["token"]:
+        raise ValueError("Missing job token")
+    if not key(job.get("name", "")):
+        raise ValueError("Missing artwork name")
+    if not 256 <= int(job.get("pixels", 0)) <= 1024:
+        raise ValueError("Invalid artwork dimensions")
+    if job.get("filename") and not re.fullmatch(r"id_[A-Za-z0-9_-]{1,65}_[0-9a-f]{8}", job["filename"]):
+        raise ValueError("Invalid ID filename")
+
+
+def capture_job(folder, job, screenshot):
+    validate_job(job)
+    artwork = locate_art(screenshot, job["pixels"])
+    # Refuse blank renders. Low-complexity but valid models still contain several colors.
+    if len(artwork.getcolors(4) or []) == 1:
+        raise ValueError("Render is blank; image was not saved")
+    if job.get("kind") == "model_item":
+        artwork = clean_model_item(artwork)
+    path = folder / job["category"] / (job.get("filename") or key(job["name"]))
+    path = path.with_name(path.name + ".png")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = path.with_suffix(".pending.png")
+    artwork.save(temp, format="PNG")
+    with Image.open(temp) as check:
+        check.verify()
+    os.replace(temp, path)
+    return {"token": job["token"], "ok": True, "file": "Seashop_Targeted_Paths/PNG_Checked/" + job["category"] + "/" + path.name,
+            "width": artwork.width, "height": artwork.height}
+
+
+def apply_to_website(folder, project):
+    public = project / "public"
+    catalog_path = public / "assets" / "game-images.js"
+    if not catalog_path.is_file():
+        raise ValueError("Select the project folder containing public/assets/game-images.js")
+    manifest = json.loads((folder / "artwork_manifest.json").read_text(encoding="utf-8"))
+    if manifest.get("format") not in {"SeashopArtworkV2", "SeashopArtworkV3"}:
+        raise ValueError("No current export manifest found")
+    text = catalog_path.read_text(encoding="utf-8")
+    catalog = json.loads(text[text.index("{"):].strip().rstrip(";"))
+    valid = []
+    name_ids = {}
+    for record in manifest["records"]:
+        if record.get("category") in CATEGORIES:
+            name_ids.setdefault((record["category"], key(record["name"])), set()).add(str(record.get("id") or record["name"]))
+    for record in manifest["records"]:
+        if record.get("status") != "saved" or record.get("category") not in CATEGORIES:
+            continue
+        category, name = record["category"], key(record["name"])
+        filename = record.get("filename") or name
+        if Path(filename).name != filename or not re.fullmatch(r"[A-Za-z0-9_-]+", filename):
+            raise ValueError("Invalid manifest filename")
+        source = folder / category / (filename + ".png")
+        if not source.is_file():
+            # Older Windows exports use Traits instead of traits.
+            source = next((p for p in folder.rglob("*.png") if p.relative_to(folder).as_posix().casefold() == f"{category}/{filename}.png".casefold()), source)
+        if not source.is_file():
+            raise ValueError(f"Missing exported file: {source.name}")
+        with Image.open(source) as image:
+            image.verify()
+        valid.append((record, source, category, name, filename))
+    if not valid:
+        raise ValueError("No successfully exported PNGs to import")
+    backup = catalog_path.with_suffix(".js.before-artwork")
+    if not backup.exists():
+        shutil.copy2(catalog_path, backup)
+    aliases = {"senzubean": "spiritbean", "rerollstatall": "statcube", "gems": "gems", "summerpearls": "summerpearls"}
+    for (category, name), ids in name_ids.items():
+        if len(ids) > 1:
+            catalog.setdefault(category, {}).pop(name, None)
+    for record, source, category, name, filename in valid:
+        target = public / "assets" / "artwork" / category / (filename + ".png")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target = target.with_suffix(".webp")
+        with Image.open(source) as image:
+            image.save(target, format="WEBP", lossless=True, method=4)
+        path = "artwork/" + category + "/" + target.name
+        entries = catalog.setdefault(category, {})
+        if len(name_ids[(category, name)]) == 1:
+            entries[name] = path
+        if name in aliases and len(name_ids[(category, name)]) == 1:
+            entries[aliases[name]] = path
+        if record.get("id"):
+            entries["id:" + str(record["id"])] = path
+        if record.get("assetId"):
+            entries[str(record["assetId"])] = path
+    catalog_path.write_text("globalThis.seashopGameImages = " + json.dumps(catalog, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
+    index = public / "index.html"
+    html = index.read_text(encoding="utf-8")
+    html = re.sub(r'game-images\.js(?:\?v=[^"\s<>]+)?', "game-images.js?v=" + str(time.time_ns()), html)
+    index.write_text(html, encoding="utf-8")
+    (public / "assets" / "artwork-coverage.json").write_text(json.dumps({
+        "format": "SeashopCoverageV1", "counts": manifest.get("counts"),
+        "complete": manifest.get("complete", False),
+        "ambiguousNames": [{"category": c, "nameKey": n, "ids": sorted(ids)} for (c, n), ids in name_ids.items() if len(ids) > 1]
+    }, ensure_ascii=False, indent=2), encoding="utf-8")
+    return len(valid)
+
+
+def main():
+    if os.name == "nt":
+        try:
+            ctypes.windll.user32.SetProcessDpiAwarenessContext(ctypes.c_void_p(-4))
+        except Exception:
+            try:
+                ctypes.windll.shcore.SetProcessDpiAwareness(2)
+            except Exception:
+                pass
+    import tkinter as tk
+    from tkinter import filedialog, messagebox
+    app = tk.Tk()
+    app.title("SEASHOP / PNG capture helper")
+    app.geometry("570x300")
+    state = {"folder": None, "running": False, "last": None, "pending": None, "attempt": 0}
+    selected = tk.StringVar(value="Select the executor workspace folder")
+    status = tk.StringVar(value="Run the Lua exporter, then select its workspace here")
+    tk.Label(app, text="SEASHOP / Automatic PNG capture", font=("Arial", 14, "bold")).pack(pady=12)
+    tk.Label(app, textvariable=selected, wraplength=540).pack(pady=5)
+    tk.Label(app, textvariable=status, wraplength=540).pack(pady=8)
+
+    def choose():
+        path = filedialog.askdirectory(title="Choose executor workspace (contains Seashop_Targeted_Paths)")
+        if not path:
+            return
+        base = Path(path)
+        folder = base if base.name == "PNG_Checked" else base / "Seashop_Targeted_Paths" / "PNG_Checked"
+        if not folder.is_dir():
+            messagebox.showerror("Folder not found", "Run Seashop_PNG_Export.lua first, then select the executor workspace containing Seashop_Targeted_Paths")
+            return
+        state["folder"] = folder
+        selected.set(str(folder))
+
+    def start():
+        if not state["folder"]:
+            choose()
+        if not state["folder"]:
+            return
+        try:
+            old = json.loads((state["folder"] / "capture_request.json").read_text(encoding="utf-8"))
+            state["last"] = old.get("token")
+        except (OSError, ValueError):
+            pass
+        state["running"] = True
+        status.set("Ready. Switch to Roblox and click Save All. Keep the artwork square visible.")
+        app.iconify()
+
+    def stop():
+        state["running"] = False
+        status.set("Stopped. Click Start watcher to resume.")
+        if state["folder"]:
+            atomic_json(state["folder"] / "watcher_ready.json", {"time": 0})
+
+    def import_images():
+        if not state["folder"]:
+            return
+        path = filedialog.askdirectory(title="Choose website project root (contains public folder)")
+        if not path:
+            return
+        try:
+            n = apply_to_website(state["folder"], Path(path))
+            messagebox.showinfo("Imported", f"{n} PNGs imported. Upload this project to your existing repository. Keep the same Vercel Root Directory.")
+        except Exception as err:
+            messagebox.showerror("Import failed", str(err))
+
+    def tick():
+        if state["running"]:
+            folder = state["folder"]
+            try:
+                atomic_json(folder / "watcher_ready.json", {"time": int(time.time())})
+                request_path = folder / "capture_request.json"
+                if request_path.is_file():
+                    job = json.loads(request_path.read_text(encoding="utf-8"))
+                    if job.get("token") != state["last"]:
+                        if state["pending"] != job.get("token"):
+                            state["pending"] = job.get("token")
+                            state["attempt"] = 0
+                        state["attempt"] += 1
+                        try:
+                            result = capture_job(folder, job, ImageGrab.grab(all_screens=True))
+                        except Exception as err:
+                            status.set(str(err))
+                            if state["attempt"] < 25:
+                                app.after(400, tick)
+                                return
+                            result = {"token": job.get("token"), "ok": False, "error": str(err)}
+                        atomic_json(folder / "capture_reply.json", result)
+                        state["last"] = job.get("token")
+                        status.set(("Saved " if result["ok"] else "Failed ") + job.get("name", ""))
+            except (OSError, ValueError) as err:
+                status.set(str(err))
+        app.after(400, tick)
+
+    tk.Button(app, text="1. Select executor workspace", command=choose).pack(fill="x", padx=25, pady=3)
+    tk.Button(app, text="2. Start watcher", command=start).pack(fill="x", padx=25, pady=3)
+    tk.Button(app, text="Stop watcher", command=stop).pack(fill="x", padx=25, pady=3)
+    tk.Button(app, text="3. Apply saved PNGs to website", command=import_images).pack(fill="x", padx=25, pady=3)
+    def close():
+        stop()
+        app.destroy()
+    app.protocol("WM_DELETE_WINDOW", close)
+    tick()
+    app.mainloop()
+
+
+if __name__ == "__main__":
+    main()
