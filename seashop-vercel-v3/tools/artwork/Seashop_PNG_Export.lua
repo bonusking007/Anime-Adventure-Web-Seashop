@@ -236,6 +236,8 @@ restore.Size=UDim2.fromOffset(290,48);restore.Position=UDim2.fromOffset(12,12)
 restore.BackgroundColor3=Color3.fromRGB(20,28,36);restore.TextColor3=Color3.new(1,1,1);restore.TextSize=14
 restore.Text="Open Collection, scroll all rows / Finish";restore.Visible=false
 local session=Http:GenerateGUID(false)
+local linkCode=session:gsub("[^%w]",""):sub(1,8)
+local helperLink={state="idle",code=linkCode,expectedFolder=OUT}
 local rows, logs, report, angles = {}, {}, {}, {}
 pcall(function()
     local settings=Http:JSONDecode(readfile(OUT.."/render_angles.json"))
@@ -317,7 +319,7 @@ local function portraitFront(body,row)
     if forward.Magnitude<.1 then forward=Vector3.new(0,0,-1) end
     return forward.Unit
 end
-local EXPORTER_VERSION="3.5.0"
+local EXPORTER_VERSION="3.5.1"
 local RENDER_VERSION="3.4.0"
 local FAST={workers=4,preloadTimeout=8,preloadAttempts=2,directTimeout=6,checkpointSeconds=2}
 local speedAudit={workers=FAST.workers,directAssets=0,directFailures=0,reusedAssets=0,renderJobs=0,seconds=0}
@@ -337,7 +339,7 @@ local function cleanupStage()
     end
     if panel.Parent then panel.BackgroundTransparency=0;canvas.BackgroundTransparency=0;art.BackgroundTransparency=0 end
 end
-gui.Destroying:Connect(cleanupStage)
+gui.Destroying:Connect(function() cancel=true;closed=true;cleanupStage() end)
 local visualClasses={MeshPart=true,SpecialMesh=true,Decal=true,Texture=true,SurfaceAppearance=true,Shirt=true,Pants=true,ShirtGraphic=true,ParticleEmitter=true,Beam=true,Trail=true,ImageLabel=true,ImageButton=true}
 local function preloadVisuals(root,row)
     local key=visualKey(row) or root
@@ -827,7 +829,7 @@ local function scan()
             table.insert(list,row)
         end
         table.sort(list,function(a,b) return a.key<b.key end);rows=list
-        title.Text=string.format("SEASHOP Catalog v%s / %d IDs",EXPORTER_VERSION,#rows)
+        title.Text=string.format("SEASHOP v%s / %d IDs / Link %s",EXPORTER_VERSION,#rows,linkCode)
         status.Text=string.format("Catalog %d / Ready %d / Missing %d\nSave All exports available assets and records every ID",#rows,ready,missing)
         log(status.Text);index=1
     end)
@@ -860,7 +862,7 @@ local function catalogueReport()
         if entry.status=="require_failed" or entry.status=="parse_failed" or entry.status=="non_table" or entry.status=="root_missing" or entry.status=="definition_conflict" then counts.moduleErrors=counts.moduleErrors+1 end
     end
     local complete=counts.total>0 and counts.saved==counts.total and counts.snapshotOnly==0 and counts.moduleErrors==0
-    return {format="SeashopArtworkV3",exporterVersion=EXPORTER_VERSION,session=session,speed=speedAudit,
+    return {format="SeashopArtworkV3",exporterVersion=EXPORTER_VERSION,session=session,speed=speedAudit,helper=helperLink,
         scope="All definitions discovered in replicated Data; historical snapshot supplements unavailable definitions",
         counts=counts,complete=complete,provider=providerAudit,modules=moduleAudit,records=records}
 end
@@ -874,15 +876,47 @@ local function persist()
     writefile(OUT.."/missing.json",Http:JSONEncode(missing))
     return result
 end
+local function waitForHelper()
+    local began=os.clock()
+    local nextLog=0
+    while not cancel and not closed do
+        local nonce=session.."-"..Http:GenerateGUID(false)
+        local wrote,writeIssue=pcall(writefile,OUT.."/helper_probe.json",Http:JSONEncode({
+            format="SeashopHelperProbeV1",nonce=nonce,code=linkCode,version=EXPORTER_VERSION}))
+        assert(wrote,"Cannot write helper probe in "..OUT..": "..tostring(writeIssue))
+        local deadline=os.clock()+3
+        repeat
+            if cancel or closed then error("Stopped by user",0) end
+            local readOK,reply=pcall(function() return Http:JSONDecode(readfile(OUT.."/helper_reply.json")) end)
+            if readOK and type(reply)=="table" and reply.format=="SeashopHelperReplyV1" and reply.nonce==nonce and reply.code==linkCode and reply.active==true then
+                local wasWaiting=helperLink.state=="waiting"
+                helperLink.state="connected";helperLink.reason=nil
+                helperLink.folder=type(reply.folder)=="string" and reply.folder or nil
+                helperLink.version=type(reply.version)=="string" and reply.version or nil
+                if wasWaiting then log("Helper linked / Code "..linkCode.." / "..tostring(helperLink.folder)) end
+                return nonce
+            end
+            helperLink.state="waiting"
+            helperLink.reason=not readOK and "No reply in this executor workspace"
+                or (type(reply)=="table" and reply.active==false) and "Watcher stopped"
+                or "Waiting for this session's probe reply"
+            status.Text=string.format("WAITING FOR HELPER / Link %s / %ds\nStart watcher in the same workspace: %s",linkCode,math.floor(os.clock()-began),OUT)
+            if os.clock()>=nextLog then
+                log("Waiting for Helper / Code "..linkCode.." / "..helperLink.reason.." / "..OUT)
+                pcall(persist);nextLog=os.clock()+15
+            end
+            task.wait(.2)
+        until os.clock()>=deadline
+    end
+    error("Stopped by user",0)
+end
 local function capture(row)
-    local ready,reason=pcall(function() return Http:JSONDecode(readfile(OUT.."/watcher_ready.json")) end)
-    assert(ready and type(reason)=="table" and math.abs(os.time()-(tonumber(reason.time) or 0))<8,
-        "Open Seashop_Capture.py and select executor workspace, then start the watcher")
+    local linkNonce=waitForHelper()
     render(row)
     if cancel or closed then error("Stopped") end
     local job=session.."-"..Http:GenerateGUID(false)
     writefile(OUT.."/capture_request.json",Http:JSONEncode({format="SeashopCaptureJobV2",token=job,
-        id=row.id,filename=row.filename,name=row.name,category=row.category,pixels=SIDE,requestedAt=os.time(),
+        id=row.id,filename=row.filename,name=row.name,category=row.category,pixels=SIDE,requestedAt=os.time(),linkNonce=linkNonce,code=linkCode,
         kind=(not row.assetId and row.category=="items" and not row.portrait) and "model_item" or "portrait"}))
     local untilTime=os.clock()+30
     repeat
@@ -939,7 +973,7 @@ local function runPool(jobs,callback,progress)
 end
 local function saveAll()
     if busy or previewing or collecting or scanning then return end
-    busy=true;cancel=false
+    busy=true;cancel=false;helperLink.state="idle";helperLink.reason=nil
     task.spawn(function()
         local started=os.clock()
         local ok,issue=pcall(function()
@@ -950,6 +984,7 @@ local function saveAll()
             for _,row in ipairs(rows) do
                 if row.exportStatus~="saved" then
                     row.exportError=nil;row.warning=nil;row.preloadDone=nil;row.preloadOK=nil;row.preloadError=nil
+                    if row.available then row.exportStatus="pending" end
                     if not row.available then
                         row.exportStatus="missing";row.exportError="No image reference or matching model is available on this client"
                     elseif row.assetId and (row.crop[3] or 0)==0 and (row.crop[4] or 0)==0 then
@@ -961,6 +996,7 @@ local function saveAll()
             end
             local nextCheckpoint=os.clock()+FAST.checkpointSeconds
             local function checkpoint(force)
+                if closed then return end
                 if force or os.clock()>=nextCheckpoint then
                     speedAudit.seconds=math.floor(os.clock()-started)
                     persist();nextCheckpoint=os.clock()+FAST.checkpointSeconds
@@ -1051,16 +1087,17 @@ local function saveAll()
                     end
                 end)
                 cleanupStage()
-                if success then row.exportStatus=row.warning and "unverified" or "saved"
+                if cancel or closed then row.exportStatus="pending";row.exportError=nil
+                elseif success then row.exportStatus=row.warning and "unverified" or "saved"
                 else row.exportStatus="failed";row.exportError=tostring(problem) end
                 log(row.key.." "..row.exportStatus.." "..(row.exportError or row.exportFile or ""))
                 checkpoint(false)
-                if not success and tostring(problem):find("Open Seashop_Capture.py",1,true) then cancel=true end
             end
             while not preloadFinished do task.wait(.05) end
         end)
         if not ok then cancel=true;log(issue) end
         cleanupStage()
+        if closed then busy=false;return end
         for _,row in ipairs(rows) do row.preloadDone=nil;row.preloadOK=nil;row.preloadError=nil end
         speedAudit.seconds=math.floor(os.clock()-started)
         local reportOK,result=pcall(persist)
@@ -1095,7 +1132,7 @@ restore.Activated:Connect(function()
     task.spawn(function() task.wait(.2);show() end)
 end)
 save.Activated:Connect(saveAll)
-stop.Activated:Connect(function() cancel=true;cleanupStage() end)
+stop.Activated:Connect(function() cancel=true;helperLink.state="stopped";helperLink.reason="Stop button pressed";pcall(writefile,OUT.."/helper_probe.json",Http:JSONEncode({format="SeashopHelperProbeV1",nonce=session.."-stopped",code=linkCode,stopped=true}));log("Stop button pressed / Code "..linkCode);cleanupStage() end)
 copy.Activated:Connect(function()
     if type(setclipboard)=="function" then setclipboard(table.concat(logs,"\n"));copy.Text="Copied"
     else status.Text="Log: "..OUT.."/debug.txt" end

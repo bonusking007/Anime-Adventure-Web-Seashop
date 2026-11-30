@@ -292,6 +292,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .limited-badge,.shiny-badge{border-radius:4px;background:#0b1524e6;font-size:10px;font-weight:700;line-height:1.5;padding:0 3px;white-space:nowrap;text-shadow:0 1px 2px #000}
 .limited-badge{color:#ffe188}.shiny-badge{color:#e8ccff}
 .unit-quantity{position:absolute;right:5px;top:4px;z-index:4;font-size:12px;font-weight:800;font-style:italic;text-shadow:0 1px 3px #000}
-.unit-portrait .trait-stack{top:auto;bottom:34px;right:5px}
+.team-portrait .trait-stack{top:5px;right:5px;left:auto;grid-template-columns:22px;gap:4px;justify-items:end}
+.team-portrait .trait-stack.many-traits{grid-template-columns:repeat(2,22px)}
+.team-portrait .trait-badge{width:22px;height:22px;border-radius:6px;box-shadow:0 2px 6px #0009}
+.team-portrait .trait-icon{width:17px;height:17px}
+.team-portrait .unit-level{max-width:calc(100% - 36px);overflow:hidden;white-space:nowrap}
+.bag-art{inset:15px 7px 27px;display:grid;place-items:center}
+.bag-icon{position:absolute;inset:0;display:block;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
+.bag-art>.bag-placeholder{position:absolute;inset:0;display:grid;place-items:center}
+.bag-count{z-index:4;padding:1px 3px;border-radius:4px;background:#061018bf}
 .reward{position:relative;border-left:3px solid var(--rarity,#344956);padding-left:10px}.reward .card-flags{position:static;order:3;max-width:none}.reward .item-icon{border-bottom:2px solid var(--rarity,#344956)}
 @media(prefers-reduced-motion:reduce){:is(.team-portrait,.unit-portrait,.bag-item)[data-rarity=mythic]{animation:none;background-position:0 0,50% 0}}

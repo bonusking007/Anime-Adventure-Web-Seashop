@@ -10,7 +10,86 @@ from PIL import Image, ImageChops, ImageGrab, ImageDraw
 
 COLORS = [(253, 17, 179), (14, 247, 173), (251, 103, 19), (122, 26, 247)]
 CATEGORIES = {"items", "units", "traits"}
-VERSION = "3.5.0"
+VERSION = "3.6.0"
+
+
+def artwork_bounds(image, screenshot=False):
+    """Ignore isolated capture specks without dropping separate icon pieces."""
+    rgba = image.convert("RGBA")
+    mask = rgba.getchannel("A").point(lambda n: 255 if n > 24 else 0)
+    if screenshot:
+        rgb = rgba.convert("RGB")
+        channels = rgb.split()
+        visible = ImageChops.lighter(ImageChops.lighter(channels[0], channels[1]), channels[2])
+        mask = ImageChops.multiply(mask, visible.point(lambda n: 255 if n > 12 else 0))
+    small = mask.copy()
+    small.thumbnail((160, 160), Image.Resampling.NEAREST)
+    pixels = bytearray(small.tobytes())
+    width, height = small.size
+    components = []
+    for start in range(len(pixels)):
+        if not pixels[start]:
+            continue
+        pixels[start] = 0
+        queue = [start]
+        left = right = start % width
+        top = bottom = start // width
+        size = 0
+        while queue:
+            point = queue.pop()
+            x, y = point % width, point // width
+            size += 1
+            left, right, top, bottom = min(left, x), max(right, x), min(top, y), max(bottom, y)
+            for nx, ny in ((x-1,y), (x+1,y), (x,y-1), (x,y+1)):
+                if 0 <= nx < width and 0 <= ny < height:
+                    index = ny * width + nx
+                    if pixels[index]:
+                        pixels[index] = 0
+                        queue.append(index)
+        components.append((size, left, top, right+1, bottom+1))
+    if not components:
+        raise ValueError("Artwork has no visible content")
+    cutoff = max(3, max(c[0] for c in components) * .015)
+    kept = [c for c in components if c[0] >= cutoff]
+    sx, sy = rgba.width / width, rgba.height / height
+    return (max(0, int(min(c[1] for c in kept) * sx)-2),
+            max(0, int(min(c[2] for c in kept) * sy)-2),
+            min(rgba.width, int(max(c[3] for c in kept) * sx)+2),
+            min(rgba.height, int(max(c[4] for c in kept) * sy)+2))
+
+
+def prepare_artwork(image, category, record):
+    screenshot = record.get("renderMode") in {"world_stage", "viewport"}
+    bounds = artwork_bounds(image, screenshot)
+    rgba = image.convert("RGBA")
+    gamma = 1.0
+    if category == "units":
+        # Original captures stay intact; a separate display copy frames the upper body.
+        if screenshot:
+            left, top, right, bottom = bounds
+            body_height = bottom - top
+            side = min(rgba.width, max(body_height * .78, (right-left) * .78))
+            cx = rgba.width / 2
+            y = max(0, top - body_height * .04)
+            bounds = (max(0, round(cx-side/2)), round(y), min(rgba.width, round(cx+side/2)), min(rgba.height, round(y+side)))
+            rgba = rgba.crop(bounds)
+            if record.get("renderMode") == "world_stage":
+                gamma = .72
+                lut = [round(255 * (n/255) ** gamma) for n in range(256)]
+                rgba = Image.merge("RGBA", tuple(c.point(lut) for c in rgba.split()[:3]) + (rgba.getchannel("A"),))
+        else:
+            rgba = rgba.crop(bounds)
+        scale = 512 / max(rgba.size)
+        rgba = rgba.resize((max(1, round(rgba.width*scale)), max(1, round(rgba.height*scale))), Image.Resampling.LANCZOS)
+        canvas = Image.new("RGBA", (512, 512), (0, 0, 0, 255) if screenshot else (0, 0, 0, 0))
+        canvas.paste(rgba, ((512-rgba.width)//2, 0), rgba)
+    else:
+        rgba = rgba.crop(bounds)
+        scale = 450 / max(rgba.size)
+        rgba = rgba.resize((max(1, round(rgba.width*scale)), max(1, round(rgba.height*scale))), Image.Resampling.LANCZOS)
+        canvas = Image.new("RGBA", (512, 512))
+        canvas.paste(rgba, ((512-rgba.width)//2, (512-rgba.height)//2))
+    return canvas, {"bounds": list(bounds), "gamma": gamma, "displaySize": [512, 512]}
 
 
 def resolve_capture_folder(path):
@@ -43,6 +122,29 @@ def last_completed_token(folder):
         return reply.get("token") if isinstance(reply, dict) else None
     except (OSError, ValueError):
         return None
+
+
+def answer_helper_probe(folder, active=True):
+    try:
+        probe = json.loads((folder / "helper_probe.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(probe, dict) or probe.get("format") != "SeashopHelperProbeV1":
+        return None
+    nonce, code = probe.get("nonce"), probe.get("code")
+    if not isinstance(nonce, str) or not 1 <= len(nonce) <= 160:
+        return None
+    if not isinstance(code, str) or not re.fullmatch(r"[A-Za-z0-9]{8}", code):
+        return None
+    reply = {"format": "SeashopHelperReplyV1", "nonce": nonce, "code": code,
+             "active": active and probe.get("stopped") is not True, "version": VERSION, "folder": str(folder.resolve())}
+    try:
+        old = json.loads((folder / "helper_reply.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        old = None
+    if old != reply:
+        atomic_json(folder / "helper_reply.json", reply)
+    return reply
 
 
 def update_metadata(public, records):
@@ -260,6 +362,8 @@ def apply_to_website(folder, project):
     if not backup.exists():
         shutil.copy2(catalog_path, backup)
     aliases = {"senzubean": "spiritbean", "rerollstatall": "statcube", "gems": "gems", "summerpearls": "summerpearls"}
+    review_path = project / "tools" / "artwork" / "artwork-review.json"
+    review = json.loads(review_path.read_text(encoding="utf-8")) if review_path.is_file() else {}
     for (category, name), ids in name_ids.items():
         if len(ids) > 1:
             catalog.setdefault(category, {}).pop(name, None)
@@ -268,8 +372,14 @@ def apply_to_website(folder, project):
         target.parent.mkdir(parents=True, exist_ok=True)
         target = target.with_suffix(".webp")
         with Image.open(source) as image:
-            image.save(target, format="WEBP", lossless=True, method=4)
+            prepared, _ = prepare_artwork(image, category, record)
+            prepared.save(target, format="WEBP", lossless=True, method=4)
         path = "artwork/" + category + "/" + target.name
+        preferred = review.get("preferredUnits", {}).get(str(record.get("id"))) if category == "units" else None
+        if (preferred and record.get("renderVersion") == review.get("renderVersion")
+                and preferred.startswith(("wiki/units/", "artwork/units/")) and ".." not in Path(preferred).parts
+                and (public / "assets" / preferred).is_file()):
+            path = preferred
         entries = catalog.setdefault(category, {})
         if len(name_ids[(category, name)]) == 1:
             entries[name] = path
@@ -308,13 +418,15 @@ def main():
     from tkinter import filedialog, messagebox
     app = tk.Tk()
     app.title("SEASHOP / PNG capture helper v" + VERSION)
-    app.geometry("620x350")
+    app.geometry("660x390")
     state = {"folder": None, "running": False, "last": None, "pending": None, "attempt": 0,
-             "bounds": None, "heartbeat": 0}
+             "bounds": None, "heartbeat": 0, "link": None}
     selected = tk.StringVar(value="Select the executor workspace folder")
     status = tk.StringVar(value="Select your executor workspace or Seashop_Targeted_Paths / PNG_Checked. You can start the watcher at any time.")
+    connection = tk.StringVar(value="Lua link: waiting for a connection code")
     tk.Label(app, text="SEASHOP / Automatic PNG capture", font=("Arial", 14, "bold")).pack(pady=12)
     tk.Label(app, textvariable=selected, wraplength=540).pack(pady=5)
+    tk.Label(app, textvariable=connection, wraplength=600, fg="#145c66").pack(pady=5)
     tk.Label(app, textvariable=status, wraplength=540).pack(pady=8)
 
     def choose():
@@ -333,6 +445,8 @@ def main():
         state["last"] = None
         state["pending"] = None
         state["heartbeat"] = 0
+        state["link"] = None
+        connection.set("Lua link: waiting. Compare the code with the Roblox window.")
         selected.set(str(folder))
         status.set("Folder selected. Start watcher to wait for capture jobs here.")
 
@@ -351,14 +465,17 @@ def main():
             messagebox.showerror("Cannot write to selected folder", str(err))
             return
         state["running"] = True
+        connection.set("Lua link: waiting. If Roblox is waiting too, select its actual executor workspace.")
         status.set("Watching this folder. Waiting for capture jobs; click Save All in Roblox when ready. Keep the artwork square visible.")
 
     def stop():
         state["running"] = False
+        connection.set("Lua link: watcher stopped")
         status.set("Stopped. Click Start watcher to resume.")
         if state["folder"]:
             try:
                 atomic_json(state["folder"] / "watcher_ready.json", {"time": 0, "version": VERSION})
+                answer_helper_probe(state["folder"], active=False)
             except OSError as err:
                 status.set(str(err))
 
@@ -380,8 +497,12 @@ def main():
         if state["running"]:
             folder = state["folder"]
             try:
+                link = answer_helper_probe(folder)
+                if link:
+                    state["link"] = link["code"]
+                    connection.set("Lua link code: " + link["code"] + " / reply sent. Match this with Roblox.")
                 if time.monotonic() >= state["heartbeat"]:
-                    atomic_json(folder / "watcher_ready.json", {"time": int(time.time())})
+                    atomic_json(folder / "watcher_ready.json", {"time": int(time.time()), "version": VERSION})
                     state["heartbeat"] = time.monotonic() + 1
                 request_path = folder / "capture_request.json"
                 if request_path.is_file():
@@ -389,7 +510,10 @@ def main():
                     if not isinstance(job, dict) or not isinstance(job.get("token"), str) or not job["token"]:
                         raise ValueError("Invalid capture request; waiting for a valid job")
                     requested_at = job.get("requestedAt")
-                    if isinstance(requested_at, (int, float)) and time.time() - requested_at > 35 and job["token"] != state["last"]:
+                    if job.get("linkNonce") is not None and (not link or not link["active"] or job["linkNonce"] != link["nonce"] or job.get("code") != link["code"]) and job["token"] != state["last"]:
+                        atomic_json(folder / "capture_reply.json", {"token": job["token"], "ok": False, "error": "Capture request belongs to an old or different Lua connection; retry Save All"})
+                        state["last"] = job["token"]
+                    if job.get("linkNonce") is None and isinstance(requested_at, (int, float)) and time.time() - requested_at > 35 and job["token"] != state["last"]:
                         atomic_json(folder / "capture_reply.json", {"token": job["token"], "ok": False, "error": "Capture request expired; retry Save All"})
                         state["last"] = job["token"]
                     if job.get("token") != state["last"]:

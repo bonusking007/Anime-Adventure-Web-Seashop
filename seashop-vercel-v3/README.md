@@ -1,6 +1,7 @@
-# Current version: Seashop v3.5.0
+# Current version: Seashop v3.6.0
 
-Helper folder selection and rarity-card update: see UPDATE-README.txt.
+Imported artwork, consistent icon sizing, portrait framing and team-only traits: see UPDATE-README.txt.
+This release already includes the supplied PNG_Checked(2).rar artwork. No manual Apply or Lua rerun is needed for this website update.
 Keep your existing BaseUrl and TrackerKey when updating seashop-tracker.lua.
 
 # Seashop Anime Adventures Tracker v3

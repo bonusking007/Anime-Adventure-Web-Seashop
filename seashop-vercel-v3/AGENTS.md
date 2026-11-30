@@ -10,6 +10,11 @@ This project tracks Anime Adventures. Preserve its existing API, real account va
 - Do not claim that all images exist or that live Roblox rendering was tested unless verified. Check every locally referenced asset, image fallbacks, mobile overflow, and existing tracker/API behavior.
 - Update version labels and cache query values together. Root Directory remains `seashop-vercel-v3`.
 
-- The capture helper must open and watch before Lua starts. Accept executor workspace, Seashop_Targeted_Paths, and PNG_Checked without nesting the export path twice; create the capture folder if needed. Never discard a pending unacknowledged Lua job when starting the watcher.
+- The capture helper must allow either start order; Lua waits for the helper only when a capture is needed. Accept executor workspace, Seashop_Targeted_Paths, and PNG_Checked without nesting the export path twice; create the capture folder if needed. Never discard a pending unacknowledged Lua job when starting the watcher.
 - Item and unit rarity are separate from trait rarity. Apply Rare blue, Epic purple, Legendary gold, Mythic animated rainbow, Secret red, and Exclusive pink. Honor reduced motion. Show Limited and Shiny only from known definition/instance metadata.
 - Preserve rarity and Limited through Tracker, API, export manifests, Apply, and the browser. Live values (including explicit limited=false) override historical metadata; unknown metadata stays neutral. Do not interpret definition.shiny=true as ownership of a shiny unit.
+
+- Use session nonce challenge/reply for the Lua/helper connection, not wall-clock heartbeat age. Show matching 8-character link codes in Lua and Python. Missing/stopped helpers wait and resume; only explicit cancellation shows STOPPED. Closing/replacing the Lua UI must cancel its old workers and prevent stale report writes.
+
+- Keep all imported artwork and artwork-import-report.json in every future release ZIP. Assets are bundled with this project; users do not need to re-import after a website update. Normalize new artwork with prepare_artwork from the helper, preserving aspect ratios and rejecting isolated capture specks. Preserve artwork-review.json preferences for the same render version.
+- Show trait badges only on equipped team cards, pinned to the upper-right; inventory unit cards retain quantity and no trait overlay. Do not apply a global CSS brightness filter to every portrait.

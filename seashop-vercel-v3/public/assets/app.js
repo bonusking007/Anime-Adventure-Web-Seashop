@@ -50,6 +50,7 @@ function gameImages(group, values) {
       // New verified captures win; Wiki fills gaps without reusing bad old crops.
       const captured = catalog[key];
       if (typeof captured === 'string' && captured.startsWith('artwork/')) capturedCandidates.push('/assets/' + captured);
+      if (typeof captured === 'string' && captured.startsWith('wiki/')) wikiCandidates.push('/assets/' + captured);
       if (typeof wiki[key] === 'string') wikiCandidates.push('/assets/' + wiki[key]);
       if (group !== 'units' && typeof captured === 'string') legacyCandidates.push('/assets/' + captured);
     }
@@ -133,6 +134,7 @@ function traitInfo(value) {
 
 function traitStack(traits) {
   const stack = el('span', 'trait-stack');
+  if (traits.length > 2) stack.classList.add('many-traits');
   for (const value of (Array.isArray(traits) ? traits : []).slice(0, 4)) {
     const trait = traitInfo(value);
     const path = gameImage('traits', trait.id);
@@ -195,7 +197,7 @@ function portrait(unit, className) {
   decorateCard(frame, 'units', unit);
   if (className === 'unit-portrait') frame.append(el('span', 'unit-quantity', '×1'));
   frame.append(el('span', 'portrait-topshade'));
-  if (unit.traits?.length) frame.append(traitStack(unit.traits));
+  if (className === 'team-portrait' && unit.traits?.length) frame.append(traitStack(unit.traits));
   if (unit.level != null) frame.append(el('span', 'unit-level', 'Lv.' + count(unit.level)));
   frame.append(el('span', 'portrait-name', unit.name));
   return frame;
@@ -219,6 +221,12 @@ const sample = () => {
       { name: 'Gems', amount: 12345, id: 'gems' }, { name: 'Gold', amount: 67890, id: 'gold' },
       { name: 'Summer Pearls', amount: 120, id: 'summerpearls' }, { name: 'Candies', amount: 45, id: 'candies' },
       { name: 'Star Remnant (Limited)', amount: 5, id: 'star_remnant_limited' },
+      { name: 'Star Fruit', amount: 7, id: 'StarFruit' },
+      { name: 'Star Fruit (Blue)', amount: 1, id: 'StarFruitBlue' },
+      { name: 'Star Fruit (Green)', amount: 2, id: 'StarFruitGreen' },
+      { name: 'Dungeon Run Key', amount: 5, id: 'dungeon_key' },
+      { name: 'Stat Cube', amount: 1, id: 'reroll_stat_all' },
+      { name: 'Spirit Bean', amount: 12, id: 'senzu_bean' },
     ],
     inventoryUpdatedAt: now,
     units: [
@@ -342,13 +350,12 @@ function renderBag(player) {
     const card = el('li', 'bag-item');
     card.title = item.name + ' · ×' + count(item.amount);
     decorateCard(card, 'items', item);
-    const path = gameImage('items', item.id) || gameImage('items', item.imageId) || gameImage('items', item.name);
+    const paths = gameImages('items', [item.id, item.imageId, item.name]);
     const art = el('span', 'bag-art');
     art.append(el('span', 'bag-placeholder', 'ยังไม่มีรูป'));
-    if (path) {
+    if (paths.length) {
       art.classList.add('has-image');
-      if (['starfruitblue', 'starfruitgreen'].includes(imageKey(item.name))) art.classList.add('model-item');
-      art.append(localPicture(path, 'bag-icon', item.name));
+      art.append(localPicture(paths, 'bag-icon', item.name));
     }
     card.append(art,
       el('span', 'bag-name', item.name), el('strong', 'bag-count', '×' + count(item.amount)));

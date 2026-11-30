@@ -1,4 +1,4 @@
-# SEASHOP v3.5.0
+# SEASHOP v3.5.1
 
 Helper เลือก workspace / Seashop_Targeted_Paths / PNG_Checked ได้ และเปิดรอก่อน Lua ได้
 แก้การข้ามงาน Lua ที่ส่งค้างไว้ตอน Start watcher
@@ -11,3 +11,5 @@ Tracker, API, export manifest และ Apply ส่งต่อ metadata เด
 
 ดูวิธีอัปเดตใน UPDATE-README.txt
 ยังไม่ได้ deploy เว็บจริง และยังไม่ได้ทดสอบการเรนเดอร์ใน Roblox จริง
+
+เพิ่ม session nonce handshake และรอ Helper ต่อได้ ดู UPDATE-README.txt

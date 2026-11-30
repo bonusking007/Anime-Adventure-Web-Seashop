@@ -11,3 +11,5 @@ Game characters and original assets belong to their respective rights holders, i
 The small wave, bag, swords, and gift SVG icons were drawn for this interface. Resource icons and six existing unit captures came from the supplied project. RollinShop imagery and branding were not imported.
 
 Some Wiki units have no image or a cyan dummy. Those are deliberately excluded. Base units and evolved forms are not substituted for one another. New game captures take priority over fallback art.
+
+Version 3.6.0 adds the supplied PNG_Checked(2).rar export (461 saved assets plus 8 reviewed static unit poses). Display copies were cropped, proportionally scaled and, for world-stage unit captures, given a gamma adjustment. Selected exact-name Wiki images or existing verified captures are preferred over visibly defective captures. Source attribution remains in wiki-sources.json; decisions are in artwork-import-report.json.

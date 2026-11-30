@@ -1,3 +1,27 @@
+Helper v3.6.0 / Lua exporter v3.5.1
+เมื่อ Apply ภาพใหม่ โปรแกรมจัดขอบและขนาดให้อัตโนมัติ และเก็บตัวเลือกภาพเดิมที่ตรวจแล้วสำหรับเรนเดอร์รุ่นเดียวกัน
+เว็บ v3.6.0 รวมภาพชุดที่ส่งมาแล้ว ไม่ต้อง Apply หรือรัน Lua ใหม่เพื่ออัปเดตเว็บครั้งนี้
+
+SEASHOP v3.5.1 — แก้หยุดหลังเซฟไอคอน 49 รูป
+
+อัปเดตทั้งสองไฟล์จาก ZIP นี้: Seashop_PNG_Export.lua และ Seashop_Capture.py
+ปิดหน้าต่าง Lua/Helper เก่า แล้วเปิด Run_Capture.cmd ชุดใหม่และรัน Lua ชุดใหม่
+ลำดับเปิดไม่บังคับ
+กด Save All Fast ใน Lua; ถ้ายังไม่เจอ Helper จะขึ้น WAITING FOR HELPER และรอทำต่อ
+ใน Helper เลือก workspace จริงของ executor แล้วกด Start watcher
+รหัส Link 8 ตัวใน Lua ต้องตรงกับ Lua link code ที่ Helper แสดง
+ถ้า Helper ไม่แสดงรหัสเดียวกัน ยังอ่านไฟล์คนละโฟลเดอร์ ให้เลือก workspace / Seashop_Targeted_Paths / PNG_Checked ที่ Lua เขียนไฟล์จริง
+
+ไม่ใช้การเช็กนาฬิกาห่างกันไม่เกิน 8 วินาทีอีกแล้ว
+ใช้ไฟล์ helper_probe.json / helper_reply.json ทดสอบการอ่านเขียนโฟลเดอร์เดียวกันด้วยรหัสประจำรอบ
+ไฟล์ที่เซฟแล้วและตรวจผ่านจะใช้ต่อได้ ไม่ต้องลบทิ้ง
+การรอ Helper ไม่เพิ่ม Failed และไม่เปลี่ยนรายการที่ยังไม่ได้ทำเป็น Failed
+กด Stop เพื่อยกเลิกการรอได้
+
+StarFruit visual preload failed เป็นปัญหาโหลด asset แยกจากการเชื่อม Helper; รุ่นนี้ไม่ได้รับรองว่ารูป StarFruit จะโหลดได้แล้ว
+ยังไม่ได้ทดสอบบนเครื่อง Windows/Roblox ของคุณจริง
+
+----- รายละเอียดรุ่นก่อนหน้า -----
 SEASHOP Capture helper v3.5.0
 
 ปิด Helper เก่าแล้วเปิด Run_Capture.cmd ใหม่ หัวหน้าต่างต้องแสดง v3.5.0
