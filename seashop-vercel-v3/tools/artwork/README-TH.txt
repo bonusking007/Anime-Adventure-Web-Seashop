@@ -1,72 +1,56 @@
-SEASHOP v3.2.0 / Full Data catalogue exporter
+SEASHOP v3.3.0 — ส่งออกแบบ Fast + ทำต่อจากภาพที่ตรวจผ่านแล้ว
 
-รอบนี้เริ่มจากแค็ตตาล็อก Data ของเกม ไม่ใช่ของในบัญชีผู้เล่น และไม่มี whitelist จำกัดเพียงไม่กี่ Item
+เริ่มใช้งาน
+1. Stop/Close สคริปต์เก่า และปิด helper เก่า
+2. รัน Seashop_PNG_Export.lua ชุดนี้ใน executor แล้วรอ Scan จบ
+3. เปิด Run_Capture.cmd เลือก workspace ของ executor แล้ว Start watcher
+4. กลับเข้า Roblox กด Save All Fast เปิดกรอบภาพให้เห็นครบทั้งสี่มุม
+5. เสร็จแล้วกลับ helper กด Apply saved PNGs to website
+6. เลือกโฟลเดอร์ seashop-vercel-v3 ที่มี public/assets/game-images.js
+7. Commit และ Push เว็บตามเดิม Root Directory ยังคง seashop-vercel-v3
 
-ไฟล์และ Root
-- ใช้ชื่อ Seashop_PNG_Export.lua เดิม
-- output เดิม: executor workspace/Seashop_Targeted_Paths/PNG_Checked
-- Root เว็บไซต์ยังเป็น seashop-vercel-v3
-- เครื่องมืออยู่ tools/artwork ภายในโปรเจกต์เว็บ
+ส่วนที่เร็วขึ้น
+- โหลด original pixels พร้อมกันไม่เกิน 4 งาน และรวมงานที่ใช้ asset เดียวกัน
+- ถ้า EditableImage ใช้ไม่ได้หลายครั้ง จะเปลี่ยนไปใช้ capture แทนการรอซ้ำทุก ID
+- รูปไอคอนเดียวกันที่ต้อง capture จะถ่ายครั้งเดียวแล้วคัดลอกตามชื่อ ID
+- เตรียม visual assets พร้อมกันไม่เกิน 4 งาน; ถ่ายหน้าจอทีละภาพ
+- ตรวจสถานะ Success ของ asset ทุกตัวก่อนอนุญาตให้ capture
+- จำกัด preload สองรอบ รอบละ 8 วินาที; ถ้าไม่พร้อมจะ Failed ไม่บันทึกภาพขาดเป็นสำเร็จ
+- ยกเลิก worker ที่ timeout เพื่อลดงานค้าง
+- เขียนรายงานเป็นช่วงประมาณ 2 วินาทีและเมื่อจบ แทนการเขียนทั้งชุดทุกภาพ
+- helper จำตำแหน่งกรอบ แต่ตรวจ marker ทั้งสี่ก่อนถ่ายทุกครั้ง
+- ลดช่วงตรวจคำขอจาก 400ms เป็น 60ms และใช้ PNG lossless ที่บีบอัดเบาลง
+- แสดงเวลาที่ใช้และ ETA ของคิวเรนเดอร์ ไม่รวม Missing ในคิวถ่ายภาพ
 
-วิธีใช้
-1. เปิด Roblox หน้าต่างใหญ่ แล้วรัน Seashop_PNG_Export.lua ชุดนี้
-2. รอ Reading game Data จบ ดู Catalog / Ready / Missing
-3. เปิด Run_Capture.cmd เลือก executor workspace แล้ว Start watcher
-4. กลับเกม กด Save All ครั้งเดียว ส่งออกทุก ID ที่มีภาพหรือโมเดลให้ใช้งาน
-5. รอรายงาน Saved / Missing / Failed / Unverified / Pending
-   กด Stop ได้ รันใหม่แล้ว Save All จะข้ามไฟล์ที่ตรวจว่าเซฟสำเร็จไว้แล้ว
-6. Apply saved PNGs to website เลือกโฟลเดอร์ที่ข้างในมี public, api, vercel.json
-7. อัปโหลดไฟล์เว็บทับโปรเจกต์เดิมแล้ว Commit / Push ตามเดิม
+ไฟล์เก่า
+- ไม่ต้องลบ PNG เดิม
+- ภาพ Saved ที่ตรวจผ่าน renderer 3.2.2 ทำต่อได้ ไม่ต้องเริ่มใหม่
+- ภาพจาก renderer ก่อน 3.2.2 ต้องตรวจ/ส่งออกใหม่ เพราะรุ่นนั้นอาจเซฟภาพขาด
+- การปรับ Turn 180 ทำให้รูปนั้นถูกส่งออกใหม่ ไม่ข้ามจาก cache มุมเก่า
+- Apply ใช้เฉพาะ status saved จากรายงานปัจจุบัน ไม่หยิบไฟล์เก่าที่ตกค้างมาเอง
 
-แหล่งข้อมูล
-- อ่าน ModuleScript ทุกตัวใต้ ReplicatedStorage.src.Data.Items และ Units
-- อ่าน Traits, ข้อมูล Skins และ GhostLegacyUnits เมื่อมี
-- อ่านทีละโมดูล มี timeout และรายงาน require_failed / parse_failed แทนหยุดเงียบ
-- ใช้ Image ID ใน definition เมื่อมี เลือกเฉพาะฟิลด์ภาพ ไม่เอาตัวเลขราคา/จำนวนเป็น Asset ID
-- Item ใช้โมเดลตรง ID หรือ explicit model key ใต้ packages.assets.ItemModels
-- Unit ตรวจหาโมเดลชื่อตรง ID / character_model ใน ReplicatedStorage และต้องมี Head + Torso + Root
-- อ่านโมเดลที่โหลดไว้ใน PlayerGui และ _FX_CACHE เพิ่มได้ แต่ไม่ใช้ภาพแคปการ์ดเป็นต้นภาพ
-- ชื่อซ้ำจะไม่เลือกโมเดลจากชื่อแบบเดา หากไม่มี ID ที่แยกได้จะรายงาน Missing
-- สกินใช้ ID สกินที่ระบุจริง ไม่แทนด้วยโมเดลตัวปกติที่สี/ชุดไม่ตรง
+ข้อจำกัด
+- จำนวน Catalog คือจำนวน ID ไม่ใช่จำนวนภาพพร้อมดาวน์โหลด
+- Ready คือมี image/model ให้ลองส่งออก ไม่ได้ยืนยันว่าโหลด asset สำเร็จแล้ว
+- Missing คือยังไม่มี asset บน client รายการนั้นถูกข้ามทันทีและคงไว้ในรายงาน
+- ไม่สามารถรับรอง 1,859 ภาพใน 5 นาที เวลาใช้จริงขึ้นกับโมเดล/FX/เครือข่าย/หน้าจอ
+- ไม่ลดความละเอียดหรือข้ามการตรวจโหลดเพื่อให้ตัวเลขดูเสร็จเร็วขึ้น
+- FX/PBR/Neon/Glass ใช้ฉาก Workspace เฉพาะ client และคืนกล้องหลังจบ/Stop/Close
+- ส่วนประกอบที่เกมสร้างเพิ่มผ่าน setup script ยังต้องตรวจแยก ไม่เดาหรือเรียกเมธอดที่ไม่ทราบอาร์กิวเมนต์
+- Unverified / Failed / Missing ไม่ถูก Apply อัตโนมัติ
+- Stop แล้วเริ่มใหม่จะลองรายการที่ยังไม่สำเร็จได้
 
-ข้อมูลสำรองจากไฟล์เกมที่ส่งมา
-- อ่านโครงสร้าง Lua ของโมดูล Items/Units ด้วย parser สำเร็จ ไม่มี parse error
-- พบ Item 551 ID และ Unit 1,201 ID = 1,752 definitions
-- รายการอยู่ catalog_snapshot.json และฝังใน Lua แล้ว ไม่ต้องคัดลอก JSON เข้า executor เอง
-- นี่คือ snapshot จาก dump ที่ได้รับ ไม่ใช่หลักฐานว่าเกมเวอร์ชันปัจจุบันมีเท่านี้เสมอ
-- เวลาใช้งานจริงจะอ่าน live Data เพิ่ม/แทนข้อมูลเก่า และระบุ provenance ทุกรายการ
-- รายการที่มีเฉพาะใน snapshot ทำให้ผลรวมเป็น INCOMPLETE เสมอ ไม่อ้างว่าตรวจ current Data ครบแล้ว
+รายงานเดิม: Seashop_Targeted_Paths/PNG_Checked/
+coverage.json, missing.json, artwork_manifest.json, provider_report.json, debug.txt
+speed ใน coverage มี workers, directAssets, directFailures, reusedAssets, renderJobs, seconds
 
-ข้อจำกัดที่รายงานจริง
-- Data มีรายการได้ แม้ client ไม่มีโมเดลของรายการนั้น
-- dump ที่ได้รับมีโมเดล Unit ไม่ครบ การอ่านรายชื่อครบไม่ได้ทำให้มีโมเดลครบ
-- เครื่องมือนี้ไม่สร้างโมเดล/รูปที่หายไป ไม่เรียก remote ที่ยังไม่ทราบการทำงานเพื่อเสกโมเดล
-- หากโมเดลอยู่เฉพาะเซิร์ฟเวอร์ หรือ loader ของเกมยังไม่ส่งให้ client จะอยู่ใน missing.json พร้อม ID
-- ปุ่ม Collect loaded models เป็นทางเสริมสำหรับโมเดลที่เกมโหลดเพิ่ม ไม่ใช่ขอบเขตหลักของแค็ตตาล็อก
-- ภาพที่ preload texture ไม่เสร็จอาจเซฟไฟล์ไว้ได้ แต่จะนับ Unverified และไม่นำเข้าเว็บอัตโนมัติ
+เว็บ v3.3.0 (อยู่ใน seashop-vercel-v3.zip)
+- สี trait ตาม rarity: Rare ฟ้า / Epic ม่วง / Legendary ทอง / Mythic rainbow
+- Superior/Range/Nimble tier III ใช้ Epic ตาม Data.Traits
+- รองรับชื่อเก่า, trait object, tier และ rarity ที่ Tracker อ่านจากเกม
+- ต้องใช้ seashop-tracker.lua รุ่นใหม่และอัปเดต API/เว็บด้วย จึงส่ง tier จริงได้
+- ใช้ TrackerKey เดิมของคุณเองในสคริปต์ฝั่งเครื่อง ไม่ใส่คีย์จริงลง GitHub
+- เลขเว็บ v3.3.0 เห็นได้ด้านบนและท้ายหน้า
 
-รายงาน (อยู่ PNG_Checked)
-- artwork_manifest.json: ทุก ID, ชื่อ, category, definitionPath, sourcePath, assetId, status, error, file
-- coverage.json: ข้อมูลเดียวกันพร้อมยอดรวมและผล complete
-- missing.json: รายการที่ยังไม่เป็น saved รวม missing, failed, pending, unverified
-- debug.txt: เหตุการณ์และข้อผิดพลาด
-- COMPLETE ขึ้นเมื่อทุก ID มีภาพ saved, ไม่มี snapshot-only และไม่มี module error เท่านั้น
-- แม้ COMPLETE ก็หมายถึง definitions ที่เครื่องมือนี้ค้นพบใน Data ที่เข้าถึงได้ ไม่ยืนยันทรัพยากรที่ไม่เคย replicate จากเซิร์ฟเวอร์
-
-การจับคู่ภาพบนเว็บ
-- ใช้ Item ID / Unit ID เป็นหลัก ชื่อใช้เป็น fallback เมื่อไม่กำกวม
-- ชื่อซ้ำแต่ ID ต่างกันเซฟแยกไฟล์ ไม่เขียนทับกัน
-- มี hash ในชื่อไฟล์เพื่อป้องกันชื่อ ID ถูก sanitize แล้วชนกัน
-- Helper แปลง PNG เป็น WebP lossless โดยรักษาความละเอียด
-- Import เฉพาะ saved; ไม่ลบคลังภาพเดิม; สำรอง game-images.js ก่อนนำเข้า
-- เก็บ coverage summary เป็น public/assets/artwork-coverage.json
-- เว็บ v3.2.0 แสดง ID ที่ backend ส่งมาได้ทั้งทีมและคลัง Unit
-
-สิ่งที่ตรวจแล้ว
-- syntax Lua/Python/JavaScript
-- completeness: saved ครบ, missing, unverified, snapshot-only, require error
-- ชื่อไฟล์ 1,752 ID ใน snapshot ไม่ชนกัน
-- สอง ID ชื่อเหมือนกันนำเข้าเป็นคนละภาพและไม่สร้าง alias ชื่อกำกวม
-- marker crop และ alpha ของโมเดล Item
-- ทดสอบจำลองโมดูลอ่านพลาดแล้วตัวอ่านยังจบ ไม่ค้างรอไม่มีกำหนด
-- ยังไม่มีการรันกับ Roblox/Wave จริงจากที่นี่ จึงยังไม่รับรองว่า PNG ครบทุกชิ้นในเกมปัจจุบัน
+ทดสอบ syntax, workers, dedup, resume, stop, partial preload rejection, trait/API/Tracker ด้วยข้อมูลจำลอง
+ยังไม่ได้ทดสอบการจับภาพจริงใน Roblox/executor จึงยังไม่ยืนยันเวลารวมและภาพครบทุกชิ้น

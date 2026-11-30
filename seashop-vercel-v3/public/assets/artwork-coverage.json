@@ -1,0 +1,813 @@
+{
+  "format": "SeashopCoverageV1",
+  "counts": {
+    "total": 1859,
+    "missing": 1364,
+    "pending": 0,
+    "moduleErrors": 0,
+    "saved": 459,
+    "snapshotOnly": 0,
+    "unverified": 20,
+    "failed": 16,
+    "ready": 495
+  },
+  "complete": false,
+  "ambiguousNames": [
+    {
+      "category": "items",
+      "nameKey": "gems",
+      "ids": [
+        "Gems",
+        "_mock__Gems"
+      ]
+    },
+    {
+      "category": "items",
+      "nameKey": "gold",
+      "ids": [
+        "Gold",
+        "_mock__Gold"
+      ]
+    },
+    {
+      "category": "items",
+      "nameKey": "demonacademyportal",
+      "ids": [
+        "april_portal_item",
+        "april_portal_item_contract"
+      ]
+    },
+    {
+      "category": "items",
+      "nameKey": "dockagencyportal",
+      "ids": [
+        "bsd_portal_item_contract",
+        "portal_item__bsd"
+      ]
+    },
+    {
+      "category": "items",
+      "nameKey": "currentlyunavailable",
+      "ids": [
+        "deku_halloween_skin",
+        "hawks_summer_skin"
+      ]
+    },
+    {
+      "category": "items",
+      "nameKey": "wishcityportal",
+      "ids": [
+        "madoka_portal_item_contract",
+        "portal_item__madoka"
+      ]
+    },
+    {
+      "category": "items",
+      "nameKey": "devilportal",
+      "ids": [
+        "portal_csm",
+        "portal_csm2",
+        "portal_csm3",
+        "portal_csm4"
+      ]
+    },
+    {
+      "category": "items",
+      "nameKey": "summerportal",
+      "ids": [
+        "portal_summer",
+        "summer_portal_item_contract"
+      ]
+    },
+    {
+      "category": "items",
+      "nameKey": "summercharm",
+      "ids": [
+        "summer_charm_1",
+        "summer_charm_2",
+        "summer_charm_3",
+        "summer_charm_4"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "illusionist",
+      "ids": [
+        "aizen",
+        "aizen_boss"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "illusionistchrysalis",
+      "ids": [
+        "aizen_boss_2",
+        "aizen_chrys"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "magma",
+      "ids": [
+        "akainu",
+        "akainu_boss"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "snake",
+      "ids": [
+        "akane",
+        "orochimaru_boss"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "martialdemon",
+      "ids": [
+        "akaza",
+        "akaza_raid",
+        "akaza_unit"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "curse",
+      "ids": [
+        "aki",
+        "shibuya1"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "mountaindemon",
+      "ids": [
+        "albion",
+        "albion_boss"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "aliensoldier",
+      "ids": [
+        "alien_hammer",
+        "alien_soldier_blue"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "aliencaptain",
+      "ids": [
+        "alien_soldier_red_shooter",
+        "alien_soldier_yellow_shooter"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "dracula",
+      "ids": [
+        "alucard",
+        "halloween2_alucard"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "assassin",
+      "ids": [
+        "amegakure_minion_1",
+        "sakamoto3"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "watergoddess",
+      "ids": [
+        "aqua",
+        "summer2_boss5"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "alienking",
+      "ids": [
+        "boros",
+        "boros_boss"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "enlightened",
+      "ids": [
+        "buddha",
+        "christmas2_bossbuddha"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "armorunit",
+      "ids": [
+        "ccg_armored",
+        "ccg_armored_normal"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "frozenknight",
+      "ids": [
+        "christmas2_boss1",
+        "esdeath_ice_golem_knight"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "darkmage",
+      "ids": [
+        "christmas2_boss6",
+        "judar"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "zombie",
+      "ids": [
+        "csm_zombie",
+        "giselle",
+        "zombie_generic"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "decayedzombie",
+      "ids": [
+        "csm_zombie4",
+        "csm_zombie7"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "zombieleader",
+      "ids": [
+        "csm_zombie6",
+        "csm_zombie8"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "firecurse",
+      "ids": [
+        "curse_red",
+        "jogo"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "saka",
+      "ids": [
+        "daki",
+        "daki_boss",
+        "daki_e_boss"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "shadebirth",
+      "ids": [
+        "dark_young",
+        "shade_birth_e",
+        "supreme_being_skeleton"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "armoredcrusader",
+      "ids": [
+        "darkness",
+        "summer2_boss4"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "daedz",
+      "ids": [
+        "deidara",
+        "deidara_boss_template"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "demon",
+      "ids": [
+        "demon1",
+        "demon_e_1"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "strongdemon",
+      "ids": [
+        "demon2",
+        "demon_e_2"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "wingeddemon",
+      "ids": [
+        "demon_e_fly",
+        "winged_demon"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "stringy",
+      "ids": [
+        "doflamingo",
+        "doflamingo_boss"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "skygod",
+      "ids": [
+        "enel",
+        "skypiea_bossfinal"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "usurperfoundingcolossus",
+      "ids": [
+        "eren_founding_titan",
+        "eren_founding_titan_boss"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "icequeen",
+      "ids": [
+        "esdeath",
+        "esdeath_boss"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "berserker",
+      "ids": [
+        "fate_berserker",
+        "guts"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "goldenking",
+      "ids": [
+        "fate_gilgamesh",
+        "gilgamesh"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "spearer",
+      "ids": [
+        "fate_lancer",
+        "lancer"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "hex",
+      "ids": [
+        "fate_medea",
+        "medea"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "spider",
+      "ids": [
+        "feitan",
+        "feitan_boss"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "griffindarkness",
+      "ids": [
+        "femto",
+        "femto_boss"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "firemage",
+      "ids": [
+        "fire_mage",
+        "fire_mage_raid"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "tyrantfinal",
+      "ids": [
+        "frieza",
+        "frieza_boss_3",
+        "frieza_boss_transformed"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "goldentyrant",
+      "ids": [
+        "frieza_boss_golden",
+        "frieza_golden"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "mechatyrant",
+      "ids": [
+        "frieza_mecha",
+        "frieza_mecha_boss"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "killstreak",
+      "ids": [
+        "gaku",
+        "gaku_boss"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "gazu",
+      "ids": [
+        "geto",
+        "geto_boss"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "",
+      "ids": [
+        "gogeta_failed__placeholder",
+        "invisible_enemy"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "gene",
+      "ids": [
+        "gon",
+        "gon_adult_evolved"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "sepsis",
+      "ids": [
+        "gyutaro",
+        "gyutaro_boss"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "clonedemon",
+      "ids": [
+        "hantengu",
+        "hantengu_clone"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "sorrowdemon",
+      "ids": [
+        "hantengu_blue",
+        "hantengu_blue_solo"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "joydemon",
+      "ids": [
+        "hantengu_green",
+        "hantengu_green_solo"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "angerdemon",
+      "ids": [
+        "hantengu_red",
+        "hantengu_red_solo"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "pleasuredemon",
+      "ids": [
+        "hantengu_yellow",
+        "hantengu_yellow_solo"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "crusader",
+      "ids": [
+        "heathcliff",
+        "heathcliff_boss"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "deathninja",
+      "ids": [
+        "hidan",
+        "hidan_unit"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "idol",
+      "ids": [
+        "hoshino",
+        "hoshino_2"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "idolstar",
+      "ids": [
+        "hoshino_2_evolved",
+        "hoshino_evolved"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "icemage",
+      "ids": [
+        "ice_mage",
+        "ice_mage_raid"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "izo",
+      "ids": [
+        "itachi",
+        "itachi_2_boss",
+        "itachi_boss"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "calmkiller",
+      "ids": [
+        "jojop4_kira",
+        "kira"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "undeadartcurse",
+      "ids": [
+        "kechizu",
+        "kechizu_bigger"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "sharkfin",
+      "ids": [
+        "kisame",
+        "kisame_unit"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "zap",
+      "ids": [
+        "kizaru",
+        "kizaru_unit"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "akane",
+      "ids": [
+        "konan",
+        "konan_boss_amegakure",
+        "konan_unit"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "panda",
+      "ids": [
+        "kuma",
+        "kuma_unit"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "holywarlord",
+      "ids": [
+        "mahoraga",
+        "mahoraga_boss"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "explosionmage",
+      "ids": [
+        "megumin",
+        "summer2_boss6"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "morbid",
+      "ids": [
+        "moria",
+        "moria_boss"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "switchblade",
+      "ids": [
+        "nagumo",
+        "nagumo_boss"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "demongirl",
+      "ids": [
+        "nezuko",
+        "nezuko2"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "highendthug",
+      "ids": [
+        "nomu_4",
+        "nomu_5"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "somber",
+      "ids": [
+        "osaragi",
+        "osaragi_boss"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "raukai",
+      "ids": [
+        "pain",
+        "pain_boss_amegakure"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "animalpath",
+      "ids": [
+        "pain_2_summon_4",
+        "pain_2_summon_4_noattack"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "ghostlady",
+      "ids": [
+        "perona",
+        "perona_boss"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "seagod",
+      "ids": [
+        "poseidon",
+        "poseidon_boss"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "legendaryassassin",
+      "ids": [
+        "sakamoto",
+        "sakamoto_boss"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "sashora",
+      "ids": [
+        "sasori",
+        "sasori_clone"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "goldennavy",
+      "ids": [
+        "sengoku",
+        "sengoku_raid_boss",
+        "sengoku_unit"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "goldennavybuddha",
+      "ids": [
+        "sengoku_buddha",
+        "sengoku_unit_evolved"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "smoka",
+      "ids": [
+        "smoker",
+        "smoker_unit"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "psychicprincess",
+      "ids": [
+        "starlia",
+        "starlia_evolved"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "jackal",
+      "ids": [
+        "starrk",
+        "starrk_pve"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "spiritwolf",
+      "ids": [
+        "starrk_wolf",
+        "starrk_wolf_unit"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "tangoscore",
+      "ids": [
+        "tengen_2",
+        "tengen_2_boss"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "blazefrost",
+      "ids": [
+        "todoroki",
+        "todoroki_2"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "mageslayer",
+      "ids": [
+        "toji",
+        "toji_boss"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "captaintimeskip",
+      "ids": [
+        "usopp_ts",
+        "usopp_ts_boss"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "wallcolossus",
+      "ids": [
+        "wall_titan_founding",
+        "wall_titan_one"
+      ]
+    },
+    {
+      "category": "units",
+      "nameKey": "clone",
+      "ids": [
+        "zetsu_clone",
+        "zetsu_clone_new"
+      ]
+    }
+  ]
+}

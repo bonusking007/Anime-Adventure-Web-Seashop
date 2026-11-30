@@ -141,20 +141,35 @@ local function ownedUnits(session)
     return owned, rawget(data, "equipped_units")
 end
 
-local function readOwnedUnits(session, catalog, levelOf)
+local function unitTraits(unit, catalog)
+    local rows = {}
+    local definitions = type(catalog) == "table" and catalog.info or nil
+    for _, entry in ipairs(type(unit.traits) == "table" and unit.traits or {}) do
+        if type(entry) == "table" and type(entry.trait) == "string" and #rows < 4 then
+            local id = entry.trait:lower()
+            local tier = type(entry.tier) == "number" and entry.tier == math.floor(entry.tier)
+                and entry.tier >= 1 and entry.tier <= 3 and entry.tier or nil
+            local def = type(definitions) == "table" and definitions[id]
+            local rarity = type(def) == "table" and def.rarity or nil
+            if tier and type(def) == "table" and type(def.tier_rarity) == "table" then
+                rarity = def.tier_rarity[tier] or rarity
+            end
+            table.insert(rows, {trait = id, tier = tier, rarity = type(rarity) == "string" and rarity or nil})
+        end
+    end
+    return rows
+end
+
+local function readOwnedUnits(session, catalog, levelOf, traitCatalog)
     local owned, _, why = ownedUnits(session)
     if not owned then return nil, why end
     local rows = {}
     for _, unit in next, owned do
         if type(unit) == "table" and type(unit.unit_id) == "string" then
-            local traits = {}
-            if type(unit.traits) == "table" then
-                for _, entry in ipairs(unit.traits) do
-                    if type(entry) == "table" and type(entry.trait) == "string" and #traits < 4 then table.insert(traits, entry.trait:lower()) end
-                end
-            end
+            local traits = unitTraits(unit, traitCatalog)
             table.insert(rows, {
                 id = unit.unit_id, name = displayName(catalog, unit.unit_id),
+                rarity = type(catalog[unit.unit_id]) == "table" and catalog[unit.unit_id].rarity or nil,
                 level = levelOf and levelOf(unit) or nil, traits = traits,
                 xp = type(unit.xp) == "number" and math.floor(unit.xp) or nil, shiny = unit.shiny == true,
             })
@@ -166,6 +181,24 @@ local function readOwnedUnits(session, catalog, levelOf)
     end)
     while #rows > 300 do table.remove(rows) end
     return rows
+end
+
+local function readEquippedTeam(session, catalog, levelOf, traitCatalog, hud)
+    local owned, equipped = ownedUnits(session)
+    if not owned or type(equipped) ~= "table" then return hud end
+    local levels = {}
+    for _, row in ipairs(hud or {}) do levels[row.slot] = row.level end
+    local team = {}
+    for slot = 1, 6 do
+        local uuid = equipped[slot] or equipped[tostring(slot)]
+        local unit = uuid and owned[uuid]
+        if type(unit) == "table" and type(unit.unit_id) == "string" then
+            table.insert(team, {slot = slot, id = unit.unit_id, name = displayName(catalog, unit.unit_id),
+                rarity = type(catalog[unit.unit_id]) == "table" and catalog[unit.unit_id].rarity or nil, shiny = unit.shiny == true,
+                level = levelOf and levelOf(unit) or levels[slot], traits = unitTraits(unit, traitCatalog)})
+        end
+    end
+    return team
 end
 
 -- Find the game's own calculate_level and accept a calling convention only if it reproduces the levels
@@ -588,7 +621,7 @@ local lastRound
 local sessionBag, inventoryMessage
 local autoDumped = false
 local inventoryState, inventoryReason = "pending", "Waiting for first read"
-local sessionUnits
+local sessionUnits, sessionTeam
 local unitsState, unitsReason = "pending", nil
 local status = Tabs.Main:AddParagraph({Title = "Connection", Content = "Tracking is off"})
 inventoryMessage = Tabs.Main:AddParagraph({Title = "Inventory", Content = "Waiting for game data"})
@@ -611,7 +644,7 @@ local function send()
                 userId = Player.UserId, username = Player.Name, displayName = Player.DisplayName,
                 gems = numberValue(stats, "gem_amount"), gold = numberValue(stats, "gold_amount"),
                 wave = numberValue(workspace, "_wave_num"), round = lastRound,
-                description = description, tracking = enabled, team = readTeam(), inventory = inventory, units = units,
+                description = description, tracking = enabled, team = sessionTeam or readTeam(), inventory = inventory, units = units,
                 readStatus = {inventory = state, units = unitsState, reason = reason or unitsReason}
             })
         })
@@ -701,7 +734,7 @@ end
 Window:SelectTab(1)
 task.spawn(function()
     local nextRead = 0
-    local itemCatalog, unitCatalog
+    local itemCatalog, unitCatalog, traitCatalog
     local levelOf, levelNote
     local function showInventoryState(value)
         if running and not Fluent.Unloaded then inventoryMessage:SetDesc(value) end
@@ -715,10 +748,13 @@ task.spawn(function()
                 if not session then error(why or "session not found", 0) end
                 itemCatalog = itemCatalog or loadCatalog("Items", {})
                 unitCatalog = unitCatalog or loadCatalog("Units", {})
+                traitCatalog = traitCatalog or loadCatalog("Traits", {})
                 local items, itemNote = readOwnedItems(session, itemCatalog)
                 if not items then error(itemNote, 0) end
-                if not levelOf then levelOf, levelNote = resolveLevel(session, readTeam()) end
-                local units, unitWhy = readOwnedUnits(session, unitCatalog, levelOf)
+                local hudTeam = readTeam()
+                if not levelOf then levelOf, levelNote = resolveLevel(session, hudTeam) end
+                local units, unitWhy = readOwnedUnits(session, unitCatalog, levelOf, traitCatalog)
+                sessionTeam = readEquippedTeam(session, unitCatalog, levelOf, traitCatalog, hudTeam)
                 sessionBag = items
                 inventoryState, inventoryReason = (#items > 0 and "ok" or "empty"), itemNote
                 if units then
@@ -735,7 +771,7 @@ task.spawn(function()
             if ok and running and enabled then
                 queueSend()
             elseif running and enabled then
-                sessionBag, sessionUnits = nil, nil
+                sessionBag, sessionUnits, sessionTeam = nil, nil, nil
                 inventoryState, inventoryReason = "unavailable", tostring(err):sub(1, 120)
                 unitsState, unitsReason = "unavailable", inventoryReason
                 logLine("owned data unavailable: " .. inventoryReason)

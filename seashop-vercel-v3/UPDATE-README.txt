@@ -1,23 +1,22 @@
-อัปเดตเว็บ Seashop (หน้ารายละเอียดผู้เล่นใหม่ + โหมดตัวอย่าง + แท็บ Unit ทั้งหมด)
+Seashop v3.3.0 — Fast exporter / trait rarity + rainbow
 
-วิธีอัปเดต
-1. แตก seashop-vercel-v3.zip แล้วอัปไฟล์ข้างในทับโฟลเดอร์ seashop-vercel-v3 เดิมใน GitHub
-   (ห้ามเปลี่ยนชื่อโฟลเดอร์ ห้ามทำโฟลเดอร์ซ้อน) Root Directory ใน Vercel ยังเป็น seashop-vercel-v3
-2. ไม่ต้องเพิ่ม Environment Variables ใหม่ (UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN, TRACKER_API_KEY เดิม)
-3. หลัง Deploy ให้ตรวจว่า Deployment ที่รันอยู่เป็น commit ที่มีโฟลเดอร์ seashop-vercel-v3
+แตก ZIP แล้วนำไฟล์ข้างในไปทับโฟลเดอร์ seashop-vercel-v3 เดิม
+ห้ามทำโฟลเดอร์ seashop-vercel-v3 ซ้อนกัน และไม่เปลี่ยน Vercel Root Directory
+Commit + Push ผ่าน GitHub Desktop จากนั้นตรวจหน้าเว็บว่าขึ้น v3.3.0
 
-ไฟล์ที่เปลี่ยน
-- api/player.js  รับ units, readStatus แยก "อ่านไม่ได้ / ยังไม่โหลด / ว่างจริง"
-                 และไม่ให้ [] จากการอ่านล้มเหลวเขียนทับข้อมูลเดิม (ต้องมี readStatus.inventory = "empty" ถึงจะยอมรับว่าว่างจริง)
-- api/image.js   เพิ่ม kind=avatarfull (รูปเต็มตัว 2D)
-- public/index.html, public/assets/app.js, public/assets/styles.css  หน้ารายละเอียดใหม่
-- seashop-tracker.lua  ส่ง readStatus ตามที่อ่านได้จริง (ใส่ TrackerKey ของคุณเองเหมือนเดิม และเก็บไฟล์ที่ใส่คีย์ไว้นอก repo)
+ส่วนที่แก้
+- สี trait ตาม Data.Traits; Rare ฟ้า, Epic ม่วง, Legendary ทอง, Mythic rainbow
+- Superior / Range / Nimble ระดับ III เป็น Epic พร้อมเลขระดับบน badge
+- ส่ง trait, tier และ rarity จริงผ่าน Tracker/API รองรับข้อมูลสตริงรุ่นเก่าด้วย
+- ทีมที่ใส่ใช้ equipped_units UUID ตรงกับ owned_units และส่ง ID ของยูนิต
+- ส่ง rarity ของยูนิตให้กรอบการ์ดใช้สีตรงกับข้อมูลเกม
+- เพิ่มเลขเวอร์ชันด้านบนและท้ายหน้า พร้อมเปลี่ยน cache query ของ JS/CSS
+- tools/artwork เป็น exporter v3.3.0 แบบ 4 workers, dedup, resume และตรวจโหลดครบ
 
-โหมดตัวอย่าง
-- เปิดที่ https://animeadventurewebseashop.vercel.app/#preview หรือกดปุ่ม "ดูตัวอย่างหน้ารายละเอียด" ตอนยังไม่มีบัญชี
-- เป็นข้อมูลสมมุติทั้งหมด มีแถบเตือนสีเหลืองตลอด ไม่นับในจำนวนผู้ใช้ และไม่ถูกส่งหรือเก็บใน Redis
+หลังอัปเว็บ ต้องรัน seashop-tracker.lua รุ่นใหม่นี้ด้วยจึงจะมีข้อมูล tier จริง
+ใส่ BaseUrl และ TrackerKey เดิมของคุณในสคริปต์ฝั่งเครื่อง ไม่อัปโหลดคีย์จริงลง GitHub
+Environment Variables ใช้ชุดเดิม ไม่มีตัวใหม่
+รายละเอียดการส่งออกรูป: tools/artwork/README-TH.txt
 
-แท็บ Unit ทั้งหมด
-- รองรับข้อมูล units = [{name, level, id?, traits?}] โดยตัวซ้ำเป็นคนละแถว
-- Tracker ยังไม่ส่ง units เพราะยังไม่ทราบ field จริงของ collection ในเกม
-  ต้องรัน Seashop_Inventory_Check.lua แล้วส่ง owned_paths.json/.txt กลับมาก่อน
+การตรวจ: ผ่าน syntax และทดสอบจำลอง Scheduler/Tracker/API/DOM
+ยังไม่ทดสอบ exporter ใน Roblox/executor จริง และยังไม่ deploy production ให้

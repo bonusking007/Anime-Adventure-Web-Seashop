@@ -74,14 +74,55 @@ function avatar(userId, className, kinds = ['avatarfull', 'avatar']) {
   return img;
 }
 
+// Rarities and tier overrides from ReplicatedStorage.src.Data.Traits.
+const traitDefinitions = {
+  superior: { name: 'Superior', rarity: 'rare', tierRarity: { 3: 'epic' } },
+  range: { name: 'Range', rarity: 'rare', tierRarity: { 3: 'epic' } },
+  nimble: { name: 'Nimble', rarity: 'rare', tierRarity: { 3: 'epic' } },
+  culling: { name: 'Culling', rarity: 'legendary' },
+  neuroplasticity: { name: 'Adept', rarity: 'legendary' },
+  sniper: { name: 'Sniper', rarity: 'legendary' },
+  godspeed: { name: 'Godspeed', rarity: 'legendary' },
+  reaper: { name: 'Reaper', rarity: 'mythic' },
+  golden: { name: 'Golden', rarity: 'mythic' },
+  divine: { name: 'Divine', rarity: 'mythic' },
+  ethereal: { name: 'Celestial', rarity: 'mythic' },
+  unique: { name: 'Unique', rarity: 'mythic' },
+};
+function traitInfo(value) {
+  const source = value && typeof value === 'object' ? value : { trait: value };
+  const raw = String(source.trait ?? source.id ?? source.name ?? '').trim();
+  const match = raw.match(/^(superior|range|nimble)[\s_-]*(III|II|I|[1-3])$/i);
+  const parsedTier = match ? ({ I: 1, II: 2, III: 3 }[match[2].toUpperCase()] || Number(match[2])) : null;
+  const aliases = { adept: 'neuroplasticity', celestial: 'ethereal' };
+  const key = imageKey(match ? match[1] : raw);
+  const id = aliases[key] || key;
+  const def = traitDefinitions[id];
+  const tier = Number.isInteger(source.tier) && source.tier >= 1 && source.tier <= 3 ? source.tier : parsedTier;
+  const receivedRarity = imageKey(source.rarity);
+  const rarity = ['common', 'rare', 'epic', 'legendary', 'mythic', 'mythical', 'secret'].includes(receivedRarity)
+    ? receivedRarity : def?.tierRarity?.[tier] || def?.rarity || 'unknown';
+  const label = (def?.name || raw || 'Trait') + (tier ? ' ' + ['I', 'II', 'III'][tier-1] : '');
+  return { id, tier, rarity, label };
+}
+
 function traitStack(traits) {
   const stack = el('span', 'trait-stack');
-  for (const trait of (traits ?? []).slice(0, 4)) {
-    const path = gameImage('traits', trait);
+  for (const value of (Array.isArray(traits) ? traits : []).slice(0, 4)) {
+    const trait = traitInfo(value);
+    const path = gameImage('traits', trait.id);
     const badge = el('span', 'trait-badge');
-    badge.title = trait;
-    if (path) badge.append(localPicture(path, 'trait-icon', trait));
-    else badge.append(el('span', 'trait-letter', String(trait).slice(0, 1).toUpperCase()));
+    badge.dataset.traitRarity = trait.rarity;
+    badge.title = trait.label + ' · ' + trait.rarity;
+    badge.setAttribute('aria-label', badge.title);
+    if (path) {
+      badge.append(localPicture(path, 'trait-icon', trait.label));
+      const tint = el('span', 'trait-tint');
+      tint.style.setProperty('--trait-mask', 'url("' + path + '")');
+      tint.setAttribute('aria-hidden', 'true');
+      badge.append(tint);
+    } else badge.append(el('span', 'trait-letter', trait.label.slice(0, 1).toUpperCase()));
+    if (trait.tier) badge.append(el('span', 'trait-tier', ['I', 'II', 'III'][trait.tier-1]));
     stack.append(badge);
   }
   return stack;

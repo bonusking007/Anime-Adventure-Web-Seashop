@@ -46,8 +46,23 @@ def atomic_json(path, value):
     os.replace(temp, path)
 
 
-def locate_art(screen, expected):
+def locate_art(screen, expected, cached_bounds=None, with_bounds=False):
     rgb = screen.convert("RGB")
+    if cached_bounds:
+        x0, y0, x1, y1 = cached_bounds
+        corners = [(x0-12, y0-12, x0, y0), (x1, y0-12, x1+12, y0),
+                   (x0-12, y1, x0, y1+12), (x1, y1, x1+12, y1+12)]
+        valid = (x0 >= 12 and y0 >= 12 and x1+12 <= rgb.width and y1+12 <= rgb.height
+                 and abs(x1-x0-int(expected)) <= 2 and abs(y1-y0-int(expected)) <= 2)
+        for box, color in zip(corners, COLORS):
+            if not valid:
+                break
+            extrema = rgb.crop(box).getextrema()
+            valid = all(abs(lo-target) <= 5 and abs(hi-target) <= 5
+                        for (lo, hi), target in zip(extrema, color))
+        if valid:
+            art = rgb.crop(cached_bounds)
+            return (art, cached_bounds) if with_bounds else art
     positions = []
     for color in COLORS:
         masks = [band.point([255 if abs(n - target) <= 5 else 0 for n in range(256)])
@@ -98,7 +113,8 @@ def locate_art(screen, expected):
     width, height = bounds[2] - bounds[0], bounds[3] - bounds[1]
     if abs(width - height) > 2 or abs(width - int(expected)) > 2 or width < 256:
         raise ValueError(f"Unexpected capture size {width}x{height}; expected {expected}px. Use Windows display scaling 100% or relaunch helper after changing DPI")
-    return rgb.crop(bounds)
+    art = rgb.crop(bounds)
+    return (art, bounds) if with_bounds else art
 
 
 def validate_job(job):
@@ -114,9 +130,9 @@ def validate_job(job):
         raise ValueError("Invalid ID filename")
 
 
-def capture_job(folder, job, screenshot):
+def capture_job(folder, job, screenshot, cached_bounds=None):
     validate_job(job)
-    artwork = locate_art(screenshot, job["pixels"])
+    artwork, bounds = locate_art(screenshot, job["pixels"], cached_bounds, with_bounds=True)
     # Refuse blank renders. Low-complexity but valid models still contain several colors.
     if len(artwork.getcolors(4) or []) == 1:
         raise ValueError("Render is blank; image was not saved")
@@ -126,12 +142,12 @@ def capture_job(folder, job, screenshot):
     path = path.with_name(path.name + ".png")
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_suffix(".pending.png")
-    artwork.save(temp, format="PNG")
+    artwork.save(temp, format="PNG", compress_level=1)
     with Image.open(temp) as check:
         check.verify()
     os.replace(temp, path)
     return {"token": job["token"], "ok": True, "file": "Seashop_Targeted_Paths/PNG_Checked/" + job["category"] + "/" + path.name,
-            "width": artwork.width, "height": artwork.height}
+            "width": artwork.width, "height": artwork.height, "captureBounds": bounds}
 
 
 def apply_to_website(folder, project):
@@ -215,9 +231,10 @@ def main():
     import tkinter as tk
     from tkinter import filedialog, messagebox
     app = tk.Tk()
-    app.title("SEASHOP / PNG capture helper")
+    app.title("SEASHOP / PNG capture helper v3.3.0")
     app.geometry("570x300")
-    state = {"folder": None, "running": False, "last": None, "pending": None, "attempt": 0}
+    state = {"folder": None, "running": False, "last": None, "pending": None, "attempt": 0,
+             "bounds": None, "heartbeat": 0}
     selected = tk.StringVar(value="Select the executor workspace folder")
     status = tk.StringVar(value="Run the Lua exporter, then select its workspace here")
     tk.Label(app, text="SEASHOP / Automatic PNG capture", font=("Arial", 14, "bold")).pack(pady=12)
@@ -234,6 +251,7 @@ def main():
             messagebox.showerror("Folder not found", "Run Seashop_PNG_Export.lua first, then select the executor workspace containing Seashop_Targeted_Paths")
             return
         state["folder"] = folder
+        state["bounds"] = None
         selected.set(str(folder))
 
     def start():
@@ -272,7 +290,9 @@ def main():
         if state["running"]:
             folder = state["folder"]
             try:
-                atomic_json(folder / "watcher_ready.json", {"time": int(time.time())})
+                if time.monotonic() >= state["heartbeat"]:
+                    atomic_json(folder / "watcher_ready.json", {"time": int(time.time())})
+                    state["heartbeat"] = time.monotonic() + 1
                 request_path = folder / "capture_request.json"
                 if request_path.is_file():
                     job = json.loads(request_path.read_text(encoding="utf-8"))
@@ -282,7 +302,8 @@ def main():
                             state["attempt"] = 0
                         state["attempt"] += 1
                         try:
-                            result = capture_job(folder, job, ImageGrab.grab(all_screens=True))
+                            result = capture_job(folder, job, ImageGrab.grab(all_screens=True), state["bounds"])
+                            state["bounds"] = result.pop("captureBounds")
                         except Exception as err:
                             status.set(str(err))
                             if state["attempt"] < 25:
@@ -294,7 +315,7 @@ def main():
                         status.set(("Saved " if result["ok"] else "Failed ") + job.get("name", ""))
             except (OSError, ValueError) as err:
                 status.set(str(err))
-        app.after(400, tick)
+        app.after(60 if state["running"] else 400, tick)
 
     tk.Button(app, text="1. Select executor workspace", command=choose).pack(fill="x", padx=25, pady=3)
     tk.Button(app, text="2. Start watcher", command=start).pack(fill="x", padx=25, pady=3)

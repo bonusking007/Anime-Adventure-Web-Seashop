@@ -19,6 +19,19 @@ const imageId = value => typeof value === 'string' && /^[1-9]\d{0,15}$/.test(val
 const playerPrefix = 'seashop-aa:player:';
 const decode = value => typeof value === 'string' ? JSON.parse(value) : value;
 
+function cleanTraits(value) {
+  if (!Array.isArray(value)) return [];
+  return value.slice(0, 4).flatMap(entry => {
+    if (typeof entry === 'string') return name(entry).trim() ? [name(entry).trim()] : [];
+    if (!entry || typeof entry !== 'object') return [];
+    const trait = name(entry.trait || entry.id).trim();
+    if (!trait) return [];
+    const tier = Number.isInteger(entry.tier) && entry.tier >= 1 && entry.tier <= 3 ? entry.tier : null;
+    const rarity = name(entry.rarity).toLowerCase();
+    return [{ trait, tier, rarity: ['common', 'rare', 'epic', 'legendary', 'mythic', 'mythical', 'secret'].includes(rarity) ? rarity : null }];
+  });
+}
+
 function cleanRewards(value, limit = 50) {
   if (!Array.isArray(value)) return [];
   return value.slice(0, limit).flatMap(item => {
@@ -35,8 +48,8 @@ function cleanTeam(value) {
     const label = name(unit?.name).trim();
     const slot = unit?.slot;
     if (!label || !Number.isInteger(slot) || slot < 1 || slot > 6 || bySlot.has(slot)) continue;
-    const traits = Array.isArray(unit.traits) ? unit.traits.slice(0, 4).map(name).filter(Boolean) : [];
-    bySlot.set(slot, { slot, id: name(unit.id) || null, name: label, level: amount(unit.level), traits });
+    const traits = cleanTraits(unit.traits);
+    bySlot.set(slot, { slot, id: name(unit.id) || null, name: label, level: amount(unit.level), traits, rarity: name(unit.rarity) || null, shiny: unit.shiny === true });
   }
   return [...bySlot.values()].sort((a, b) => a.slot - b.slot);
 }
@@ -47,8 +60,8 @@ function cleanUnits(value, limit = 300) {
   return value.slice(0, limit).flatMap(unit => {
     const label = name(unit?.name).trim();
     if (!label) return [];
-    const traits = Array.isArray(unit.traits) ? unit.traits.slice(0, 4).map(name).filter(Boolean) : [];
-    return [{ name: label, level: amount(unit.level), id: name(unit.id) || null, traits, xp: amount(unit.xp), shiny: unit.shiny === true }];
+    const traits = cleanTraits(unit.traits);
+    return [{ name: label, level: amount(unit.level), id: name(unit.id) || null, traits, rarity: name(unit.rarity) || null, xp: amount(unit.xp), shiny: unit.shiny === true }];
   });
 }
 
