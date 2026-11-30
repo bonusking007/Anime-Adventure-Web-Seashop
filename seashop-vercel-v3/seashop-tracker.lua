@@ -107,6 +107,15 @@ local function displayName(catalog, id)
     return id
 end
 
+local function definitionMetadata(catalog, id, isShiny)
+    local def = type(catalog) == "table" and catalog[id]
+    if type(def) ~= "table" then return nil, nil end
+    local limited = type(def.limited) == "table" or def.limited == true or def.limited_time == true or def.is_limited == true
+    local note = isShiny and (def.special_note_shiny or def.special_note) or def.special_note
+    if type(note) == "string" and note:lower():find("[limited]", 1, true) then limited = true end
+    return type(def.rarity) == "string" and def.rarity or nil, limited
+end
+
 local function readOwnedItems(session, catalog)
     local inventory = rawget(session, "inventory")
     local data = type(inventory) == "table" and rawget(inventory, "inventory_profile_data")
@@ -128,7 +137,8 @@ local function readOwnedItems(session, catalog)
     local rows = {}
     for index = 1, math.min(#ids, 240) do
         local id = ids[index]
-        table.insert(rows, {id = id, name = displayName(catalog, id), amount = counts[id]})
+        local rarity, limited = definitionMetadata(catalog, id)
+        table.insert(rows, {id = id, name = displayName(catalog, id), amount = counts[id], rarity = rarity, limited = limited})
     end
     return rows, (#ids > 240) and ("bag truncated to 240 of " .. #ids) or nil
 end
@@ -167,9 +177,10 @@ local function readOwnedUnits(session, catalog, levelOf, traitCatalog)
     for _, unit in next, owned do
         if type(unit) == "table" and type(unit.unit_id) == "string" then
             local traits = unitTraits(unit, traitCatalog)
+            local rarity, limited = definitionMetadata(catalog, unit.unit_id, unit.shiny == true)
             table.insert(rows, {
                 id = unit.unit_id, name = displayName(catalog, unit.unit_id),
-                rarity = type(catalog[unit.unit_id]) == "table" and catalog[unit.unit_id].rarity or nil,
+                rarity = rarity, limited = limited,
                 level = levelOf and levelOf(unit) or nil, traits = traits,
                 xp = type(unit.xp) == "number" and math.floor(unit.xp) or nil, shiny = unit.shiny == true,
             })
@@ -193,8 +204,9 @@ local function readEquippedTeam(session, catalog, levelOf, traitCatalog, hud)
         local uuid = equipped[slot] or equipped[tostring(slot)]
         local unit = uuid and owned[uuid]
         if type(unit) == "table" and type(unit.unit_id) == "string" then
+            local rarity, limited = definitionMetadata(catalog, unit.unit_id, unit.shiny == true)
             table.insert(team, {slot = slot, id = unit.unit_id, name = displayName(catalog, unit.unit_id),
-                rarity = type(catalog[unit.unit_id]) == "table" and catalog[unit.unit_id].rarity or nil, shiny = unit.shiny == true,
+                rarity = rarity, limited = limited, shiny = unit.shiny == true,
                 level = levelOf and levelOf(unit) or levels[slot], traits = unitTraits(unit, traitCatalog)})
         end
     end

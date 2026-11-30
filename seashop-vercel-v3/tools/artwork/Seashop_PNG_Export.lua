@@ -237,6 +237,12 @@ restore.BackgroundColor3=Color3.fromRGB(20,28,36);restore.TextColor3=Color3.new(
 restore.Text="Open Collection, scroll all rows / Finish";restore.Visible=false
 local session=Http:GenerateGUID(false)
 local rows, logs, report, angles = {}, {}, {}, {}
+pcall(function()
+    local settings=Http:JSONDecode(readfile(OUT.."/render_angles.json"))
+    if type(settings)=="table" then
+        for key,value in pairs(settings) do if type(key)=="string" and type(value)=="number" then angles[key]=value%360 end end
+    end
+end)
 local index, busy, cancel, closed=1,false,false,false
 local previewing=false
 local collecting=false
@@ -290,8 +296,29 @@ local function findBody(source)
     end
     return best
 end
-local EXPORTER_VERSION="3.3.0"
-local RENDER_VERSION="3.2.2" -- Same visual validation; compatible successful renders can resume.
+local function portraitFront(body,row)
+    local chosen,best=nil,-1
+    for _,obj in ipairs(body.head:GetDescendants()) do
+        if obj:IsA("Decal") and obj.Transparency<1 and obj.Texture~="" then
+            local score=obj.Name:lower():find("face",1,true) and 3 or 1
+            if score>best then chosen=obj;best=score end
+        end
+    end
+    local forward
+    if chosen then
+        forward=body.head.CFrame:VectorToWorldSpace(Vector3.FromNormalId(chosen.Face))
+        row.frontSource="head_decal:"..chosen.Name..":"..chosen.Face.Name
+    else
+        forward=body.head.CFrame.LookVector
+        row.frontSource="head_orientation"
+    end
+    forward=Vector3.new(forward.X,0,forward.Z)
+    if forward.Magnitude<.1 then forward=body.root.CFrame.LookVector;row.frontSource="root_fallback" end
+    if forward.Magnitude<.1 then forward=Vector3.new(0,0,-1) end
+    return forward.Unit
+end
+local EXPORTER_VERSION="3.5.0"
+local RENDER_VERSION="3.4.0"
 local FAST={workers=4,preloadTimeout=8,preloadAttempts=2,directTimeout=6,checkpointSeconds=2}
 local speedAudit={workers=FAST.workers,directAssets=0,directFailures=0,reusedAssets=0,renderJobs=0,seconds=0}
 local preloadCache={}
@@ -409,8 +436,11 @@ local function stageWorld(model,center,direction,radius,row)
     local background=Instance.new("Part",folder);background.Name="Backdrop";background.Anchored=true;background.CanCollide=false;background.CastShadow=false;background.Color=Color3.fromRGB(9,16,22);background.Material=Enum.Material.SmoothPlastic
     background.Size=Vector3.new(math.max(1000,distance*4),math.max(1000,distance*4),1)
     background.CFrame=base*CFrame.new(0,0,-distance-radius*4-4)
-    local lamp=Instance.new("Part",folder);lamp.Anchored=true;lamp.CanCollide=false;lamp.Transparency=1;lamp.Size=Vector3.one;lamp.CFrame=base
-    local light=Instance.new("PointLight",lamp);light.Brightness=2;light.Range=60;light.Shadows=false
+    for _,spec in ipairs({{offset=Vector3.new(-4,4,6),brightness=3.5},{offset=Vector3.new(4,1,4),brightness=2},{offset=Vector3.new(0,5,-4),brightness=2.5}}) do
+        local lamp=Instance.new("Part",folder);lamp.Name="PortraitLight";lamp.Anchored=true;lamp.CanCollide=false;lamp.Transparency=1;lamp.Size=Vector3.one
+        lamp.Position=center+base:VectorToWorldSpace(spec.offset)
+        local light=Instance.new("PointLight",lamp);light.Brightness=spec.brightness;light.Range=60;light.Shadows=false
+    end
     workspace.CurrentCamera=cam
     liveStage.connection=Run.RenderStepped:Connect(function() if liveStage and workspace.CurrentCamera~=cam then workspace.CurrentCamera=cam end end)
     panel.BackgroundTransparency=1;canvas.BackgroundTransparency=1;art.BackgroundTransparency=1
@@ -432,7 +462,7 @@ local function render(row)
         assert(image.IsLoaded,"Image did not load: "..row.assetId)
     else
         local viewport=Instance.new("ViewportFrame",art);viewport.Size=UDim2.fromScale(1,1);viewport.BackgroundTransparency=1
-        viewport.Ambient=Color3.fromRGB(175,175,175);viewport.LightColor=Color3.fromRGB(235,235,235);viewport.LightDirection=Vector3.new(-1,-1,-1)
+        viewport.Ambient=Color3.fromRGB(220,220,225);viewport.LightColor=Color3.fromRGB(255,250,240);viewport.LightDirection=Vector3.new(-1,-1,-1)
         local world=Instance.new("WorldModel",viewport)
         local model=assert(snapshot(row.model),"Model clone unavailable")
         row.sourceComponents=componentCounts(row.model)
@@ -447,10 +477,7 @@ local function render(row)
             local body=assert(findBody(model),"No humanoid body; refusing to export effects as a unit")
             local head,torso=body.head,body.torso
             center=torso.Position:Lerp(head.Position,.55)
-            local forward=body.root.CFrame.LookVector
-            direction=Vector3.new(forward.X,0,forward.Z)
-            if direction.Magnitude<.1 then direction=Vector3.new(0,0,-1) end
-            direction=direction.Unit
+            direction=portraitFront(body,row)
             radius=math.max((head.Position-torso.Position).Magnitude+head.Size.Y*.65,torso.Size.X*.8,head.Size.X*.8)
             -- Chest portrait avoids weapons, effects and oversized accessories controlling the camera.
         else
@@ -506,6 +533,10 @@ local function ingest(id,def,category,path,provenance)
     local row=previous or {}
     row.id=id;row.name=displayName;row.category=category;row.key=key
     row.definitionPath=path;row.provenance=provenance;row.definition=def
+    row.rarity=type(def.rarity)=="string" and def.rarity or nil
+    row.limited=type(def.limited)=="table" or def.limited==true or def.limited_time==true or def.is_limited==true
+    if type(def.special_note)=="string" and def.special_note:lower():find("[limited]",1,true) then row.limited=true end
+    row.limitedShiny=row.limited or (type(def.special_note_shiny)=="string" and def.special_note_shiny:lower():find("[limited]",1,true)~=nil)
     row.assetId=image;row.imageField=field;row.crop={};row.filename=fileKey(id)
     row.modelKeys={id}
     for _,k in ipairs({"character_model","model","model_id","model_name","placement_character_model"}) do
@@ -821,9 +852,9 @@ local function catalogueReport()
         if counts[state]~=nil then counts[state]=counts[state]+1 end
         if row.provenance=="dump_snapshot" then counts.snapshotOnly=counts.snapshotOnly+1 end
         table.insert(records,{id=row.id,name=row.name,category=row.category,status=state,
-            file=row.exportFile,filename=row.filename,assetId=row.assetId,imageField=row.imageField,
+            file=row.exportFile,filename=row.filename,assetId=row.assetId,imageField=row.imageField,rarity=row.rarity,limited=row.limited,limitedShiny=row.limitedShiny,
             definitionPath=row.definitionPath,skinDefinitionPath=row.skinDefinitionPath,sourcePath=row.sourcePath,provenance=row.provenance,
-            resolution=row.resolution,providerMethod=row.providerMethod,providerKey=row.providerKey,aliases=row.aliases,error=row.exportError,warning=row.warning,renderVersion=row.renderVersion,renderMode=row.renderMode,renderAngle=row.renderAngle,assetFailures=row.assetFailures,sourceComponents=row.sourceComponents,cloneComponents=row.cloneComponents,width=row.exportWidth,height=row.exportHeight})
+            resolution=row.resolution,providerMethod=row.providerMethod,providerKey=row.providerKey,aliases=row.aliases,error=row.exportError,warning=row.warning,renderVersion=row.renderVersion,renderMode=row.renderMode,renderAngle=row.renderAngle,frontSource=row.frontSource,assetFailures=row.assetFailures,sourceComponents=row.sourceComponents,cloneComponents=row.cloneComponents,width=row.exportWidth,height=row.exportHeight})
     end
     for _,entry in ipairs(moduleAudit) do
         if entry.status=="require_failed" or entry.status=="parse_failed" or entry.status=="non_table" or entry.status=="root_missing" or entry.status=="definition_conflict" then counts.moduleErrors=counts.moduleErrors+1 end
@@ -851,7 +882,7 @@ local function capture(row)
     if cancel or closed then error("Stopped") end
     local job=session.."-"..Http:GenerateGUID(false)
     writefile(OUT.."/capture_request.json",Http:JSONEncode({format="SeashopCaptureJobV2",token=job,
-        id=row.id,filename=row.filename,name=row.name,category=row.category,pixels=SIDE,
+        id=row.id,filename=row.filename,name=row.name,category=row.category,pixels=SIDE,requestedAt=os.time(),
         kind=(not row.assetId and row.category=="items" and not row.portrait) and "model_item" or "portrait"}))
     local untilTime=os.clock()+30
     repeat
@@ -875,7 +906,7 @@ local function restoreProgress()
     for _,row in ipairs(rows) do
         local record=byKey[row.key]
         local expected=OUT.."/"..row.category.."/"..row.filename..".png"
-        if record and record.status=="saved" and record.file==expected and record.renderVersion==RENDER_VERSION and (record.renderAngle or 0)==(angles[row.key] or 0) then
+        if record and record.status=="saved" and record.file==expected and (record.renderVersion==RENDER_VERSION or record.renderMode=="original_pixels" or record.renderMode=="icon_render") and (record.renderAngle or 0)==(angles[row.key] or 0) then
             local valid,bytes=pcall(readfile,expected)
             if valid and pcall(checkPNG,bytes) then
                 row.exportStatus="saved";row.exportFile=expected;row.exportWidth=record.width;row.exportHeight=record.height;row.renderVersion=record.renderVersion;row.renderMode=record.renderMode;row.renderAngle=record.renderAngle
@@ -1043,7 +1074,7 @@ local function saveAll()
 end
 back.Activated:Connect(function() if not busy then index=index-1;show() end end)
 nextButton.Activated:Connect(function() if not busy then index=index+1;show() end end)
-turn.Activated:Connect(function() if not busy and rows[index] then local k=rows[index].key;angles[k]=((angles[k] or 0)+180)%360;rows[index].exportStatus=nil;show() end end)
+turn.Activated:Connect(function() if not busy and rows[index] then local k=rows[index].key;angles[k]=((angles[k] or 0)+180)%360;pcall(writefile,OUT.."/render_angles.json",Http:JSONEncode(angles));rows[index].exportStatus=nil;show() end end)
 rescan.Activated:Connect(function() if not busy and not previewing and not scanning then scan();persist() end end)
 collect.Activated:Connect(function()
     if busy or previewing or collecting or scanning then return end

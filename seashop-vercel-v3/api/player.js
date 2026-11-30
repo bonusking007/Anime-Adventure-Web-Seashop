@@ -32,12 +32,18 @@ function cleanTraits(value) {
   });
 }
 
+const cleanRarity = value => {
+  const key = name(value).trim().toLowerCase();
+  return ['common', 'uncommon', 'rare', 'epic', 'legendary', 'mythic', 'mythical', 'secret', 'exclusive'].includes(key) ? key : null;
+};
+const cleanLimited = value => typeof value === 'boolean' ? value : null;
+
 function cleanRewards(value, limit = 50) {
   if (!Array.isArray(value)) return [];
   return value.slice(0, limit).flatMap(item => {
     const label = name(item?.name).trim();
     const count = amount(item?.amount);
-    return label && count !== null ? [{ name: label, amount: count, id: name(item.id) || null, imageId: imageId(item.imageId) }] : [];
+    return label && count !== null ? [{ name: label, amount: count, id: name(item.id) || null, imageId: imageId(item.imageId), rarity: cleanRarity(item.rarity), limited: cleanLimited(item.limited) }] : [];
   });
 }
 
@@ -49,7 +55,7 @@ function cleanTeam(value) {
     const slot = unit?.slot;
     if (!label || !Number.isInteger(slot) || slot < 1 || slot > 6 || bySlot.has(slot)) continue;
     const traits = cleanTraits(unit.traits);
-    bySlot.set(slot, { slot, id: name(unit.id) || null, name: label, level: amount(unit.level), traits, rarity: name(unit.rarity) || null, shiny: unit.shiny === true });
+    bySlot.set(slot, { slot, id: name(unit.id) || null, name: label, level: amount(unit.level), traits, rarity: cleanRarity(unit.rarity), limited: cleanLimited(unit.limited), shiny: unit.shiny === true });
   }
   return [...bySlot.values()].sort((a, b) => a.slot - b.slot);
 }
@@ -61,7 +67,7 @@ function cleanUnits(value, limit = 300) {
     const label = name(unit?.name).trim();
     if (!label) return [];
     const traits = cleanTraits(unit.traits);
-    return [{ name: label, level: amount(unit.level), id: name(unit.id) || null, traits, rarity: name(unit.rarity) || null, xp: amount(unit.xp), shiny: unit.shiny === true }];
+    return [{ name: label, level: amount(unit.level), id: name(unit.id) || null, traits, rarity: cleanRarity(unit.rarity), limited: cleanLimited(unit.limited), xp: amount(unit.xp), shiny: unit.shiny === true }];
   });
 }
 

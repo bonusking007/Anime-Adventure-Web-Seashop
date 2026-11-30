@@ -1,14 +1,13 @@
-# SEASHOP v3.2.0
+# SEASHOP v3.5.0
 
-รอบนี้เปลี่ยนตัวส่งออกเป็น Full Data catalogue ไม่จำกัดรายชื่อไอเทม/Unit ตามบัญชี
-เครื่องมือและวิธีใช้ทั้งหมดอยู่ tools/artwork/README-TH.txt
+Helper เลือก workspace / Seashop_Targeted_Paths / PNG_Checked ได้ และเปิดรอก่อน Lua ได้
+แก้การข้ามงาน Lua ที่ส่งค้างไว้ตอน Start watcher
 
-ข้อมูลจาก dump ที่ตรวจด้วย Lua parser: Item 551 ID + Unit 1,201 ID = 1,752 definitions
-ตัวเลขนี้เป็นรายชื่อใน dump ไม่ใช่จำนวนภาพที่เซฟสำเร็จและไม่รับรองว่าเท่ากับเกมปัจจุบัน
-ตัวส่งออกจะอ่าน live Data ก่อน แล้วใช้ snapshot เฉพาะรายการที่อ่านไม่ได้ พร้อมระบุ provenance
+เพิ่มกรอบความแรร์บนการ์ดยูนิตและไอเทม, Rainbow สำหรับ Mythic, Secret แดง, Limited/Shiny ตามข้อมูลจริง
+Tracker, API, export manifest และ Apply ส่งต่อ metadata เดียวกัน
+ข้อมูลสำรองจาก game dump อยู่ public/assets/game-metadata.js; ค่าใหม่จาก Tracker มีลำดับสูงกว่า
+ยังมี Wiki 431 รายการ (282 ไฟล์) และภาพที่นำเข้าใหม่มีลำดับสูงกว่า Wiki
+รายการที่ขาดรูปยังต้องแก้แหล่งรูปแยกต่างหาก
 
-เว็บจับคู่ภาพตาม ID ก่อนชื่อ และ API ทีมเก็บ ID เมื่อ Tracker ส่งมา
-แค็ตตาล็อกภาพเดิมยังอยู่ ภาพใหม่จะเพิ่มหลังรัน Save All และ Apply ด้วย helper รุ่นนี้
-ตอนนี้ไม่ได้มี PNG ใหม่ครบทั้งเกมแล้ว และยังไม่ได้ deploy ขึ้นเว็บจริงจากที่นี่
-
-Root Directory ยังคง seashop-vercel-v3 และชื่อไฟล์ตัวส่งออกยังเป็น Seashop_PNG_Export.lua
+ดูวิธีอัปเดตใน UPDATE-README.txt
+ยังไม่ได้ deploy เว็บจริง และยังไม่ได้ทดสอบการเรนเดอร์ใน Roblox จริง

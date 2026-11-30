@@ -1,0 +1,2740 @@
+{
+  "source": "https://bloxdex.gg/games/anime-adventures/wiki/units",
+  "upstream": "https://animeadventures.fandom.com/wiki/Unit_List",
+  "retrievedAt": "2026-11-30",
+  "license": "CC BY-SA 3.0 for applicable community wiki imagery; game assets belong to their respective owners.",
+  "records": [
+    {
+      "name": "Agony (Divine)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/agony-divine",
+      "originalImage": "https://bloxdex.gg/media/e/13357/05407686c0c7317f-256.webp",
+      "local": "wiki/units/05407686c0c7317f.webp"
+    },
+    {
+      "name": "Agony (Path)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/agony-path",
+      "originalImage": "https://bloxdex.gg/media/e/13352/05407686c0c7317f-256.webp",
+      "local": "wiki/units/05407686c0c7317f.webp"
+    },
+    {
+      "name": "Akemy",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/akemy",
+      "originalImage": "https://bloxdex.gg/media/e/13195/1f78ee8e0133d3d6-256.webp",
+      "local": "wiki/units/1f78ee8e0133d3d6.webp"
+    },
+    {
+      "name": "Akemy (Fallen Angel)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/akemy-fallen-angel",
+      "originalImage": "https://bloxdex.gg/media/e/13194/1f78ee8e0133d3d6-256.webp",
+      "local": "wiki/units/1f78ee8e0133d3d6.webp"
+    },
+    {
+      "name": "Alien King",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/alien-king",
+      "originalImage": "https://bloxdex.gg/media/e/13139/3597da2e83f6145b-256.webp",
+      "local": "wiki/units/3597da2e83f6145b.webp"
+    },
+    {
+      "name": "Android AAA",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/android-aaa",
+      "originalImage": "https://bloxdex.gg/media/e/13135/41dc5dbe5c879ca4-256.webp",
+      "local": "wiki/units/41dc5dbe5c879ca4.webp"
+    },
+    {
+      "name": "Ant",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/ant",
+      "originalImage": "https://bloxdex.gg/media/e/12984/a4c78e5d935c9f44-256.webp",
+      "local": "wiki/units/a4c78e5d935c9f44.webp"
+    },
+    {
+      "name": "Aquatic Mage",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/aquatic-mage",
+      "originalImage": "https://bloxdex.gg/media/e/13069/3935f1be389be4b6-256.webp",
+      "local": "wiki/units/3935f1be389be4b6.webp"
+    },
+    {
+      "name": "Aquatic Mage (Valkyrie Armor)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/aquatic-mage-valkyrie-armor",
+      "originalImage": "https://bloxdex.gg/media/e/13073/3935f1be389be4b6-256.webp",
+      "local": "wiki/units/3935f1be389be4b6.webp"
+    },
+    {
+      "name": "Ariva",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/ariva",
+      "originalImage": "https://bloxdex.gg/media/e/12971/48ff287d02ba9069-256.webp",
+      "local": "wiki/units/48ff287d02ba9069.webp"
+    },
+    {
+      "name": "Ariva (Reaper)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/ariva-reaper",
+      "originalImage": "https://bloxdex.gg/media/e/12979/48ff287d02ba9069-256.webp",
+      "local": "wiki/units/48ff287d02ba9069.webp"
+    },
+    {
+      "name": "Arlem",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/arlem",
+      "originalImage": "https://bloxdex.gg/media/e/12906/559f7e0bea13d2f8-256.webp",
+      "local": "wiki/units/559f7e0bea13d2f8.webp"
+    },
+    {
+      "name": "Ash Lord",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/ash-lord",
+      "originalImage": "https://bloxdex.gg/media/e/13008/9c9237241df0e3d9-256.webp",
+      "local": "wiki/units/9c9237241df0e3d9.webp"
+    },
+    {
+      "name": "Ash Lord (Ignite)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/ash-lord-ignite",
+      "originalImage": "https://bloxdex.gg/media/e/12996/9c9237241df0e3d9-256.webp",
+      "local": "wiki/units/9c9237241df0e3d9.webp"
+    },
+    {
+      "name": "Ashborn",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/ashborn",
+      "originalImage": "https://bloxdex.gg/media/e/13182/1f2c55847fa42d1a-256.webp",
+      "local": "wiki/units/1f2c55847fa42d1a.webp"
+    },
+    {
+      "name": "Ashborn (Decay)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/ashborn-decay",
+      "originalImage": "https://bloxdex.gg/media/e/13183/1f2c55847fa42d1a-256.webp",
+      "local": "wiki/units/1f2c55847fa42d1a.webp"
+    },
+    {
+      "name": "Berserker",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/berserker",
+      "originalImage": "https://bloxdex.gg/media/e/13258/2f8666b07dfef41f-256.webp",
+      "local": "wiki/units/2f8666b07dfef41f.webp"
+    },
+    {
+      "name": "Berserker (Rage)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/berserker-rage",
+      "originalImage": "https://bloxdex.gg/media/e/13263/583b411b48690db1-256.webp",
+      "local": "wiki/units/583b411b48690db1.webp"
+    },
+    {
+      "name": "Black Assassin",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/black-assassin",
+      "originalImage": "https://bloxdex.gg/media/e/13429/1513a1b9acb706d6-256.webp",
+      "local": "wiki/units/1513a1b9acb706d6.webp"
+    },
+    {
+      "name": "Black Assassin (Reaper)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/black-assassin-reaper",
+      "originalImage": "https://bloxdex.gg/media/e/13430/1513a1b9acb706d6-256.webp",
+      "local": "wiki/units/1513a1b9acb706d6.webp"
+    },
+    {
+      "name": "Black Blade",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/black-blade",
+      "originalImage": "https://bloxdex.gg/media/e/13068/2b4c49ee039fde80-256.webp",
+      "local": "wiki/units/2b4c49ee039fde80.webp"
+    },
+    {
+      "name": "Black Dog",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/black-dog",
+      "originalImage": "https://bloxdex.gg/media/e/13328/93e38c2d57ab4f26-256.webp",
+      "local": "wiki/units/93e38c2d57ab4f26.webp"
+    },
+    {
+      "name": "Black Dog (HellHound)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/black-dog-hellhound",
+      "originalImage": "https://bloxdex.gg/media/e/13334/8ff1475669c8b5d1-256.webp",
+      "local": "wiki/units/8ff1475669c8b5d1.webp"
+    },
+    {
+      "name": "Blackhair",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/blackhair",
+      "originalImage": "https://bloxdex.gg/media/e/12955/8e8e627d84a53caf-256.webp",
+      "local": "wiki/units/8e8e627d84a53caf.webp"
+    },
+    {
+      "name": "Blade Beast",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/blade-beast",
+      "originalImage": "https://bloxdex.gg/media/e/13119/dd7f555790e9d223-256.webp",
+      "local": "wiki/units/dd7f555790e9d223.webp"
+    },
+    {
+      "name": "Blade Beast (Hybrid)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/blade-beast-hybrid",
+      "originalImage": "https://bloxdex.gg/media/e/13123/dd7f555790e9d223-256.webp",
+      "local": "wiki/units/dd7f555790e9d223.webp"
+    },
+    {
+      "name": "Blade Beast (Past)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/blade-beast-past",
+      "originalImage": "https://bloxdex.gg/media/e/13129/0460d3feee73ea63-256.webp",
+      "local": "wiki/units/0460d3feee73ea63.webp"
+    },
+    {
+      "name": "Bleed Queen",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/bleed-queen",
+      "originalImage": "https://bloxdex.gg/media/e/13189/5cac92fdc4844182-256.webp",
+      "local": "wiki/units/5cac92fdc4844182.webp"
+    },
+    {
+      "name": "Blood",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/blood",
+      "originalImage": "https://bloxdex.gg/media/e/13120/f70c9e6171fc262a-256.webp",
+      "local": "wiki/units/f70c9e6171fc262a.webp"
+    },
+    {
+      "name": "Blood (Unleashed)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/blood-unleashed",
+      "originalImage": "https://bloxdex.gg/media/e/13124/f70c9e6171fc262a-256.webp",
+      "local": "wiki/units/f70c9e6171fc262a.webp"
+    },
+    {
+      "name": "Bloodcry",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/bloodcry",
+      "originalImage": "https://bloxdex.gg/media/e/13288/5e3bb0dba4f6a222-256.webp",
+      "local": "wiki/units/5e3bb0dba4f6a222.webp"
+    },
+    {
+      "name": "Bloodcry (Fallen)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/bloodcry-fallen",
+      "originalImage": "https://bloxdex.gg/media/e/13291/049a4f657ebaef65-256.webp",
+      "local": "wiki/units/049a4f657ebaef65.webp"
+    },
+    {
+      "name": "Blue Devil",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/blue-devil",
+      "originalImage": "https://bloxdex.gg/media/e/13014/fd10f6d92956616d-256.webp",
+      "local": "wiki/units/fd10f6d92956616d.webp"
+    },
+    {
+      "name": "Bodybuilder",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/bodybuilder",
+      "originalImage": "https://bloxdex.gg/media/e/13242/4bfeb4b844ea4b88-256.webp",
+      "local": "wiki/units/4bfeb4b844ea4b88.webp"
+    },
+    {
+      "name": "Bodybuilder (Muscles)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/bodybuilder-muscles",
+      "originalImage": "https://bloxdex.gg/media/e/13243/4bfeb4b844ea4b88-256.webp",
+      "local": "wiki/units/4bfeb4b844ea4b88.webp"
+    },
+    {
+      "name": "Bombietta",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/bombietta",
+      "originalImage": "https://bloxdex.gg/media/e/13309/3fea36a07a9da3d6-256.webp",
+      "local": "wiki/units/3fea36a07a9da3d6.webp"
+    },
+    {
+      "name": "Boxer",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/boxer",
+      "originalImage": "https://bloxdex.gg/media/e/13228/e2187eccf159947c-256.webp",
+      "local": "wiki/units/e2187eccf159947c.webp"
+    },
+    {
+      "name": "Bozo",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/bozo",
+      "originalImage": "https://bloxdex.gg/media/e/13190/415dc566a5a7f4aa-256.webp",
+      "local": "wiki/units/415dc566a5a7f4aa.webp"
+    },
+    {
+      "name": "Brawler",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/brawler",
+      "originalImage": "https://bloxdex.gg/media/e/13268/9694927afbcb348f-256.webp",
+      "local": "wiki/units/9694927afbcb348f.webp"
+    },
+    {
+      "name": "Brawler (Soul)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/brawler-soul",
+      "originalImage": "https://bloxdex.gg/media/e/13269/9694927afbcb348f-256.webp",
+      "local": "wiki/units/9694927afbcb348f.webp"
+    },
+    {
+      "name": "Bro",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/bro",
+      "originalImage": "https://bloxdex.gg/media/e/12900/24c77ace35370e69-256.webp",
+      "local": "wiki/units/24c77ace35370e69.webp"
+    },
+    {
+      "name": "Bubblegum",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/bubblegum",
+      "originalImage": "https://bloxdex.gg/media/e/13363/4b8d6f8bdbc191d8-256.webp",
+      "local": "wiki/units/4b8d6f8bdbc191d8.webp"
+    },
+    {
+      "name": "Bubblegum (Ultimate)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/bubblegum-ultimate",
+      "originalImage": "https://bloxdex.gg/media/e/13367/4b8d6f8bdbc191d8-256.webp",
+      "local": "wiki/units/4b8d6f8bdbc191d8.webp"
+    },
+    {
+      "name": "Bulby",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/bulby",
+      "originalImage": "https://bloxdex.gg/media/e/12969/27cbf1826f9b55c3-256.webp",
+      "local": "wiki/units/27cbf1826f9b55c3.webp"
+    },
+    {
+      "name": "Bunny",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/bunny",
+      "originalImage": "https://bloxdex.gg/media/e/13199/fc1fc0cd421060a8-256.webp",
+      "local": "wiki/units/fc1fc0cd421060a8.webp"
+    },
+    {
+      "name": "Bunny (Night)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/bunny-night",
+      "originalImage": "https://bloxdex.gg/media/e/13202/dafafbf45b3e24a8-256.webp",
+      "local": "wiki/units/dafafbf45b3e24a8.webp"
+    },
+    {
+      "name": "C.E.O.",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/c-e-o",
+      "originalImage": "https://bloxdex.gg/media/e/12941/0eeee7378dd79876-256.webp",
+      "local": "wiki/units/0eeee7378dd79876.webp"
+    },
+    {
+      "name": "Calm Killer",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/calm-killer",
+      "originalImage": "https://bloxdex.gg/media/e/13303/5a6a678d32706370-256.webp",
+      "local": "wiki/units/5a6a678d32706370.webp"
+    },
+    {
+      "name": "Calm Killer (Meets the End)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/calm-killer-meets-the-end",
+      "originalImage": "https://bloxdex.gg/media/e/13305/5a6a678d32706370-256.webp",
+      "local": "wiki/units/5a6a678d32706370.webp"
+    },
+    {
+      "name": "Captain (God)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/captain-god",
+      "originalImage": "https://bloxdex.gg/media/e/13225/54b5edf9949dcdae-256.webp",
+      "local": "wiki/units/54b5edf9949dcdae.webp"
+    },
+    {
+      "name": "Captain (Timeskip)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/captain-timeskip",
+      "originalImage": "https://bloxdex.gg/media/e/13224/54b5edf9949dcdae-256.webp",
+      "local": "wiki/units/54b5edf9949dcdae.webp"
+    },
+    {
+      "name": "Carrot (Super III)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/carrot-super-iii",
+      "originalImage": "https://bloxdex.gg/media/e/13362/f4364831de7bd1ce-256.webp",
+      "local": "wiki/units/f4364831de7bd1ce.webp"
+    },
+    {
+      "name": "Carrot (Ultra)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/carrot-ultra",
+      "originalImage": "https://bloxdex.gg/media/e/13364/f4364831de7bd1ce-256.webp",
+      "local": "wiki/units/f4364831de7bd1ce.webp"
+    },
+    {
+      "name": "Cat Guard",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/cat-guard",
+      "originalImage": "https://bloxdex.gg/media/e/12980/d22a40c2e14a9ca2-256.webp",
+      "local": "wiki/units/d22a40c2e14a9ca2.webp"
+    },
+    {
+      "name": "Cat Guard (Ballet)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/cat-guard-ballet",
+      "originalImage": "https://bloxdex.gg/media/e/12981/d22a40c2e14a9ca2-256.webp",
+      "local": "wiki/units/d22a40c2e14a9ca2.webp"
+    },
+    {
+      "name": "Catgirl",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/catgirl",
+      "originalImage": "https://bloxdex.gg/media/e/13197/6f25249fd53a3ca7-256.webp",
+      "local": "wiki/units/6f25249fd53a3ca7.webp"
+    },
+    {
+      "name": "Catgirl (Hell-Cat)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/catgirl-hell-cat",
+      "originalImage": "https://bloxdex.gg/media/e/13196/6f25249fd53a3ca7-256.webp",
+      "local": "wiki/units/6f25249fd53a3ca7.webp"
+    },
+    {
+      "name": "Chairman Prayer Master",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/chairman-prayer-master",
+      "originalImage": "https://bloxdex.gg/media/e/13016/0b0fa36682813013-256.webp",
+      "local": "wiki/units/0b0fa36682813013.webp"
+    },
+    {
+      "name": "Chance",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/chance",
+      "originalImage": "https://bloxdex.gg/media/e/12982/1e47becf5f7e671d-256.webp",
+      "local": "wiki/units/1e47becf5f7e671d.webp"
+    },
+    {
+      "name": "Chance (Focus)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/chance-focus",
+      "originalImage": "https://bloxdex.gg/media/e/13000/1e47becf5f7e671d-256.webp",
+      "local": "wiki/units/1e47becf5f7e671d.webp"
+    },
+    {
+      "name": "Cherub",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/cherub",
+      "originalImage": "https://bloxdex.gg/media/e/13284/9c9be008bf9c7e57-256.webp",
+      "local": "wiki/units/9c9be008bf9c7e57.webp"
+    },
+    {
+      "name": "Cherub (Overseer)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/cherub-overseer",
+      "originalImage": "https://bloxdex.gg/media/e/13287/9c9be008bf9c7e57-256.webp",
+      "local": "wiki/units/9c9be008bf9c7e57.webp"
+    },
+    {
+      "name": "Chuuni",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/chuuni",
+      "originalImage": "https://bloxdex.gg/media/e/13436/9990db8ff0a8a06d-256.webp",
+      "local": "wiki/units/9990db8ff0a8a06d.webp"
+    },
+    {
+      "name": "Chuuni (Delusion)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/chuuni-delusion",
+      "originalImage": "https://bloxdex.gg/media/e/13437/feaecfc2386c1485-256.webp",
+      "local": "wiki/units/feaecfc2386c1485.webp"
+    },
+    {
+      "name": "Cold Mage",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/cold-mage",
+      "originalImage": "https://bloxdex.gg/media/e/13021/f066b0e0c6672784-256.webp",
+      "local": "wiki/units/f066b0e0c6672784.webp"
+    },
+    {
+      "name": "Cold Mage (Devil Slayer)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/cold-mage-devil-slayer",
+      "originalImage": "https://bloxdex.gg/media/e/13020/f066b0e0c6672784-256.webp",
+      "local": "wiki/units/f066b0e0c6672784.webp"
+    },
+    {
+      "name": "Commander",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/commander",
+      "originalImage": "https://bloxdex.gg/media/e/12956/38a3a463960c3a77-256.webp",
+      "local": "wiki/units/38a3a463960c3a77.webp"
+    },
+    {
+      "name": "Connor",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/connor",
+      "originalImage": "https://bloxdex.gg/media/e/13299/95c6797dd7c76ad7-256.webp",
+      "local": "wiki/units/95c6797dd7c76ad7.webp"
+    },
+    {
+      "name": "Connor (Wizard King)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/connor-wizard-king",
+      "originalImage": "https://bloxdex.gg/media/e/13298/95c6797dd7c76ad7-256.webp",
+      "local": "wiki/units/95c6797dd7c76ad7.webp"
+    },
+    {
+      "name": "Cotton",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/cotton",
+      "originalImage": "https://bloxdex.gg/media/e/13240/e5faa441972fa35d-256.webp",
+      "local": "wiki/units/e5faa441972fa35d.webp"
+    },
+    {
+      "name": "Cotton (Sheep)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/cotton-sheep",
+      "originalImage": "https://bloxdex.gg/media/e/13241/e5faa441972fa35d-256.webp",
+      "local": "wiki/units/e5faa441972fa35d.webp"
+    },
+    {
+      "name": "Cowardly",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/cowardly",
+      "originalImage": "https://bloxdex.gg/media/e/13122/756534efd6fd3fa4-256.webp",
+      "local": "wiki/units/756534efd6fd3fa4.webp"
+    },
+    {
+      "name": "Cream",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/cream",
+      "originalImage": "https://bloxdex.gg/media/e/13382/8debfd583d43085a-256.webp",
+      "local": "wiki/units/8debfd583d43085a.webp"
+    },
+    {
+      "name": "Cream (Void)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/cream-void",
+      "originalImage": "https://bloxdex.gg/media/e/13386/8debfd583d43085a-256.webp",
+      "local": "wiki/units/8debfd583d43085a.webp"
+    },
+    {
+      "name": "Crimson Thief",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/crimson-thief",
+      "originalImage": "https://bloxdex.gg/media/e/13156/0037490cc49f37ee-256.webp",
+      "local": "wiki/units/0037490cc49f37ee.webp"
+    },
+    {
+      "name": "Crimson Thief (Hunt)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/crimson-thief-hunt",
+      "originalImage": "https://bloxdex.gg/media/e/13163/0037490cc49f37ee-256.webp",
+      "local": "wiki/units/0037490cc49f37ee.webp"
+    },
+    {
+      "name": "Crusader",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/crusader",
+      "originalImage": "https://bloxdex.gg/media/e/13248/abe3a93cd49b7d35-256.webp",
+      "local": "wiki/units/abe3a93cd49b7d35.webp"
+    },
+    {
+      "name": "Crush",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/crush",
+      "originalImage": "https://bloxdex.gg/media/e/13026/d929b4db6310bd8b-256.webp",
+      "local": "wiki/units/d929b4db6310bd8b.webp"
+    },
+    {
+      "name": "Crush (Ace)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/crush-ace",
+      "originalImage": "https://bloxdex.gg/media/e/13027/d929b4db6310bd8b-256.webp",
+      "local": "wiki/units/d929b4db6310bd8b.webp"
+    },
+    {
+      "name": "Crystal Rose",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/crystal-rose",
+      "originalImage": "https://bloxdex.gg/media/e/13289/93d9f67d0c731e83-256.webp",
+      "local": "wiki/units/93d9f67d0c731e83.webp"
+    },
+    {
+      "name": "Crystal Rose (Impact)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/crystal-rose-impact",
+      "originalImage": "https://bloxdex.gg/media/e/13292/93d9f67d0c731e83-256.webp",
+      "local": "wiki/units/93d9f67d0c731e83.webp"
+    },
+    {
+      "name": "Curse",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/curse",
+      "originalImage": "https://bloxdex.gg/media/e/13118/cefff8635439b066-256.webp",
+      "local": "wiki/units/cefff8635439b066.webp"
+    },
+    {
+      "name": "Curse (Contract)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/curse-contract",
+      "originalImage": "https://bloxdex.gg/media/e/13127/cefff8635439b066-256.webp",
+      "local": "wiki/units/cefff8635439b066.webp"
+    },
+    {
+      "name": "Cursed King",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/cursed-king",
+      "originalImage": "https://bloxdex.gg/media/e/13054/1a6693d1f414d974-256.webp",
+      "local": "wiki/units/1a6693d1f414d974.webp"
+    },
+    {
+      "name": "Cyborg (Incinerate)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/cyborg-incinerate",
+      "originalImage": "https://bloxdex.gg/media/e/13131/6052b86b45e94744-256.webp",
+      "local": "wiki/units/6052b86b45e94744.webp"
+    },
+    {
+      "name": "Cyborg (Overdrive)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/cyborg-overdrive",
+      "originalImage": "https://bloxdex.gg/media/e/13130/6052b86b45e94744-256.webp",
+      "local": "wiki/units/6052b86b45e94744.webp"
+    },
+    {
+      "name": "Dark Mage",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/dark-mage",
+      "originalImage": "https://bloxdex.gg/media/e/13376/ae4701f33d39424b-256.webp",
+      "local": "wiki/units/ae4701f33d39424b.webp"
+    },
+    {
+      "name": "Dark Mage (Fallen Star)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/dark-mage-fallen-star",
+      "originalImage": "https://bloxdex.gg/media/e/13393/783c3bbfc0fbb284-256.webp",
+      "local": "wiki/units/783c3bbfc0fbb284.webp"
+    },
+    {
+      "name": "Death Ninja",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/death-ninja",
+      "originalImage": "https://bloxdex.gg/media/e/13340/8517d91f9504467c-256.webp",
+      "local": "wiki/units/8517d91f9504467c.webp"
+    },
+    {
+      "name": "Death Ninja (Immortal Butcher)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/death-ninja-immortal-butcher",
+      "originalImage": "https://bloxdex.gg/media/e/13345/8517d91f9504467c-256.webp",
+      "local": "wiki/units/8517d91f9504467c.webp"
+    },
+    {
+      "name": "Deer-tan",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/deer-tan",
+      "originalImage": "https://bloxdex.gg/media/e/13398/baa6cd91a0403fd3-256.webp",
+      "local": "wiki/units/baa6cd91a0403fd3.webp"
+    },
+    {
+      "name": "Delinquent (Serious)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/delinquent-serious",
+      "originalImage": "https://bloxdex.gg/media/e/13091/b619597649e03400-256.webp",
+      "local": "wiki/units/b619597649e03400.webp"
+    },
+    {
+      "name": "Delinquent (The Universe)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/delinquent-the-universe",
+      "originalImage": "https://bloxdex.gg/media/e/13093/f6ee737d0eba6800-256.webp",
+      "local": "wiki/units/f6ee737d0eba6800.webp"
+    },
+    {
+      "name": "Demihuman",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/demihuman",
+      "originalImage": "https://bloxdex.gg/media/e/13417/6ec737bb2247b79d-256.webp",
+      "local": "wiki/units/6ec737bb2247b79d.webp"
+    },
+    {
+      "name": "Demihuman (Gamer)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/demihuman-gamer",
+      "originalImage": "https://bloxdex.gg/media/e/13419/6ec737bb2247b79d-256.webp",
+      "local": "wiki/units/6ec737bb2247b79d.webp"
+    },
+    {
+      "name": "Demonshade",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/demonshade",
+      "originalImage": "https://bloxdex.gg/media/e/13100/23a44304fc58edd9-256.webp",
+      "local": "wiki/units/23a44304fc58edd9.webp"
+    },
+    {
+      "name": "Dispenser",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/dispenser",
+      "originalImage": "https://bloxdex.gg/media/e/13413/cfeef036979dc38b-256.webp",
+      "local": "wiki/units/cfeef036979dc38b.webp"
+    },
+    {
+      "name": "Dog Demon",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/dog-demon",
+      "originalImage": "https://bloxdex.gg/media/e/13169/70d69b18c83ff6e8-256.webp",
+      "local": "wiki/units/70d69b18c83ff6e8.webp"
+    },
+    {
+      "name": "Doll",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/doll",
+      "originalImage": "https://bloxdex.gg/media/e/13157/62065fdba562f71c-256.webp",
+      "local": "wiki/units/62065fdba562f71c.webp"
+    },
+    {
+      "name": "Doll (Spirit Archer)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/doll-spirit-archer",
+      "originalImage": "https://bloxdex.gg/media/e/13159/62065fdba562f71c-256.webp",
+      "local": "wiki/units/62065fdba562f71c.webp"
+    },
+    {
+      "name": "Dolphin",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/dolphin",
+      "originalImage": "https://bloxdex.gg/media/e/13094/77eb239bc84a1fc7-256.webp",
+      "local": "wiki/units/77eb239bc84a1fc7.webp"
+    },
+    {
+      "name": "Donut",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/donut",
+      "originalImage": "https://bloxdex.gg/media/e/12904/044765e0f0695605-256.webp",
+      "local": "wiki/units/044765e0f0695605.webp"
+    },
+    {
+      "name": "Donut (ABLAZE)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/donut-ablaze",
+      "originalImage": "https://bloxdex.gg/media/e/13009/044765e0f0695605-256.webp",
+      "local": "wiki/units/044765e0f0695605.webp"
+    },
+    {
+      "name": "Dracula",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/dracula",
+      "originalImage": "https://bloxdex.gg/media/e/13336/d228fc6731ea2ef4-256.webp",
+      "local": "wiki/units/d228fc6731ea2ef4.webp"
+    },
+    {
+      "name": "Dragon Knight",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/dragon-knight",
+      "originalImage": "https://bloxdex.gg/media/e/13271/6d2c19086c40d8c8-256.webp",
+      "local": "wiki/units/6d2c19086c40d8c8.webp"
+    },
+    {
+      "name": "Dragon Knight (Gauntlet)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/dragon-knight-gauntlet",
+      "originalImage": "https://bloxdex.gg/media/e/13270/d8b9d498fab5e8c3-256.webp",
+      "local": "wiki/units/d8b9d498fab5e8c3.webp"
+    },
+    {
+      "name": "Dragonslayer",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/dragonslayer",
+      "originalImage": "https://bloxdex.gg/media/e/13019/fad0628a9ac048e3-256.webp",
+      "local": "wiki/units/fad0628a9ac048e3.webp"
+    },
+    {
+      "name": "Dragonslayer (Lightning Mode)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/dragonslayer-lightning-mode",
+      "originalImage": "https://bloxdex.gg/media/e/13025/fad0628a9ac048e3-256.webp",
+      "local": "wiki/units/fad0628a9ac048e3.webp"
+    },
+    {
+      "name": "Dreamer",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/dreamer",
+      "originalImage": "https://bloxdex.gg/media/e/13377/414f971defcc76e6-256.webp",
+      "local": "wiki/units/414f971defcc76e6.webp"
+    },
+    {
+      "name": "Dreamer (Visionary)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/dreamer-visionary",
+      "originalImage": "https://bloxdex.gg/media/e/13399/414f971defcc76e6-256.webp",
+      "local": "wiki/units/414f971defcc76e6.webp"
+    },
+    {
+      "name": "Eccentric Researcher",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/eccentric-researcher",
+      "originalImage": "https://bloxdex.gg/media/e/13173/2b6e3381373aa412-256.webp",
+      "local": "wiki/units/2b6e3381373aa412.webp"
+    },
+    {
+      "name": "Eccentric Researcher (Captain)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/eccentric-researcher-captain",
+      "originalImage": "https://bloxdex.gg/media/e/13178/2b6e3381373aa412-256.webp",
+      "local": "wiki/units/2b6e3381373aa412.webp"
+    },
+    {
+      "name": "Elf Mage",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/elf-mage",
+      "originalImage": "https://bloxdex.gg/media/e/13375/f06e7db0ce8cee88-256.webp",
+      "local": "wiki/units/f06e7db0ce8cee88.webp"
+    },
+    {
+      "name": "Elf Mage (Aura)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/elf-mage-aura",
+      "originalImage": "https://bloxdex.gg/media/e/13390/6af49d5de3828e42-256.webp",
+      "local": "wiki/units/6af49d5de3828e42.webp"
+    },
+    {
+      "name": "Elf Spirit",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/elf-spirit",
+      "originalImage": "https://bloxdex.gg/media/e/13064/5b77f7a6b9ac17f9-256.webp",
+      "local": "wiki/units/5b77f7a6b9ac17f9.webp"
+    },
+    {
+      "name": "Elf Spirit (Wind)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/elf-spirit-wind",
+      "originalImage": "https://bloxdex.gg/media/e/13071/5b77f7a6b9ac17f9-256.webp",
+      "local": "wiki/units/5b77f7a6b9ac17f9.webp"
+    },
+    {
+      "name": "Elfy",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/elfy",
+      "originalImage": "https://bloxdex.gg/media/e/13250/2cdf9518af0765f0-256.webp",
+      "local": "wiki/units/2cdf9518af0765f0.webp"
+    },
+    {
+      "name": "Elfy (Sylph)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/elfy-sylph",
+      "originalImage": "https://bloxdex.gg/media/e/13256/2cdf9518af0765f0-256.webp",
+      "local": "wiki/units/2cdf9518af0765f0.webp"
+    },
+    {
+      "name": "Elize",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/elize",
+      "originalImage": "https://bloxdex.gg/media/e/13033/67a5eddb4beb1bc8-256.webp",
+      "local": "wiki/units/67a5eddb4beb1bc8.webp"
+    },
+    {
+      "name": "Elize (Lightning)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/elize-lightning",
+      "originalImage": "https://bloxdex.gg/media/e/13032/2ad5ffce65a0ab00-256.webp",
+      "local": "wiki/units/2ad5ffce65a0ab00.webp"
+    },
+    {
+      "name": "Elize (True Heart)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/elize-true-heart",
+      "originalImage": "https://bloxdex.gg/media/e/13034/20d880940ccf247b-256.webp",
+      "local": "wiki/units/20d880940ccf247b.webp"
+    },
+    {
+      "name": "Elize (Valkyrie)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/elize-valkyrie",
+      "originalImage": "https://bloxdex.gg/media/e/13031/323e90f85732e1b6-256.webp",
+      "local": "wiki/units/323e90f85732e1b6.webp"
+    },
+    {
+      "name": "Elyssia",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/elyssia",
+      "originalImage": "https://bloxdex.gg/media/e/13422/2ac8fc978ec6a225-256.webp",
+      "local": "wiki/units/2ac8fc978ec6a225.webp"
+    },
+    {
+      "name": "Elyssia (Abyssal)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/elyssia-abyssal",
+      "originalImage": "https://bloxdex.gg/media/e/13428/2ac8fc978ec6a225-256.webp",
+      "local": "wiki/units/2ac8fc978ec6a225.webp"
+    },
+    {
+      "name": "Emperor Whitehair",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/emperor-whitehair",
+      "originalImage": "https://bloxdex.gg/media/e/13005/d3e1c78e310a1c9b-256.webp",
+      "local": "wiki/units/d3e1c78e310a1c9b.webp"
+    },
+    {
+      "name": "Enlightened",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/enlightened",
+      "originalImage": "https://bloxdex.gg/media/e/13381/7f7faf4454d932b6-256.webp",
+      "local": "wiki/units/7f7faf4454d932b6.webp"
+    },
+    {
+      "name": "Eta",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/eta",
+      "originalImage": "https://bloxdex.gg/media/e/12970/1e4b98197fc5628c-256.webp",
+      "local": "wiki/units/1e4b98197fc5628c.webp"
+    },
+    {
+      "name": "Eta (One-Eye)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/eta-one-eye",
+      "originalImage": "https://bloxdex.gg/media/e/12976/1e4b98197fc5628c-256.webp",
+      "local": "wiki/units/1e4b98197fc5628c.webp"
+    },
+    {
+      "name": "Experiment X (Imperfect)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/experiment-x-imperfect",
+      "originalImage": "https://bloxdex.gg/media/e/13041/d0716f52fbc5a56b-256.webp",
+      "local": "wiki/units/d0716f52fbc5a56b.webp"
+    },
+    {
+      "name": "Experiment X (Perfect)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/experiment-x-perfect",
+      "originalImage": "https://bloxdex.gg/media/e/13036/2183452f47a0e37e-256.webp",
+      "local": "wiki/units/2183452f47a0e37e.webp"
+    },
+    {
+      "name": "Experiment X (Semi-Perfect)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/experiment-x-semi-perfect",
+      "originalImage": "https://bloxdex.gg/media/e/13040/2183452f47a0e37e-256.webp",
+      "local": "wiki/units/2183452f47a0e37e.webp"
+    },
+    {
+      "name": "Experiment X (SUPER PERFECT)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/experiment-x-super-perfect",
+      "originalImage": "https://bloxdex.gg/media/e/13037/2183452f47a0e37e-256.webp",
+      "local": "wiki/units/2183452f47a0e37e.webp"
+    },
+    {
+      "name": "Fairy Ruler",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/fairy-ruler",
+      "originalImage": "https://bloxdex.gg/media/e/13161/c91d081591b66f7e-256.webp",
+      "local": "wiki/units/c91d081591b66f7e.webp"
+    },
+    {
+      "name": "Fairy Ruler (Sloth)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/fairy-ruler-sloth",
+      "originalImage": "https://bloxdex.gg/media/e/13162/c2f7e55acf747d79-256.webp",
+      "local": "wiki/units/c2f7e55acf747d79.webp"
+    },
+    {
+      "name": "Faker",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/faker",
+      "originalImage": "https://bloxdex.gg/media/e/13314/f2ed683962e8128c-256.webp",
+      "local": "wiki/units/f2ed683962e8128c.webp"
+    },
+    {
+      "name": "Faker (Hero's Soul)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/faker-heros-soul",
+      "originalImage": "https://bloxdex.gg/media/e/13317/f2ed683962e8128c-256.webp",
+      "local": "wiki/units/f2ed683962e8128c.webp"
+    },
+    {
+      "name": "Fan Ninja",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/fan-ninja",
+      "originalImage": "https://bloxdex.gg/media/e/13257/8cd5cbec09d53f9f-256.webp",
+      "local": "wiki/units/8cd5cbec09d53f9f.webp"
+    },
+    {
+      "name": "Fiend Girl",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/fiend-girl",
+      "originalImage": "https://bloxdex.gg/media/e/13341/01290f469574848c-256.webp",
+      "local": "wiki/units/01290f469574848c.webp"
+    },
+    {
+      "name": "Fiery Commander",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/fiery-commander",
+      "originalImage": "https://bloxdex.gg/media/e/13089/1742a7cf5acf09c8-256.webp",
+      "local": "wiki/units/1742a7cf5acf09c8.webp"
+    },
+    {
+      "name": "Fiery Commander (Hellfire)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/fiery-commander-hellfire",
+      "originalImage": "https://bloxdex.gg/media/e/13090/76aea0ecdf57f3ee-256.webp",
+      "local": "wiki/units/76aea0ecdf57f3ee.webp"
+    },
+    {
+      "name": "Fire Fist",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/fire-fist",
+      "originalImage": "https://bloxdex.gg/media/e/12931/cc5f79068821ba6a-256.webp",
+      "local": "wiki/units/cc5f79068821ba6a.webp"
+    },
+    {
+      "name": "Flamefeather",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/flamefeather",
+      "originalImage": "https://bloxdex.gg/media/e/13275/ca8f68561e9b16b0-256.webp",
+      "local": "wiki/units/ca8f68561e9b16b0.webp"
+    },
+    {
+      "name": "Flamefeather (Arcane Blaze)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/flamefeather-arcane-blaze",
+      "originalImage": "https://bloxdex.gg/media/e/13281/ca8f68561e9b16b0-256.webp",
+      "local": "wiki/units/ca8f68561e9b16b0.webp"
+    },
+    {
+      "name": "Flash Ninja",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/flash-ninja",
+      "originalImage": "https://bloxdex.gg/media/e/13286/4630eded7c81f98b-256.webp",
+      "local": "wiki/units/4630eded7c81f98b.webp"
+    },
+    {
+      "name": "Fleet Admiral Magma",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/fleet-admiral-magma",
+      "originalImage": "https://bloxdex.gg/media/e/12997/6e6780bdd5bf8599-256.webp",
+      "local": "wiki/units/6e6780bdd5bf8599.webp"
+    },
+    {
+      "name": "Flower Ninja",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/flower-ninja",
+      "originalImage": "https://bloxdex.gg/media/e/13272/4dc3af9a19e00329-256.webp",
+      "local": "wiki/units/4dc3af9a19e00329.webp"
+    },
+    {
+      "name": "Flower Ninja (Austere Flame)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/flower-ninja-austere-flame",
+      "originalImage": "https://bloxdex.gg/media/e/13273/4dc3af9a19e00329-256.webp",
+      "local": "wiki/units/4dc3af9a19e00329.webp"
+    },
+    {
+      "name": "Fox Ninja (Beast Cloak)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/fox-ninja-beast-cloak",
+      "originalImage": "https://bloxdex.gg/media/e/12938/7d1019be25f7ad25-256.webp",
+      "local": "wiki/units/7d1019be25f7ad25.webp"
+    },
+    {
+      "name": "Fox Ninja (Sage)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/fox-ninja-sage",
+      "originalImage": "https://bloxdex.gg/media/e/13347/7b2ba947473ac6e0-256.webp",
+      "local": "wiki/units/7b2ba947473ac6e0.webp"
+    },
+    {
+      "name": "Fridge",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/fridge",
+      "originalImage": "https://bloxdex.gg/media/e/13346/da659236c2db8dfd-256.webp",
+      "local": "wiki/units/da659236c2db8dfd.webp"
+    },
+    {
+      "name": "Frost Navy",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/frost-navy",
+      "originalImage": "https://bloxdex.gg/media/e/13114/27aefd4cdfc7e073-256.webp",
+      "local": "wiki/units/27aefd4cdfc7e073.webp"
+    },
+    {
+      "name": "Frost Navy (Blue Pigeon)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/frost-navy-blue-pigeon",
+      "originalImage": "https://bloxdex.gg/media/e/13113/27aefd4cdfc7e073-256.webp",
+      "local": "wiki/units/27aefd4cdfc7e073.webp"
+    },
+    {
+      "name": "Fused Hero",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/fused-hero",
+      "originalImage": "https://bloxdex.gg/media/e/13361/67594189e8530935-256.webp",
+      "local": "wiki/units/67594189e8530935.webp"
+    },
+    {
+      "name": "Future Goh",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/future-goh",
+      "originalImage": "https://bloxdex.gg/media/e/12936/2ce1cb378959b197-256.webp",
+      "local": "wiki/units/2ce1cb378959b197.webp"
+    },
+    {
+      "name": "Gambler",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/gambler",
+      "originalImage": "https://bloxdex.gg/media/e/13415/7fae27201269ff68-256.webp",
+      "local": "wiki/units/7fae27201269ff68.webp"
+    },
+    {
+      "name": "Gambler (Jackpot)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/gambler-jackpot",
+      "originalImage": "https://bloxdex.gg/media/e/13427/295646c5d52e5058-256.webp",
+      "local": "wiki/units/295646c5d52e5058.webp"
+    },
+    {
+      "name": "Gamer",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/gamer",
+      "originalImage": "https://bloxdex.gg/media/e/13246/d3ded370b7dc3dc8-256.webp",
+      "local": "wiki/units/d3ded370b7dc3dc8.webp"
+    },
+    {
+      "name": "Gamer Girl",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/gamer-girl",
+      "originalImage": "https://bloxdex.gg/media/e/13247/c48a31a991f9e991-256.webp",
+      "local": "wiki/units/c48a31a991f9e991.webp"
+    },
+    {
+      "name": "Gamer Girl (Flash)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/gamer-girl-flash",
+      "originalImage": "https://bloxdex.gg/media/e/13254/c48a31a991f9e991-256.webp",
+      "local": "wiki/units/c48a31a991f9e991.webp"
+    },
+    {
+      "name": "Gas",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/gas",
+      "originalImage": "https://bloxdex.gg/media/e/13338/8dd7667b10e6a18b-256.webp",
+      "local": "wiki/units/8dd7667b10e6a18b.webp"
+    },
+    {
+      "name": "Gas (Toxic)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/gas-toxic",
+      "originalImage": "https://bloxdex.gg/media/e/13344/8dd7667b10e6a18b-256.webp",
+      "local": "wiki/units/8dd7667b10e6a18b.webp"
+    },
+    {
+      "name": "Gazu",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/gazu",
+      "originalImage": "https://bloxdex.gg/media/e/13053/2a0be5bad0f8d5c0-256.webp",
+      "local": "wiki/units/2a0be5bad0f8d5c0.webp"
+    },
+    {
+      "name": "Gazu (Maximum)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/gazu-maximum",
+      "originalImage": "https://bloxdex.gg/media/e/13052/2a0be5bad0f8d5c0-256.webp",
+      "local": "wiki/units/2a0be5bad0f8d5c0.webp"
+    },
+    {
+      "name": "Gene (Adult)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/gene-adult",
+      "originalImage": "https://bloxdex.gg/media/e/12983/77f305362d47b568-256.webp",
+      "local": "wiki/units/77f305362d47b568.webp"
+    },
+    {
+      "name": "Ghost Lady",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/ghost-lady",
+      "originalImage": "https://bloxdex.gg/media/e/13055/a0d2baeb6bad3c6a-256.webp",
+      "local": "wiki/units/a0d2baeb6bad3c6a.webp"
+    },
+    {
+      "name": "Ghost Lady (Princess)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/ghost-lady-princess",
+      "originalImage": "https://bloxdex.gg/media/e/13058/a0d2baeb6bad3c6a-256.webp",
+      "local": "wiki/units/a0d2baeb6bad3c6a.webp"
+    },
+    {
+      "name": "Ghost-kun",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/ghost-kun",
+      "originalImage": "https://bloxdex.gg/media/e/13383/6ff1895572ee8600-256.webp",
+      "local": "wiki/units/6ff1895572ee8600.webp"
+    },
+    {
+      "name": "Ghost-kun (Bound)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/ghost-kun-bound",
+      "originalImage": "https://bloxdex.gg/media/e/13384/6ff1895572ee8600-256.webp",
+      "local": "wiki/units/6ff1895572ee8600.webp"
+    },
+    {
+      "name": "Ghosty",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/ghosty",
+      "originalImage": "https://bloxdex.gg/media/e/13117/126f7741c917d59c-256.webp",
+      "local": "wiki/units/126f7741c917d59c.webp"
+    },
+    {
+      "name": "Golden King",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/golden-king",
+      "originalImage": "https://bloxdex.gg/media/e/13310/84de5782d4c83585-256.webp",
+      "local": "wiki/units/84de5782d4c83585.webp"
+    },
+    {
+      "name": "Golden King (Lord of Heroes)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/golden-king-lord-of-heroes",
+      "originalImage": "https://bloxdex.gg/media/e/13318/84de5782d4c83585-256.webp",
+      "local": "wiki/units/84de5782d4c83585.webp"
+    },
+    {
+      "name": "Golden Navy",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/golden-navy",
+      "originalImage": "https://bloxdex.gg/media/e/13266/da5b3daaf8a3d20a-256.webp",
+      "local": "wiki/units/da5b3daaf8a3d20a.webp"
+    },
+    {
+      "name": "Golden Navy (Buddha)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/golden-navy-buddha",
+      "originalImage": "https://bloxdex.gg/media/e/13267/da5b3daaf8a3d20a-256.webp",
+      "local": "wiki/units/da5b3daaf8a3d20a.webp"
+    },
+    {
+      "name": "Golden Tyrant",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/golden-tyrant",
+      "originalImage": "https://bloxdex.gg/media/e/13172/cf93d82fc3b89e81-256.webp",
+      "local": "wiki/units/cf93d82fc3b89e81.webp"
+    },
+    {
+      "name": "Golden Tyrant (Emperor)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/golden-tyrant-emperor",
+      "originalImage": "https://bloxdex.gg/media/e/13174/cf93d82fc3b89e81-256.webp",
+      "local": "wiki/units/cf93d82fc3b89e81.webp"
+    },
+    {
+      "name": "Gravity Mage",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/gravity-mage",
+      "originalImage": "https://bloxdex.gg/media/e/13325/676248082475cdfb-256.webp",
+      "local": "wiki/units/676248082475cdfb.webp"
+    },
+    {
+      "name": "Gravity Mage (Void)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/gravity-mage-void",
+      "originalImage": "https://bloxdex.gg/media/e/13333/676248082475cdfb-256.webp",
+      "local": "wiki/units/676248082475cdfb.webp"
+    },
+    {
+      "name": "Gravity Navy",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/gravity-navy",
+      "originalImage": "https://bloxdex.gg/media/e/13220/52c7df81e0ede7a7-256.webp",
+      "local": "wiki/units/52c7df81e0ede7a7.webp"
+    },
+    {
+      "name": "Gravity Navy (Admiral)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/gravity-navy-admiral",
+      "originalImage": "https://bloxdex.gg/media/e/13221/52c7df81e0ede7a7-256.webp",
+      "local": "wiki/units/52c7df81e0ede7a7.webp"
+    },
+    {
+      "name": "Green Alien (Fusion)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/green-alien-fusion",
+      "originalImage": "https://bloxdex.gg/media/e/13176/8a7f7b3a4c7fc1a7-256.webp",
+      "local": "wiki/units/8a7f7b3a4c7fc1a7.webp"
+    },
+    {
+      "name": "Green Alien (Nameless)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/green-alien-nameless",
+      "originalImage": "https://bloxdex.gg/media/e/13177/8a7f7b3a4c7fc1a7-256.webp",
+      "local": "wiki/units/8a7f7b3a4c7fc1a7.webp"
+    },
+    {
+      "name": "Griffin",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/griffin",
+      "originalImage": "https://bloxdex.gg/media/e/13259/69bfb639992f3179-256.webp",
+      "local": "wiki/units/69bfb639992f3179.webp"
+    },
+    {
+      "name": "Griffin (Ascension)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/griffin-ascension",
+      "originalImage": "https://bloxdex.gg/media/e/13261/541f31420ef87784-256.webp",
+      "local": "wiki/units/541f31420ef87784.webp"
+    },
+    {
+      "name": "Griffin (Darkness)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/griffin-darkness",
+      "originalImage": "https://bloxdex.gg/media/e/13262/b851a2fa0215494a-256.webp",
+      "local": "wiki/units/b851a2fa0215494a.webp"
+    },
+    {
+      "name": "Griffin (Reincarnation)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/griffin-reincarnation",
+      "originalImage": "https://bloxdex.gg/media/e/13260/51fa2650764218ba-256.webp",
+      "local": "wiki/units/51fa2650764218ba.webp"
+    },
+    {
+      "name": "Gunslinger",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/gunslinger",
+      "originalImage": "https://bloxdex.gg/media/e/13179/54af77efc1acfe42-256.webp",
+      "local": "wiki/units/54af77efc1acfe42.webp"
+    },
+    {
+      "name": "Hammer Giantess",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/hammer-giantess",
+      "originalImage": "https://bloxdex.gg/media/e/13158/ff7a8c515e0eb0ab-256.webp",
+      "local": "wiki/units/ff7a8c515e0eb0ab.webp"
+    },
+    {
+      "name": "Hammer Giantess (Creation)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/hammer-giantess-creation",
+      "originalImage": "https://bloxdex.gg/media/e/13373/ff7a8c515e0eb0ab-256.webp",
+      "local": "wiki/units/ff7a8c515e0eb0ab.webp"
+    },
+    {
+      "name": "Hammerhead",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/hammerhead",
+      "originalImage": "https://bloxdex.gg/media/e/13276/106ffeeab076385d-256.webp",
+      "local": "wiki/units/106ffeeab076385d.webp"
+    },
+    {
+      "name": "Hammerhead (Shark Empress)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/hammerhead-shark-empress",
+      "originalImage": "https://bloxdex.gg/media/e/13283/106ffeeab076385d-256.webp",
+      "local": "wiki/units/106ffeeab076385d.webp"
+    },
+    {
+      "name": "Haze",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/haze",
+      "originalImage": "https://bloxdex.gg/media/e/13211/8f3f51a8fba5c78a-256.webp",
+      "local": "wiki/units/8f3f51a8fba5c78a.webp"
+    },
+    {
+      "name": "Haze (Rage)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/haze-rage",
+      "originalImage": "https://bloxdex.gg/media/e/13212/8f3f51a8fba5c78a-256.webp",
+      "local": "wiki/units/8f3f51a8fba5c78a.webp"
+    },
+    {
+      "name": "Heavy Weather",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/heavy-weather",
+      "originalImage": "https://bloxdex.gg/media/e/13099/6665674d73282a43-256.webp",
+      "local": "wiki/units/6665674d73282a43.webp"
+    },
+    {
+      "name": "Hermy",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/hermy",
+      "originalImage": "https://bloxdex.gg/media/e/13095/8ed015740f6d167c-256.webp",
+      "local": "wiki/units/8ed015740f6d167c.webp"
+    },
+    {
+      "name": "Hermy (Duplicate)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/hermy-duplicate",
+      "originalImage": "https://bloxdex.gg/media/e/13104/8ed015740f6d167c-256.webp",
+      "local": "wiki/units/8ed015740f6d167c.webp"
+    },
+    {
+      "name": "Hex",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/hex",
+      "originalImage": "https://bloxdex.gg/media/e/13312/bf686853bf9d6d5a-256.webp",
+      "local": "wiki/units/bf686853bf9d6d5a.webp"
+    },
+    {
+      "name": "Hex (Witch of Betrayal)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/hex-witch-of-betrayal",
+      "originalImage": "https://bloxdex.gg/media/e/13320/bf686853bf9d6d5a-256.webp",
+      "local": "wiki/units/bf686853bf9d6d5a.webp"
+    },
+    {
+      "name": "Honey",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/honey",
+      "originalImage": "https://bloxdex.gg/media/e/13380/87aa33eeedad0342-256.webp",
+      "local": "wiki/units/87aa33eeedad0342.webp"
+    },
+    {
+      "name": "Honey (Hive)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/honey-hive",
+      "originalImage": "https://bloxdex.gg/media/e/13385/87aa33eeedad0342-256.webp",
+      "local": "wiki/units/87aa33eeedad0342.webp"
+    },
+    {
+      "name": "Hubris (Day)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/hubris-day",
+      "originalImage": "https://bloxdex.gg/media/e/13166/3781f6a202370160-256.webp",
+      "local": "wiki/units/3781f6a202370160.webp"
+    },
+    {
+      "name": "Hubris (Night)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/hubris-night",
+      "originalImage": "https://bloxdex.gg/media/e/13167/476214f6f6866d7a-256.webp",
+      "local": "wiki/units/476214f6f6866d7a.webp"
+    },
+    {
+      "name": "Hubris (The One)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/hubris-the-one",
+      "originalImage": "https://bloxdex.gg/media/e/13374/2b427880fc9e75d1-256.webp",
+      "local": "wiki/units/2b427880fc9e75d1.webp"
+    },
+    {
+      "name": "Ice Lily",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/ice-lily",
+      "originalImage": "https://bloxdex.gg/media/e/13097/2199f3707a68c484-256.webp",
+      "local": "wiki/units/2199f3707a68c484.webp"
+    },
+    {
+      "name": "Ice Queen",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/ice-queen",
+      "originalImage": "https://bloxdex.gg/media/e/13110/ff66f5c3a540ae95-256.webp",
+      "local": "wiki/units/ff66f5c3a540ae95.webp"
+    },
+    {
+      "name": "Ice Queen (Empire's Strongest)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/ice-queen-empires-strongest",
+      "originalImage": "https://bloxdex.gg/media/e/13371/ff66f5c3a540ae95-256.webp",
+      "local": "wiki/units/ff66f5c3a540ae95.webp"
+    },
+    {
+      "name": "Iceclaw (Azure Fang)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/iceclaw-azure-fang",
+      "originalImage": "https://bloxdex.gg/media/e/13392/8c0dd35c409b5db7-256.webp",
+      "local": "wiki/units/8c0dd35c409b5db7.webp"
+    },
+    {
+      "name": "Iceclaw (Rebirth)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/iceclaw-rebirth",
+      "originalImage": "https://bloxdex.gg/media/e/13378/8c0dd35c409b5db7-256.webp",
+      "local": "wiki/units/8c0dd35c409b5db7.webp"
+    },
+    {
+      "name": "Icy Dragon",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/icy-dragon",
+      "originalImage": "https://bloxdex.gg/media/e/13109/d44f3dc8753d58ea-256.webp",
+      "local": "wiki/units/d44f3dc8753d58ea.webp"
+    },
+    {
+      "name": "Icy Dragon (Lotus)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/icy-dragon-lotus",
+      "originalImage": "https://bloxdex.gg/media/e/13108/d44f3dc8753d58ea-256.webp",
+      "local": "wiki/units/d44f3dc8753d58ea.webp"
+    },
+    {
+      "name": "Idol",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/idol",
+      "originalImage": "https://bloxdex.gg/media/e/13213/1cac8c5d1fbb8a48-256.webp",
+      "local": "wiki/units/1cac8c5d1fbb8a48.webp"
+    },
+    {
+      "name": "Idol (Star)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/idol-star",
+      "originalImage": "https://bloxdex.gg/media/e/13214/1cac8c5d1fbb8a48-256.webp",
+      "local": "wiki/units/1cac8c5d1fbb8a48.webp"
+    },
+    {
+      "name": "Illusionist",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/illusionist",
+      "originalImage": "https://bloxdex.gg/media/e/12927/190b46e6371c586f-256.webp",
+      "local": "wiki/units/190b46e6371c586f.webp"
+    },
+    {
+      "name": "Illusionist (Betrayal)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/illusionist-betrayal",
+      "originalImage": "https://bloxdex.gg/media/e/12928/190b46e6371c586f-256.webp",
+      "local": "wiki/units/190b46e6371c586f.webp"
+    },
+    {
+      "name": "Illusionist (Final)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/illusionist-final",
+      "originalImage": "https://bloxdex.gg/media/e/13086/aa44f200eec2e5fd-256.webp",
+      "local": "wiki/units/aa44f200eec2e5fd.webp"
+    },
+    {
+      "name": "Illusionist (Fusion)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/illusionist-fusion",
+      "originalImage": "https://bloxdex.gg/media/e/13088/aa44f200eec2e5fd-256.webp",
+      "local": "wiki/units/aa44f200eec2e5fd.webp"
+    },
+    {
+      "name": "Illusionist (Transcended)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/illusionist-transcended",
+      "originalImage": "https://bloxdex.gg/media/e/13379/f7a8bab8eeb5de02-256.webp",
+      "local": "wiki/units/f7a8bab8eeb5de02.webp"
+    },
+    {
+      "name": "Infinity Mage",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/infinity-mage",
+      "originalImage": "https://bloxdex.gg/media/e/13168/294c89273a9c9b1f-256.webp",
+      "local": "wiki/units/294c89273a9c9b1f.webp"
+    },
+    {
+      "name": "Infinity Mage (Endless)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/infinity-mage-endless",
+      "originalImage": "https://bloxdex.gg/media/e/13170/294c89273a9c9b1f-256.webp",
+      "local": "wiki/units/294c89273a9c9b1f.webp"
+    },
+    {
+      "name": "InHuman",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/inhuman",
+      "originalImage": "https://bloxdex.gg/media/e/13326/9c884f5f35861362-256.webp",
+      "local": "wiki/units/9c884f5f35861362.webp"
+    },
+    {
+      "name": "InHuman (Nullifier)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/inhuman-nullifier",
+      "originalImage": "https://bloxdex.gg/media/e/13330/9c884f5f35861362-256.webp",
+      "local": "wiki/units/9c884f5f35861362.webp"
+    },
+    {
+      "name": "Iron Knight",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/iron-knight",
+      "originalImage": "https://bloxdex.gg/media/e/13137/6b369c63b9a6ff3c-256.webp",
+      "local": "wiki/units/6b369c63b9a6ff3c.webp"
+    },
+    {
+      "name": "Iron Knight (Arsenal)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/iron-knight-arsenal",
+      "originalImage": "https://bloxdex.gg/media/e/13138/6b369c63b9a6ff3c-256.webp",
+      "local": "wiki/units/6b369c63b9a6ff3c.webp"
+    },
+    {
+      "name": "Itukoda",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/itukoda",
+      "originalImage": "https://bloxdex.gg/media/e/13045/1a6693d1f414d974-256.webp",
+      "local": "wiki/units/1a6693d1f414d974.webp"
+    },
+    {
+      "name": "Izo (Black Fire)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/izo-black-fire",
+      "originalImage": "https://bloxdex.gg/media/e/13150/e4449c1eda0466f1-256.webp",
+      "local": "wiki/units/e4449c1eda0466f1.webp"
+    },
+    {
+      "name": "Izo (Samurai)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/izo-samurai",
+      "originalImage": "https://bloxdex.gg/media/e/13152/e4449c1eda0466f1-256.webp",
+      "local": "wiki/units/e4449c1eda0466f1.webp"
+    },
+    {
+      "name": "Jackal",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/jackal",
+      "originalImage": "https://bloxdex.gg/media/e/12975/77970f7cd999de87-256.webp",
+      "local": "wiki/units/77970f7cd999de87.webp"
+    },
+    {
+      "name": "Jackal (Alpha)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/jackal-alpha",
+      "originalImage": "https://bloxdex.gg/media/e/12987/77970f7cd999de87-256.webp",
+      "local": "wiki/units/77970f7cd999de87.webp"
+    },
+    {
+      "name": "Jelly",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/jelly",
+      "originalImage": "https://bloxdex.gg/media/e/13029/a4e55b1b763e270e-256.webp",
+      "local": "wiki/units/a4e55b1b763e270e.webp"
+    },
+    {
+      "name": "Jelly (Heaven)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/jelly-heaven",
+      "originalImage": "https://bloxdex.gg/media/e/13030/a4e55b1b763e270e-256.webp",
+      "local": "wiki/units/a4e55b1b763e270e.webp"
+    },
+    {
+      "name": "JIO (Over Heaven)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/jio-over-heaven",
+      "originalImage": "https://bloxdex.gg/media/e/13115/c259315535c85bdd-256.webp",
+      "local": "wiki/units/c259315535c85bdd.webp"
+    },
+    {
+      "name": "Johna",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/johna",
+      "originalImage": "https://bloxdex.gg/media/e/12920/022d534dbe46b058-256.webp",
+      "local": "wiki/units/022d534dbe46b058.webp"
+    },
+    {
+      "name": "Joker",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/joker",
+      "originalImage": "https://bloxdex.gg/media/e/13425/6c54ab188e4e6171-256.webp",
+      "local": "wiki/units/6c54ab188e4e6171.webp"
+    },
+    {
+      "name": "Jose (Shining Gem)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/jose-shining-gem",
+      "originalImage": "https://bloxdex.gg/media/e/13301/8e63bf687036fab7-256.webp",
+      "local": "wiki/units/8e63bf687036fab7.webp"
+    },
+    {
+      "name": "Jose (Unbreakable)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/jose-unbreakable",
+      "originalImage": "https://bloxdex.gg/media/e/13302/8e63bf687036fab7-256.webp",
+      "local": "wiki/units/8e63bf687036fab7.webp"
+    },
+    {
+      "name": "Julias",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/julias",
+      "originalImage": "https://bloxdex.gg/media/e/13414/ab88d72373dc7cfa-256.webp",
+      "local": "wiki/units/ab88d72373dc7cfa.webp"
+    },
+    {
+      "name": "Juozu",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/juozu",
+      "originalImage": "https://bloxdex.gg/media/e/12972/7ab77096cd967c9a-256.webp",
+      "local": "wiki/units/7ab77096cd967c9a.webp"
+    },
+    {
+      "name": "Juozu (Joker)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/juozu-joker",
+      "originalImage": "https://bloxdex.gg/media/e/13013/7ab77096cd967c9a-256.webp",
+      "local": "wiki/units/7ab77096cd967c9a.webp"
+    },
+    {
+      "name": "Kansai",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/kansai",
+      "originalImage": "https://bloxdex.gg/media/e/13434/88bc4ed8ed82e48c-256.webp",
+      "local": "wiki/units/88bc4ed8ed82e48c.webp"
+    },
+    {
+      "name": "Kansai (Daydream)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/kansai-daydream",
+      "originalImage": "https://bloxdex.gg/media/e/13435/88bc4ed8ed82e48c-256.webp",
+      "local": "wiki/units/88bc4ed8ed82e48c.webp"
+    },
+    {
+      "name": "Karma",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/karma",
+      "originalImage": "https://bloxdex.gg/media/e/13063/4c988c6d687e4d21-256.webp",
+      "local": "wiki/units/4c988c6d687e4d21.webp"
+    },
+    {
+      "name": "Karma (Thunder Fiend)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/karma-thunder-fiend",
+      "originalImage": "https://bloxdex.gg/media/e/13070/4c988c6d687e4d21-256.webp",
+      "local": "wiki/units/4c988c6d687e4d21.webp"
+    },
+    {
+      "name": "Katana",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/katana",
+      "originalImage": "https://bloxdex.gg/media/e/13402/735169d98b988944-256.webp",
+      "local": "wiki/units/735169d98b988944.webp"
+    },
+    {
+      "name": "Killer (Godspeed)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/killer-godspeed",
+      "originalImage": "https://bloxdex.gg/media/e/12998/4c8409e650dc02c6-256.webp",
+      "local": "wiki/units/4c8409e650dc02c6.webp"
+    },
+    {
+      "name": "Killer (Whirlwind)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/killer-whirlwind",
+      "originalImage": "https://bloxdex.gg/media/e/12999/4c8409e650dc02c6-256.webp",
+      "local": "wiki/units/4c8409e650dc02c6.webp"
+    },
+    {
+      "name": "Killstreak",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/killstreak",
+      "originalImage": "https://bloxdex.gg/media/e/13408/3cccc8567d7b4998-256.webp",
+      "local": "wiki/units/3cccc8567d7b4998.webp"
+    },
+    {
+      "name": "Killstreak (Speedrun)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/killstreak-speedrun",
+      "originalImage": "https://bloxdex.gg/media/e/13407/3cccc8567d7b4998-256.webp",
+      "local": "wiki/units/3cccc8567d7b4998.webp"
+    },
+    {
+      "name": "Kimoaro",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/kimoaro",
+      "originalImage": "https://bloxdex.gg/media/e/13323/e032f9c9e57f2dd9-256.webp",
+      "local": "wiki/units/e032f9c9e57f2dd9.webp"
+    },
+    {
+      "name": "King Ant",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/king-ant",
+      "originalImage": "https://bloxdex.gg/media/e/13017/a4c78e5d935c9f44-256.webp",
+      "local": "wiki/units/a4c78e5d935c9f44.webp"
+    },
+    {
+      "name": "Komo",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/komo",
+      "originalImage": "https://bloxdex.gg/media/e/13065/0ded3e1039b545b3-256.webp",
+      "local": "wiki/units/0ded3e1039b545b3.webp"
+    },
+    {
+      "name": "Kyko",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/kyko",
+      "originalImage": "https://bloxdex.gg/media/e/13233/6a126d4f0e968554-256.webp",
+      "local": "wiki/units/6a126d4f0e968554.webp"
+    },
+    {
+      "name": "Kyko (Crimson Spear)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/kyko-crimson-spear",
+      "originalImage": "https://bloxdex.gg/media/e/13238/6a126d4f0e968554-256.webp",
+      "local": "wiki/units/6a126d4f0e968554.webp"
+    },
+    {
+      "name": "Legendary Assassin",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/legendary-assassin",
+      "originalImage": "https://bloxdex.gg/media/e/13412/fd0ec781351fd899-256.webp",
+      "local": "wiki/units/fd0ec781351fd899.webp"
+    },
+    {
+      "name": "Legendary Assassin (Prime)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/legendary-assassin-prime",
+      "originalImage": "https://bloxdex.gg/media/e/13411/fd0ec781351fd899-256.webp",
+      "local": "wiki/units/fd0ec781351fd899.webp"
+    },
+    {
+      "name": "Lex",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/lex",
+      "originalImage": "https://bloxdex.gg/media/e/12905/fbc80252aa1030ea-256.webp",
+      "local": "wiki/units/fbc80252aa1030ea.webp"
+    },
+    {
+      "name": "Lex Akoman",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/lex-akoman",
+      "originalImage": "https://bloxdex.gg/media/e/13012/fbc80252aa1030ea-256.webp",
+      "local": "wiki/units/fbc80252aa1030ea.webp"
+    },
+    {
+      "name": "Lightning God",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/lightning-god",
+      "originalImage": "https://bloxdex.gg/media/e/13147/85be6dbe93db93c9-256.webp",
+      "local": "wiki/units/85be6dbe93db93c9.webp"
+    },
+    {
+      "name": "Lilia (Homunculus)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/lilia-homunculus",
+      "originalImage": "https://bloxdex.gg/media/e/13319/f2536533c2ceec32-256.webp",
+      "local": "wiki/units/f2536533c2ceec32.webp"
+    },
+    {
+      "name": "Lord Alien King",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/lord-alien-king",
+      "originalImage": "https://bloxdex.gg/media/e/13142/3597da2e83f6145b-256.webp",
+      "local": "wiki/units/3597da2e83f6145b.webp"
+    },
+    {
+      "name": "Lucifer",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/lucifer",
+      "originalImage": "https://bloxdex.gg/media/e/13290/a258ce1cc9743b3b-256.webp",
+      "local": "wiki/units/a258ce1cc9743b3b.webp"
+    },
+    {
+      "name": "Lucifer (Demon Emperor)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/lucifer-demon-emperor",
+      "originalImage": "https://bloxdex.gg/media/e/13294/a258ce1cc9743b3b-256.webp",
+      "local": "wiki/units/a258ce1cc9743b3b.webp"
+    },
+    {
+      "name": "Lulu",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/lulu",
+      "originalImage": "https://bloxdex.gg/media/e/12934/b9ae7a0d97d76f6f-256.webp",
+      "local": "wiki/units/b9ae7a0d97d76f6f.webp"
+    },
+    {
+      "name": "Lulu (Emperor)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/lulu-emperor",
+      "originalImage": "https://bloxdex.gg/media/e/13004/f0147fad4838cb2b-256.webp",
+      "local": "wiki/units/f0147fad4838cb2b.webp"
+    },
+    {
+      "name": "Lyla",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/lyla",
+      "originalImage": "https://bloxdex.gg/media/e/13022/db8bb551d1c141e9-256.webp",
+      "local": "wiki/units/db8bb551d1c141e9.webp"
+    },
+    {
+      "name": "Lyla (Celestial)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/lyla-celestial",
+      "originalImage": "https://bloxdex.gg/media/e/13024/db8bb551d1c141e9-256.webp",
+      "local": "wiki/units/db8bb551d1c141e9.webp"
+    },
+    {
+      "name": "Magic Disbeliever",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/magic-disbeliever",
+      "originalImage": "https://bloxdex.gg/media/e/13062/17f8a0b679862e28-256.webp",
+      "local": "wiki/units/17f8a0b679862e28.webp"
+    },
+    {
+      "name": "Magic Disbeliever (Dark)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/magic-disbeliever-dark",
+      "originalImage": "https://bloxdex.gg/media/e/13074/6c75d9fb25edf6b4-256.webp",
+      "local": "wiki/units/6c75d9fb25edf6b4.webp"
+    },
+    {
+      "name": "Magic Girl",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/magic-girl",
+      "originalImage": "https://bloxdex.gg/media/e/13230/9333630e4af3f9b5-256.webp",
+      "local": "wiki/units/9333630e4af3f9b5.webp"
+    },
+    {
+      "name": "Magma",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/magma",
+      "originalImage": "https://bloxdex.gg/media/e/12907/6e6780bdd5bf8599-256.webp",
+      "local": "wiki/units/6e6780bdd5bf8599.webp"
+    },
+    {
+      "name": "Mangaka",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/mangaka",
+      "originalImage": "https://bloxdex.gg/media/e/13306/bfc6abf92b7b0382-256.webp",
+      "local": "wiki/units/bfc6abf92b7b0382.webp"
+    },
+    {
+      "name": "Mangaka (Artist)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/mangaka-artist",
+      "originalImage": "https://bloxdex.gg/media/e/13307/bfc6abf92b7b0382-256.webp",
+      "local": "wiki/units/bfc6abf92b7b0382.webp"
+    },
+    {
+      "name": "Martial Demon",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/martial-demon",
+      "originalImage": "https://bloxdex.gg/media/e/12954/75b2da4d8a11f8fd-256.webp",
+      "local": "wiki/units/75b2da4d8a11f8fd.webp"
+    },
+    {
+      "name": "Martial Demon (Destruction)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/martial-demon-destruction",
+      "originalImage": "https://bloxdex.gg/media/e/13018/75b2da4d8a11f8fd-256.webp",
+      "local": "wiki/units/75b2da4d8a11f8fd.webp"
+    },
+    {
+      "name": "Mazara",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/mazara",
+      "originalImage": "https://bloxdex.gg/media/e/12898/5986187f9c9706c6-256.webp",
+      "local": "wiki/units/5986187f9c9706c6.webp"
+    },
+    {
+      "name": "Mazara (Founder)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/mazara-founder",
+      "originalImage": "https://bloxdex.gg/media/e/13011/5986187f9c9706c6-256.webp",
+      "local": "wiki/units/5986187f9c9706c6.webp"
+    },
+    {
+      "name": "Menace",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/menace",
+      "originalImage": "https://bloxdex.gg/media/e/13253/987839b86975c920-256.webp",
+      "local": "wiki/units/987839b86975c920.webp"
+    },
+    {
+      "name": "Menace (Terror)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/menace-terror",
+      "originalImage": "https://bloxdex.gg/media/e/13387/987839b86975c920-256.webp",
+      "local": "wiki/units/987839b86975c920.webp"
+    },
+    {
+      "name": "Messi",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/messi",
+      "originalImage": "https://bloxdex.gg/media/e/13295/972203b505b4bc49-256.webp",
+      "local": "wiki/units/972203b505b4bc49.webp"
+    },
+    {
+      "name": "Millie",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/millie",
+      "originalImage": "https://bloxdex.gg/media/e/13231/acc8c9454caafff3-256.webp",
+      "local": "wiki/units/acc8c9454caafff3.webp"
+    },
+    {
+      "name": "Millie (Holy)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/millie-holy",
+      "originalImage": "https://bloxdex.gg/media/e/13235/acc8c9454caafff3-256.webp",
+      "local": "wiki/units/acc8c9454caafff3.webp"
+    },
+    {
+      "name": "Mimic Sorcerer",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/mimic-sorcerer",
+      "originalImage": "https://bloxdex.gg/media/e/13050/6a17918c8421ec0e-256.webp",
+      "local": "wiki/units/6a17918c8421ec0e.webp"
+    },
+    {
+      "name": "Mimic Sorcerer (Cursed Child)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/mimic-sorcerer-cursed-child",
+      "originalImage": "https://bloxdex.gg/media/e/13051/6a17918c8421ec0e-256.webp",
+      "local": "wiki/units/6a17918c8421ec0e.webp"
+    },
+    {
+      "name": "Mirror Ninja",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/mirror-ninja",
+      "originalImage": "https://bloxdex.gg/media/e/13112/bc6f1bab14d168b9-256.webp",
+      "local": "wiki/units/bc6f1bab14d168b9.webp"
+    },
+    {
+      "name": "Mirror Ninja (Reflection)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/mirror-ninja-reflection",
+      "originalImage": "https://bloxdex.gg/media/e/13111/bc6f1bab14d168b9-256.webp",
+      "local": "wiki/units/bc6f1bab14d168b9.webp"
+    },
+    {
+      "name": "Mist Ninja",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/mist-ninja",
+      "originalImage": "https://bloxdex.gg/media/e/13165/f39adcd1ea45163e-256.webp",
+      "local": "wiki/units/f39adcd1ea45163e.webp"
+    },
+    {
+      "name": "Mochi",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/mochi",
+      "originalImage": "https://bloxdex.gg/media/e/12909/4dcde72c68292317-256.webp",
+      "local": "wiki/units/4dcde72c68292317.webp"
+    },
+    {
+      "name": "Mochi (Rage)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/mochi-rage",
+      "originalImage": "https://bloxdex.gg/media/e/13010/4dcde72c68292317-256.webp",
+      "local": "wiki/units/4dcde72c68292317.webp"
+    },
+    {
+      "name": "Morbid",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/morbid",
+      "originalImage": "https://bloxdex.gg/media/e/13056/2856893c0f55179c-256.webp",
+      "local": "wiki/units/2856893c0f55179c.webp"
+    },
+    {
+      "name": "Morbid (Shadow Lord)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/morbid-shadow-lord",
+      "originalImage": "https://bloxdex.gg/media/e/13060/2856893c0f55179c-256.webp",
+      "local": "wiki/units/2856893c0f55179c.webp"
+    },
+    {
+      "name": "Operator (Heart)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/operator-heart",
+      "originalImage": "https://bloxdex.gg/media/e/13218/0aa494bd4cd4d9b0-256.webp",
+      "local": "wiki/units/0aa494bd4cd4d9b0.webp"
+    },
+    {
+      "name": "Operator (ROOM)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/operator-room",
+      "originalImage": "https://bloxdex.gg/media/e/13226/ad95434026dd98ad-256.webp",
+      "local": "wiki/units/ad95434026dd98ad.webp"
+    },
+    {
+      "name": "Origami",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/origami",
+      "originalImage": "https://bloxdex.gg/media/e/13351/041436020f0e054a-256.webp",
+      "local": "wiki/units/041436020f0e054a.webp"
+    },
+    {
+      "name": "Origami (Paper Angel)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/origami-paper-angel",
+      "originalImage": "https://bloxdex.gg/media/e/13354/041436020f0e054a-256.webp",
+      "local": "wiki/units/041436020f0e054a.webp"
+    },
+    {
+      "name": "Packy",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/packy",
+      "originalImage": "https://bloxdex.gg/media/e/13079/50ddf86ed4d13eb7-256.webp",
+      "local": "wiki/units/50ddf86ed4d13eb7.webp"
+    },
+    {
+      "name": "Packy (Maniac)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/packy-maniac",
+      "originalImage": "https://bloxdex.gg/media/e/13084/50ddf86ed4d13eb7-256.webp",
+      "local": "wiki/units/50ddf86ed4d13eb7.webp"
+    },
+    {
+      "name": "Paradox",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/paradox",
+      "originalImage": "https://bloxdex.gg/media/e/13372/e200d0705b018880-256.webp",
+      "local": "wiki/units/e200d0705b018880.webp"
+    },
+    {
+      "name": "Paradox (Divine Sight)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/paradox-divine-sight",
+      "originalImage": "https://bloxdex.gg/media/e/13042/a274cd795d732cac-256.webp",
+      "local": "wiki/units/a274cd795d732cac.webp"
+    },
+    {
+      "name": "Paragon",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/paragon",
+      "originalImage": "https://bloxdex.gg/media/e/13121/6018a5e4c392d62d-256.webp",
+      "local": "wiki/units/6018a5e4c392d62d.webp"
+    },
+    {
+      "name": "Paragon (Devil)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/paragon-devil",
+      "originalImage": "https://bloxdex.gg/media/e/13126/6018a5e4c392d62d-256.webp",
+      "local": "wiki/units/6018a5e4c392d62d.webp"
+    },
+    {
+      "name": "Pirate King",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/pirate-king",
+      "originalImage": "https://bloxdex.gg/media/e/13277/93ed64324b53d8da-256.webp",
+      "local": "wiki/units/93ed64324b53d8da.webp"
+    },
+    {
+      "name": "Pirate King (Final)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/pirate-king-final",
+      "originalImage": "https://bloxdex.gg/media/e/13279/93ed64324b53d8da-256.webp",
+      "local": "wiki/units/93ed64324b53d8da.webp"
+    },
+    {
+      "name": "Player",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/player",
+      "originalImage": "https://bloxdex.gg/media/e/13321/e988abb2992deaaf-256.webp",
+      "local": "wiki/units/e988abb2992deaaf.webp"
+    },
+    {
+      "name": "Player (Argus)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/player-argus",
+      "originalImage": "https://bloxdex.gg/media/e/13322/e988abb2992deaaf-256.webp",
+      "local": "wiki/units/e988abb2992deaaf.webp"
+    },
+    {
+      "name": "Prayer Master",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/prayer-master",
+      "originalImage": "https://bloxdex.gg/media/e/12985/0b0fa36682813013-256.webp",
+      "local": "wiki/units/0b0fa36682813013.webp"
+    },
+    {
+      "name": "Priest",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/priest",
+      "originalImage": "https://bloxdex.gg/media/e/13092/ef67461acc5065c5-256.webp",
+      "local": "wiki/units/ef67461acc5065c5.webp"
+    },
+    {
+      "name": "Priest (Heaven)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/priest-heaven",
+      "originalImage": "https://bloxdex.gg/media/e/13103/7ad2217bc463ed6d-256.webp",
+      "local": "wiki/units/7ad2217bc463ed6d.webp"
+    },
+    {
+      "name": "Psychic Princess",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/psychic-princess",
+      "originalImage": "https://bloxdex.gg/media/e/13394/d52636fa7728a1d7-256.webp",
+      "local": "wiki/units/d52636fa7728a1d7.webp"
+    },
+    {
+      "name": "Psychic Princess (Evo)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/psychic-princess-evo",
+      "originalImage": "https://bloxdex.gg/media/e/13388/d52636fa7728a1d7-256.webp",
+      "local": "wiki/units/d52636fa7728a1d7.webp"
+    },
+    {
+      "name": "Puppet Girl",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/puppet-girl",
+      "originalImage": "https://bloxdex.gg/media/e/13201/fad02448fac9c564-256.webp",
+      "local": "wiki/units/fad02448fac9c564.webp"
+    },
+    {
+      "name": "Puppet Girl (Spirit)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/puppet-girl-spirit",
+      "originalImage": "https://bloxdex.gg/media/e/13208/d114849c150ea362-256.webp",
+      "local": "wiki/units/d114849c150ea362.webp"
+    },
+    {
+      "name": "Ratio",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/ratio",
+      "originalImage": "https://bloxdex.gg/media/e/13048/ce3916ce0d14ffe7-256.webp",
+      "local": "wiki/units/ce3916ce0d14ffe7.webp"
+    },
+    {
+      "name": "Ratio (Overtime)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/ratio-overtime",
+      "originalImage": "https://bloxdex.gg/media/e/13049/ce3916ce0d14ffe7-256.webp",
+      "local": "wiki/units/ce3916ce0d14ffe7.webp"
+    },
+    {
+      "name": "Rebel",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/rebel",
+      "originalImage": "https://bloxdex.gg/media/e/13219/1cf944e61901467d-256.webp",
+      "local": "wiki/units/1cf944e61901467d.webp"
+    },
+    {
+      "name": "Rebel (Flame Ruler)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/rebel-flame-ruler",
+      "originalImage": "https://bloxdex.gg/media/e/13222/1cf944e61901467d-256.webp",
+      "local": "wiki/units/1cf944e61901467d.webp"
+    },
+    {
+      "name": "Red Scar",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/red-scar",
+      "originalImage": "https://bloxdex.gg/media/e/12908/85a81c26863e837d-256.webp",
+      "local": "wiki/units/85a81c26863e837d.webp"
+    },
+    {
+      "name": "Red Scar (Conqueror)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/red-scar-conqueror",
+      "originalImage": "https://bloxdex.gg/media/e/12995/039cdab77303f581-256.webp",
+      "local": "wiki/units/039cdab77303f581.webp"
+    },
+    {
+      "name": "Reliable Student",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/reliable-student",
+      "originalImage": "https://bloxdex.gg/media/e/13300/1a73a4714320464f-256.webp",
+      "local": "wiki/units/1a73a4714320464f.webp"
+    },
+    {
+      "name": "Reliable Student (Echoes)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/reliable-student-echoes",
+      "originalImage": "https://bloxdex.gg/media/e/13304/1a73a4714320464f-256.webp",
+      "local": "wiki/units/1a73a4714320464f.webp"
+    },
+    {
+      "name": "Renzi",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/renzi",
+      "originalImage": "https://bloxdex.gg/media/e/12935/b2ae50cbd4b47270-256.webp",
+      "local": "wiki/units/b2ae50cbd4b47270.webp"
+    },
+    {
+      "name": "Riony",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/riony",
+      "originalImage": "https://bloxdex.gg/media/e/13191/cd7704d0fe9d8906-256.webp",
+      "local": "wiki/units/cd7704d0fe9d8906.webp"
+    },
+    {
+      "name": "Riony (Devil Princess)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/riony-devil-princess",
+      "originalImage": "https://bloxdex.gg/media/e/13192/cd7704d0fe9d8906-256.webp",
+      "local": "wiki/units/cd7704d0fe9d8906.webp"
+    },
+    {
+      "name": "Saickik",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/saickik",
+      "originalImage": "https://bloxdex.gg/media/e/13400/02d538958926840b-256.webp",
+      "local": "wiki/units/02d538958926840b.webp"
+    },
+    {
+      "name": "Saka",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/saka",
+      "originalImage": "https://bloxdex.gg/media/e/13209/30420bd8f9550748-256.webp",
+      "local": "wiki/units/30420bd8f9550748.webp"
+    },
+    {
+      "name": "Saka (Ribbon)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/saka-ribbon",
+      "originalImage": "https://bloxdex.gg/media/e/13210/30420bd8f9550748-256.webp",
+      "local": "wiki/units/30420bd8f9550748.webp"
+    },
+    {
+      "name": "Saki",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/saki",
+      "originalImage": "https://bloxdex.gg/media/e/13232/e527385ca11d3765-256.webp",
+      "local": "wiki/units/e527385ca11d3765.webp"
+    },
+    {
+      "name": "Saki (Cyanblade)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/saki-cyanblade",
+      "originalImage": "https://bloxdex.gg/media/e/13236/e527385ca11d3765-256.webp",
+      "local": "wiki/units/e527385ca11d3765.webp"
+    },
+    {
+      "name": "Scarlet Slayer",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/scarlet-slayer",
+      "originalImage": "https://bloxdex.gg/media/e/13327/e2404181f1f2a232-256.webp",
+      "local": "wiki/units/e2404181f1f2a232.webp"
+    },
+    {
+      "name": "Scarlet Slayer (Cursed Frost)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/scarlet-slayer-cursed-frost",
+      "originalImage": "https://bloxdex.gg/media/e/13335/75b7981ca54b77d0-256.webp",
+      "local": "wiki/units/75b7981ca54b77d0.webp"
+    },
+    {
+      "name": "Sea God",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/sea-god",
+      "originalImage": "https://bloxdex.gg/media/e/13278/8bbb9c3bb9ecff5d-256.webp",
+      "local": "wiki/units/8bbb9c3bb9ecff5d.webp"
+    },
+    {
+      "name": "Sea God (Tyrant of the Seas)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/sea-god-tyrant-of-the-seas",
+      "originalImage": "https://bloxdex.gg/media/e/13280/88debe7365ac4cc0-256.webp",
+      "local": "wiki/units/88debe7365ac4cc0.webp"
+    },
+    {
+      "name": "Sepsis",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/sepsis",
+      "originalImage": "https://bloxdex.gg/media/e/13204/67ebf0116239f1a5-256.webp",
+      "local": "wiki/units/67ebf0116239f1a5.webp"
+    },
+    {
+      "name": "Sepsis (Moon)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/sepsis-moon",
+      "originalImage": "https://bloxdex.gg/media/e/13205/67ebf0116239f1a5-256.webp",
+      "local": "wiki/units/67ebf0116239f1a5.webp"
+    },
+    {
+      "name": "Shadow Sorcerer",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/shadow-sorcerer",
+      "originalImage": "https://bloxdex.gg/media/e/13043/1076afeb21dcbb20-256.webp",
+      "local": "wiki/units/1076afeb21dcbb20.webp"
+    },
+    {
+      "name": "Shadow Sorcerer (Hybrid Shadow)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/shadow-sorcerer-hybrid-shadow",
+      "originalImage": "https://bloxdex.gg/media/e/13044/1076afeb21dcbb20-256.webp",
+      "local": "wiki/units/1076afeb21dcbb20.webp"
+    },
+    {
+      "name": "Shadow Sorcerer (Incident)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/shadow-sorcerer-incident",
+      "originalImage": "https://bloxdex.gg/media/e/13420/69a5235cc1f659ed-256.webp",
+      "local": "wiki/units/69a5235cc1f659ed.webp"
+    },
+    {
+      "name": "Shadow Sorcerer (Ritual)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/shadow-sorcerer-ritual",
+      "originalImage": "https://bloxdex.gg/media/e/13424/69a5235cc1f659ed-256.webp",
+      "local": "wiki/units/69a5235cc1f659ed.webp"
+    },
+    {
+      "name": "Shadowgirl",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/shadowgirl",
+      "originalImage": "https://bloxdex.gg/media/e/13234/61cf3762f3ce6994-256.webp",
+      "local": "wiki/units/61cf3762f3ce6994.webp"
+    },
+    {
+      "name": "Shadowgirl (Time Traveller)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/shadowgirl-time-traveller",
+      "originalImage": "https://bloxdex.gg/media/e/13239/98c4673d1baf4e62-256.webp",
+      "local": "wiki/units/98c4673d1baf4e62.webp"
+    },
+    {
+      "name": "Sharkfin",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/sharkfin",
+      "originalImage": "https://bloxdex.gg/media/e/13274/e782d857c8c8b59a-256.webp",
+      "local": "wiki/units/e782d857c8c8b59a.webp"
+    },
+    {
+      "name": "Sharkfin (Tailless Beast)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/sharkfin-tailless-beast",
+      "originalImage": "https://bloxdex.gg/media/e/13282/e782d857c8c8b59a-256.webp",
+      "local": "wiki/units/e782d857c8c8b59a.webp"
+    },
+    {
+      "name": "Shinobi (Eternal)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/shinobi-eternal",
+      "originalImage": "https://bloxdex.gg/media/e/13355/22eb891daa0eb3b4-256.webp",
+      "local": "wiki/units/22eb891daa0eb3b4.webp"
+    },
+    {
+      "name": "Shinobi (Hood)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/shinobi-hood",
+      "originalImage": "https://bloxdex.gg/media/e/13149/b496d4d864b03cbd-256.webp",
+      "local": "wiki/units/b496d4d864b03cbd.webp"
+    },
+    {
+      "name": "Shinobi (Storm)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/shinobi-storm",
+      "originalImage": "https://bloxdex.gg/media/e/13154/b496d4d864b03cbd-256.webp",
+      "local": "wiki/units/b496d4d864b03cbd.webp"
+    },
+    {
+      "name": "Shizo",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/shizo",
+      "originalImage": "https://bloxdex.gg/media/e/13151/2f8f2368acd96d51-256.webp",
+      "local": "wiki/units/2f8f2368acd96d51.webp"
+    },
+    {
+      "name": "Shizo (Flicker)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/shizo-flicker",
+      "originalImage": "https://bloxdex.gg/media/e/13153/2f8f2368acd96d51-256.webp",
+      "local": "wiki/units/2f8f2368acd96d51.webp"
+    },
+    {
+      "name": "Silver King",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/silver-king",
+      "originalImage": "https://bloxdex.gg/media/e/13217/527ce1f86cf1d0ee-256.webp",
+      "local": "wiki/units/527ce1f86cf1d0ee.webp"
+    },
+    {
+      "name": "Silver Slayer",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/silver-slayer",
+      "originalImage": "https://bloxdex.gg/media/e/13396/dda9bf3827cd1b14-256.webp",
+      "local": "wiki/units/dda9bf3827cd1b14.webp"
+    },
+    {
+      "name": "Silver Slayer (Hunter)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/silver-slayer-hunter",
+      "originalImage": "https://bloxdex.gg/media/e/13397/dda9bf3827cd1b14-256.webp",
+      "local": "wiki/units/dda9bf3827cd1b14.webp"
+    },
+    {
+      "name": "Siren",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/siren",
+      "originalImage": "https://bloxdex.gg/media/e/13391/96fc091435bd19db-256.webp",
+      "local": "wiki/units/96fc091435bd19db.webp"
+    },
+    {
+      "name": "Siren (Harpy)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/siren-harpy",
+      "originalImage": "https://bloxdex.gg/media/e/13395/96fc091435bd19db-256.webp",
+      "local": "wiki/units/96fc091435bd19db.webp"
+    },
+    {
+      "name": "Skater",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/skater",
+      "originalImage": "https://bloxdex.gg/media/e/13098/46ff1baeb0da3f37-256.webp",
+      "local": "wiki/units/46ff1baeb0da3f37.webp"
+    },
+    {
+      "name": "Skater (Album)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/skater-album",
+      "originalImage": "https://bloxdex.gg/media/e/13105/e1a6bbb55027a0c6-256.webp",
+      "local": "wiki/units/e1a6bbb55027a0c6.webp"
+    },
+    {
+      "name": "Skeleton",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/skeleton",
+      "originalImage": "https://bloxdex.gg/media/e/13401/e76590ee47b9ce40-256.webp",
+      "local": "wiki/units/e76590ee47b9ce40.webp"
+    },
+    {
+      "name": "Skeleton (Soul King)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/skeleton-soul-king",
+      "originalImage": "https://bloxdex.gg/media/e/13059/e76590ee47b9ce40-256.webp",
+      "local": "wiki/units/e76590ee47b9ce40.webp"
+    },
+    {
+      "name": "Skeleton Knight",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/skeleton-knight",
+      "originalImage": "https://bloxdex.gg/media/e/13264/dea2fe22f21b050e-256.webp",
+      "local": "wiki/units/dea2fe22f21b050e.webp"
+    },
+    {
+      "name": "Skeleton Knight (King)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/skeleton-knight-king",
+      "originalImage": "https://bloxdex.gg/media/e/13265/dea2fe22f21b050e-256.webp",
+      "local": "wiki/units/dea2fe22f21b050e.webp"
+    },
+    {
+      "name": "Smoka",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/smoka",
+      "originalImage": "https://bloxdex.gg/media/e/13296/2a38519a1f866d1c-256.webp",
+      "local": "wiki/units/2a38519a1f866d1c.webp"
+    },
+    {
+      "name": "Smoka (Hunter)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/smoka-hunter",
+      "originalImage": "https://bloxdex.gg/media/e/13297/2a38519a1f866d1c-256.webp",
+      "local": "wiki/units/2a38519a1f866d1c.webp"
+    },
+    {
+      "name": "Snake Princess",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/snake-princess",
+      "originalImage": "https://bloxdex.gg/media/e/13164/25f605544fa7dc5d-256.webp",
+      "local": "wiki/units/25f605544fa7dc5d.webp"
+    },
+    {
+      "name": "Snow Reaper (Final)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/snow-reaper-final",
+      "originalImage": "https://bloxdex.gg/media/e/13432/2e812d5e1aa7a995-256.webp",
+      "local": "wiki/units/2e812d5e1aa7a995.webp"
+    },
+    {
+      "name": "Snow Reaper (War)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/snow-reaper-war",
+      "originalImage": "https://bloxdex.gg/media/e/13421/2e812d5e1aa7a995-256.webp",
+      "local": "wiki/units/2e812d5e1aa7a995.webp"
+    },
+    {
+      "name": "Somber",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/somber",
+      "originalImage": "https://bloxdex.gg/media/e/13405/2a0d10234662131c-256.webp",
+      "local": "wiki/units/2a0d10234662131c.webp"
+    },
+    {
+      "name": "Somber (Buzzsaw)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/somber-buzzsaw",
+      "originalImage": "https://bloxdex.gg/media/e/13406/2a0d10234662131c-256.webp",
+      "local": "wiki/units/2a0d10234662131c.webp"
+    },
+    {
+      "name": "Sorcerer Killer",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/sorcerer-killer",
+      "originalImage": "https://bloxdex.gg/media/e/13423/5af0bcb2ef643e7c-256.webp",
+      "local": "wiki/units/5af0bcb2ef643e7c.webp"
+    },
+    {
+      "name": "Spearer",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/spearer",
+      "originalImage": "https://bloxdex.gg/media/e/13311/8e5881aaeffe1bc0-256.webp",
+      "local": "wiki/units/8e5881aaeffe1bc0.webp"
+    },
+    {
+      "name": "Spearer (Child of Light)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/spearer-child-of-light",
+      "originalImage": "https://bloxdex.gg/media/e/13316/8e5881aaeffe1bc0-256.webp",
+      "local": "wiki/units/8e5881aaeffe1bc0.webp"
+    },
+    {
+      "name": "Spider",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/spider",
+      "originalImage": "https://bloxdex.gg/media/e/13403/1b23a00c83a9737e-256.webp",
+      "local": "wiki/units/1b23a00c83a9737e.webp"
+    },
+    {
+      "name": "Spider (Immolation)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/spider-immolation",
+      "originalImage": "https://bloxdex.gg/media/e/13404/1b23a00c83a9737e-256.webp",
+      "local": "wiki/units/1b23a00c83a9737e.webp"
+    },
+    {
+      "name": "Spirit Archer",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/spirit-archer",
+      "originalImage": "https://bloxdex.gg/media/e/13006/75cda3b87676aa1e-256.webp",
+      "local": "wiki/units/75cda3b87676aa1e.webp"
+    },
+    {
+      "name": "Spirit Archer (Reversal)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/spirit-archer-reversal",
+      "originalImage": "https://bloxdex.gg/media/e/13007/75cda3b87676aa1e-256.webp",
+      "local": "wiki/units/75cda3b87676aa1e.webp"
+    },
+    {
+      "name": "Spirit Reaper (Dusk)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/spirit-reaper-dusk",
+      "originalImage": "https://bloxdex.gg/media/e/13077/6b91703b58e8dd3c-256.webp",
+      "local": "wiki/units/6b91703b58e8dd3c.webp"
+    },
+    {
+      "name": "Spirit Reaper (Full Hollow)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/spirit-reaper-full-hollow",
+      "originalImage": "https://bloxdex.gg/media/e/12932/2fa68e4b9e57a76b-256.webp",
+      "local": "wiki/units/2fa68e4b9e57a76b.webp"
+    },
+    {
+      "name": "Spirit Sniper",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/spirit-sniper",
+      "originalImage": "https://bloxdex.gg/media/e/13358/fd6af0711d542d40-256.webp",
+      "local": "wiki/units/fd6af0711d542d40.webp"
+    },
+    {
+      "name": "Spirit Sniper (Prodigy)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/spirit-sniper-prodigy",
+      "originalImage": "https://bloxdex.gg/media/e/13348/fd6af0711d542d40-256.webp",
+      "local": "wiki/units/fd6af0711d542d40.webp"
+    },
+    {
+      "name": "Stitches",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/stitches",
+      "originalImage": "https://bloxdex.gg/media/e/13245/a6bdcb96de5561a2-256.webp",
+      "local": "wiki/units/a6bdcb96de5561a2.webp"
+    },
+    {
+      "name": "Stringy",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/stringy",
+      "originalImage": "https://bloxdex.gg/media/e/13223/09a64fbee7bdffec-256.webp",
+      "local": "wiki/units/09a64fbee7bdffec.webp"
+    },
+    {
+      "name": "Stringy (Awakened)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/stringy-awakened",
+      "originalImage": "https://bloxdex.gg/media/e/13227/09a64fbee7bdffec-256.webp",
+      "local": "wiki/units/09a64fbee7bdffec.webp"
+    },
+    {
+      "name": "Super Bro",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/super-bro",
+      "originalImage": "https://bloxdex.gg/media/e/12978/24c77ace35370e69-256.webp",
+      "local": "wiki/units/24c77ace35370e69.webp"
+    },
+    {
+      "name": "Supersound",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/supersound",
+      "originalImage": "https://bloxdex.gg/media/e/13132/77add5b3501d0825-256.webp",
+      "local": "wiki/units/77add5b3501d0825.webp"
+    },
+    {
+      "name": "Supersound (Speed)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/supersound-speed",
+      "originalImage": "https://bloxdex.gg/media/e/13141/77add5b3501d0825-256.webp",
+      "local": "wiki/units/77add5b3501d0825.webp"
+    },
+    {
+      "name": "Supreme Being",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/supreme-being",
+      "originalImage": "https://bloxdex.gg/media/e/13370/df125bd0eab0571a-256.webp",
+      "local": "wiki/units/df125bd0eab0571a.webp"
+    },
+    {
+      "name": "Supreme Being (Sovereign)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/supreme-being-sovereign",
+      "originalImage": "https://bloxdex.gg/media/e/13369/df125bd0eab0571a-256.webp",
+      "local": "wiki/units/df125bd0eab0571a.webp"
+    },
+    {
+      "name": "Switchblade",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/switchblade",
+      "originalImage": "https://bloxdex.gg/media/e/13410/3d3f89baf747f559-256.webp",
+      "local": "wiki/units/3d3f89baf747f559.webp"
+    },
+    {
+      "name": "Switchblade (Deception)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/switchblade-deception",
+      "originalImage": "https://bloxdex.gg/media/e/13409/3d3f89baf747f559-256.webp",
+      "local": "wiki/units/3d3f89baf747f559.webp"
+    },
+    {
+      "name": "Sword Queen",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/sword-queen",
+      "originalImage": "https://bloxdex.gg/media/e/13308/16f4aa633253117d-256.webp",
+      "local": "wiki/units/16f4aa633253117d.webp"
+    },
+    {
+      "name": "Sword Queen (Knight)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/sword-queen-knight",
+      "originalImage": "https://bloxdex.gg/media/e/13315/16f4aa633253117d-256.webp",
+      "local": "wiki/units/16f4aa633253117d.webp"
+    },
+    {
+      "name": "Takamu",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/takamu",
+      "originalImage": "https://bloxdex.gg/media/e/13324/ceb1e835e38d0331-256.webp",
+      "local": "wiki/units/ceb1e835e38d0331.webp"
+    },
+    {
+      "name": "Takamu (Reborn)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/takamu-reborn",
+      "originalImage": "https://bloxdex.gg/media/e/13329/ceb1e835e38d0331-256.webp",
+      "local": "wiki/units/ceb1e835e38d0331.webp"
+    },
+    {
+      "name": "Tamiki",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/tamiki",
+      "originalImage": "https://bloxdex.gg/media/e/13133/4d26a8210d41fef5-256.webp",
+      "local": "wiki/units/4d26a8210d41fef5.webp"
+    },
+    {
+      "name": "Tamiki (Tornado)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/tamiki-tornado",
+      "originalImage": "https://bloxdex.gg/media/e/13143/4d26a8210d41fef5-256.webp",
+      "local": "wiki/units/4d26a8210d41fef5.webp"
+    },
+    {
+      "name": "Tango",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/tango",
+      "originalImage": "https://bloxdex.gg/media/e/13067/012427c50fb81934-256.webp",
+      "local": "wiki/units/012427c50fb81934.webp"
+    },
+    {
+      "name": "Tango (Flash God)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/tango-flash-god",
+      "originalImage": "https://bloxdex.gg/media/e/13206/d570212759452a45-256.webp",
+      "local": "wiki/units/d570212759452a45.webp"
+    },
+    {
+      "name": "Tango (Score)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/tango-score",
+      "originalImage": "https://bloxdex.gg/media/e/13203/d570212759452a45-256.webp",
+      "local": "wiki/units/d570212759452a45.webp"
+    },
+    {
+      "name": "Tattermo",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/tattermo",
+      "originalImage": "https://bloxdex.gg/media/e/13146/a6c5c3a744ac383a-256.webp",
+      "local": "wiki/units/a6c5c3a744ac383a.webp"
+    },
+    {
+      "name": "Thunder Maid",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/thunder-maid",
+      "originalImage": "https://bloxdex.gg/media/e/13285/b0abdc67ae48d11c-256.webp",
+      "local": "wiki/units/b0abdc67ae48d11c.webp"
+    },
+    {
+      "name": "Thunder Maid (Servant)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/thunder-maid-servant",
+      "originalImage": "https://bloxdex.gg/media/e/13293/68c308787a8951d1-256.webp",
+      "local": "wiki/units/68c308787a8951d1.webp"
+    },
+    {
+      "name": "Tiger",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/tiger",
+      "originalImage": "https://bloxdex.gg/media/e/13331/01dc058fd9a27201-256.webp",
+      "local": "wiki/units/01dc058fd9a27201.webp"
+    },
+    {
+      "name": "Tiger (Moonlight Beast)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/tiger-moonlight-beast",
+      "originalImage": "https://bloxdex.gg/media/e/13332/dd1a3a8779ddb6e6-256.webp",
+      "local": "wiki/units/dd1a3a8779ddb6e6.webp"
+    },
+    {
+      "name": "Time Wizard",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/time-wizard",
+      "originalImage": "https://bloxdex.gg/media/e/13075/7f89ef06efe44284-256.webp",
+      "local": "wiki/units/7f89ef06efe44284.webp"
+    },
+    {
+      "name": "Time Wizard (Chronos)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/time-wizard-chronos",
+      "originalImage": "https://bloxdex.gg/media/e/13076/7f89ef06efe44284-256.webp",
+      "local": "wiki/units/7f89ef06efe44284.webp"
+    },
+    {
+      "name": "Toad Sensei",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/toad-sensei",
+      "originalImage": "https://bloxdex.gg/media/e/13350/c55bcadfda11f429-256.webp",
+      "local": "wiki/units/c55bcadfda11f429.webp"
+    },
+    {
+      "name": "Toad Sensei (Toad Sage)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/toad-sensei-toad-sage",
+      "originalImage": "https://bloxdex.gg/media/e/13356/c55bcadfda11f429-256.webp",
+      "local": "wiki/units/c55bcadfda11f429.webp"
+    },
+    {
+      "name": "Toby",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/toby",
+      "originalImage": "https://bloxdex.gg/media/e/13134/e7a28a6864d2b735-256.webp",
+      "local": "wiki/units/e7a28a6864d2b735.webp"
+    },
+    {
+      "name": "Trickster",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/trickster",
+      "originalImage": "https://bloxdex.gg/media/e/12973/bda0481c53ede26e-256.webp",
+      "local": "wiki/units/bda0481c53ede26e.webp"
+    },
+    {
+      "name": "Trickster (Release)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/trickster-release",
+      "originalImage": "https://bloxdex.gg/media/e/12933/825fa6042add105d-256.webp",
+      "local": "wiki/units/825fa6042add105d.webp"
+    },
+    {
+      "name": "Turtle Master",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/turtle-master",
+      "originalImage": "https://bloxdex.gg/media/e/13244/977c3856c68f4d04-256.webp",
+      "local": "wiki/units/977c3856c68f4d04.webp"
+    },
+    {
+      "name": "Umbra",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/umbra",
+      "originalImage": "https://bloxdex.gg/media/e/13339/d0ba6885b76a794a-256.webp",
+      "local": "wiki/units/d0ba6885b76a794a.webp"
+    },
+    {
+      "name": "Umbra (Nuclear)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/umbra-nuclear",
+      "originalImage": "https://bloxdex.gg/media/e/13342/d0ba6885b76a794a-256.webp",
+      "local": "wiki/units/d0ba6885b76a794a.webp"
+    },
+    {
+      "name": "Usurper (Founder)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/usurper-founder",
+      "originalImage": "https://bloxdex.gg/media/e/12937/d958798d2b67a75f-256.webp",
+      "local": "wiki/units/d958798d2b67a75f.webp"
+    },
+    {
+      "name": "Vego (Mage II)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/vego-mage-ii",
+      "originalImage": "https://bloxdex.gg/media/e/13366/6e7abde4bce270cb-256.webp",
+      "local": "wiki/units/6e7abde4bce270cb.webp"
+    },
+    {
+      "name": "Vego (Mage)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/vego-mage",
+      "originalImage": "https://bloxdex.gg/media/e/13365/6e7abde4bce270cb-256.webp",
+      "local": "wiki/units/6e7abde4bce270cb.webp"
+    },
+    {
+      "name": "Vego (Super)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/vego-super",
+      "originalImage": "https://bloxdex.gg/media/e/13171/39ab153bee854103-256.webp",
+      "local": "wiki/units/39ab153bee854103.webp"
+    },
+    {
+      "name": "Vengeful Swordsman",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/vengeful-swordsman",
+      "originalImage": "https://bloxdex.gg/media/e/13440/596f518fbb184421-256.webp",
+      "local": "wiki/units/596f518fbb184421.webp"
+    },
+    {
+      "name": "Vengeful Swordsman (Sky Reaver)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/vengeful-swordsman-sky-reaver",
+      "originalImage": "https://bloxdex.gg/media/e/13441/0be7127ec8e01ace-256.webp",
+      "local": "wiki/units/0be7127ec8e01ace.webp"
+    },
+    {
+      "name": "Violentine",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/violentine",
+      "originalImage": "https://bloxdex.gg/media/e/13438/7d9da3d5954ed39e-256.webp",
+      "local": "wiki/units/7d9da3d5954ed39e.webp"
+    },
+    {
+      "name": "Violentine (Brutal Angel)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/violentine-brutal-angel",
+      "originalImage": "https://bloxdex.gg/media/e/13439/7d9da3d5954ed39e-256.webp",
+      "local": "wiki/units/7d9da3d5954ed39e.webp"
+    },
+    {
+      "name": "Virtual Samurai",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/virtual-samurai",
+      "originalImage": "https://bloxdex.gg/media/e/13249/cfcf777ef1a9ecdd-256.webp",
+      "local": "wiki/units/cfcf777ef1a9ecdd.webp"
+    },
+    {
+      "name": "Virtual Samurai (Bachelor)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/virtual-samurai-bachelor",
+      "originalImage": "https://bloxdex.gg/media/e/13255/cfcf777ef1a9ecdd-256.webp",
+      "local": "wiki/units/cfcf777ef1a9ecdd.webp"
+    },
+    {
+      "name": "Void Spear",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/void-spear",
+      "originalImage": "https://bloxdex.gg/media/e/12974/60124ed00fb6cdc3-256.webp",
+      "local": "wiki/units/60124ed00fb6cdc3.webp"
+    },
+    {
+      "name": "Wasp",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/wasp",
+      "originalImage": "https://bloxdex.gg/media/e/13080/dd7e513f36665c42-256.webp",
+      "local": "wiki/units/dd7e513f36665c42.webp"
+    },
+    {
+      "name": "Wasp (Hornet)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/wasp-hornet",
+      "originalImage": "https://bloxdex.gg/media/e/13085/dd7e513f36665c42-256.webp",
+      "local": "wiki/units/dd7e513f36665c42.webp"
+    },
+    {
+      "name": "Waterfist",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/waterfist",
+      "originalImage": "https://bloxdex.gg/media/e/13136/8cea0dd9d0aec161-256.webp",
+      "local": "wiki/units/8cea0dd9d0aec161.webp"
+    },
+    {
+      "name": "Weather",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/weather",
+      "originalImage": "https://bloxdex.gg/media/e/13096/6665674d73282a43-256.webp",
+      "local": "wiki/units/6665674d73282a43.webp"
+    },
+    {
+      "name": "Weather Girl",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/weather-girl",
+      "originalImage": "https://bloxdex.gg/media/e/13144/7fabdf0f10ba2bcd-256.webp",
+      "local": "wiki/units/7fabdf0f10ba2bcd.webp"
+    },
+    {
+      "name": "Weather Girl (Thief)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/weather-girl-thief",
+      "originalImage": "https://bloxdex.gg/media/e/13145/7fabdf0f10ba2bcd-256.webp",
+      "local": "wiki/units/7fabdf0f10ba2bcd.webp"
+    },
+    {
+      "name": "White Snake",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/white-snake",
+      "originalImage": "https://bloxdex.gg/media/e/13078/326a9f18e79147c7-256.webp",
+      "local": "wiki/units/326a9f18e79147c7.webp"
+    },
+    {
+      "name": "Whitehair",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/whitehair",
+      "originalImage": "https://bloxdex.gg/media/e/12902/d3e1c78e310a1c9b-256.webp",
+      "local": "wiki/units/d3e1c78e310a1c9b.webp"
+    },
+    {
+      "name": "Wratho",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/wratho",
+      "originalImage": "https://bloxdex.gg/media/e/13155/762d25a2871dcf91-256.webp",
+      "local": "wiki/units/762d25a2871dcf91.webp"
+    },
+    {
+      "name": "Wratho (Assault)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/wratho-assault",
+      "originalImage": "https://bloxdex.gg/media/e/13160/762d25a2871dcf91-256.webp",
+      "local": "wiki/units/762d25a2871dcf91.webp"
+    },
+    {
+      "name": "Wukong",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/wukong",
+      "originalImage": "https://bloxdex.gg/media/e/13198/25a52e3d1f443c4b-256.webp",
+      "local": "wiki/units/25a52e3d1f443c4b.webp"
+    },
+    {
+      "name": "Zombie",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/zombie",
+      "originalImage": "https://bloxdex.gg/media/e/13416/155a93b27f71112d-256.webp",
+      "local": "wiki/units/155a93b27f71112d.webp"
+    },
+    {
+      "name": "Zombie (Risen)",
+      "page": "https://bloxdex.gg/games/anime-adventures/wiki/zombie-risen",
+      "originalImage": "https://bloxdex.gg/media/e/13418/155a93b27f71112d-256.webp",
+      "local": "wiki/units/155a93b27f71112d.webp"
+    }
+  ],
+  "rejected": [
+    {
+      "url": "/media/e/12901/b17446c5720e67fd",
+      "reason": "placeholder"
+    },
+    {
+      "url": "/media/e/12911/efdbfbad303100eb",
+      "reason": "placeholder"
+    },
+    {
+      "url": "/media/e/12923/efdbfbad303100eb",
+      "reason": "placeholder"
+    },
+    {
+      "url": "/media/e/12924/efdbfbad303100eb",
+      "reason": "placeholder"
+    },
+    {
+      "url": "/media/e/12930/efdbfbad303100eb",
+      "reason": "placeholder"
+    },
+    {
+      "url": "/media/e/12948/efdbfbad303100eb",
+      "reason": "placeholder"
+    },
+    {
+      "url": "/media/e/12952/efdbfbad303100eb",
+      "reason": "placeholder"
+    },
+    {
+      "url": "/media/e/13001/1e47becf5f7e671d",
+      "reason": "Not a decodable image; not imported"
+    },
+    {
+      "url": "/media/e/13002/1e47becf5f7e671d",
+      "reason": "Not a decodable image; not imported"
+    },
+    {
+      "url": "/media/e/13003/1e47becf5f7e671d",
+      "reason": "Not a decodable image; not imported"
+    },
+    {
+      "url": "/media/e/13015/efdbfbad303100eb",
+      "reason": "placeholder"
+    },
+    {
+      "url": "/media/e/13057/5b447b85732013b5",
+      "reason": "placeholder"
+    },
+    {
+      "url": "/media/e/13082/6b91703b58e8dd3c",
+      "reason": "Not a decodable image; not imported"
+    },
+    {
+      "url": "/media/e/13083/326a9f18e79147c7",
+      "reason": "Not a decodable image; not imported"
+    },
+    {
+      "url": "/media/e/13087/2c1f886c5a9ece77",
+      "reason": "placeholder"
+    },
+    {
+      "url": "/media/e/13101/77eb239bc84a1fc7",
+      "reason": "Not a decodable image; not imported"
+    },
+    {
+      "url": "/media/e/13102/ef67461acc5065c5",
+      "reason": "Not a decodable image; not imported"
+    },
+    {
+      "url": "/media/e/13106/efdbfbad303100eb",
+      "reason": "placeholder"
+    },
+    {
+      "url": "/media/e/13107/efdbfbad303100eb",
+      "reason": "placeholder"
+    },
+    {
+      "url": "/media/e/13116/efdbfbad303100eb",
+      "reason": "placeholder"
+    },
+    {
+      "url": "/media/e/13125/126f7741c917d59c",
+      "reason": "Not a decodable image; not imported"
+    },
+    {
+      "url": "/media/e/13128/756534efd6fd3fa4",
+      "reason": "Not a decodable image; not imported"
+    },
+    {
+      "url": "/media/e/13181/efdbfbad303100eb",
+      "reason": "placeholder"
+    },
+    {
+      "url": "/media/e/13184/efdbfbad303100eb",
+      "reason": "placeholder"
+    },
+    {
+      "url": "/media/e/13185/efdbfbad303100eb",
+      "reason": "placeholder"
+    },
+    {
+      "url": "/media/e/13186/b17446c5720e67fd",
+      "reason": "placeholder"
+    },
+    {
+      "url": "/media/e/13187/efdbfbad303100eb",
+      "reason": "placeholder"
+    },
+    {
+      "url": "/media/e/13188/efdbfbad303100eb",
+      "reason": "placeholder"
+    },
+    {
+      "url": "/media/e/13200/efdbfbad303100eb",
+      "reason": "placeholder"
+    },
+    {
+      "url": "/media/e/13207/efdbfbad303100eb",
+      "reason": "placeholder"
+    },
+    {
+      "url": "/media/e/13215/5b447b85732013b5",
+      "reason": "placeholder"
+    },
+    {
+      "url": "/media/e/13216/e61238b299f0e0cc",
+      "reason": "placeholder"
+    },
+    {
+      "url": "/media/e/13229/efdbfbad303100eb",
+      "reason": "placeholder"
+    },
+    {
+      "url": "/media/e/13368/efdbfbad303100eb",
+      "reason": "placeholder"
+    },
+    {
+      "url": "/media/e/13389/7f7faf4454d932b6",
+      "reason": "Not a decodable image; not imported"
+    },
+    {
+      "url": "/media/e/13442/efdbfbad303100eb",
+      "reason": "placeholder"
+    }
+  ]
+}

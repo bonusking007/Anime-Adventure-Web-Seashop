@@ -223,3 +223,75 @@ main{padding:0 16px}
   .bag-items,.unit-grid{padding:14px 16px 18px;grid-template-columns:repeat(auto-fill,88px)}
   .reward-list{padding:4px 16px 10px}
 }
+
+/* Seashop 3.4 · treasure and battle UI */
+body{font-size:16px;background:radial-gradient(ellipse at 75% 0,#17304470,transparent 55%),#090e16}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(#81e8de30 .8px,transparent .8px);background-size:48px 48px;mask-image:linear-gradient(#0005,transparent 80%)}
+.bar{min-height:76px}.panel{background:linear-gradient(145deg,#121d2a,#0d1520);box-shadow:0 14px 35px #0002}
+.section-kicker{font-size:12px;letter-spacing:2px;font-weight:700;color:#69dccc}
+.team-head h3{font-size:22px;margin-top:4px}.team-head p{font-size:14px}
+.stage{overflow:hidden;background:radial-gradient(ellipse at 50% 85%,#30cbbb44,transparent 56%),linear-gradient(155deg,#132b40,#0d1625 55%,#142a36)}
+.stage::before{content:"";position:absolute;inset:30% -30% -20%;background:repeating-linear-gradient(0deg,transparent 0 39px,#59d3d41c 40px),repeating-linear-gradient(90deg,transparent 0 39px,#59d3d41c 40px);transform:perspective(220px) rotateX(42deg);mask-image:linear-gradient(transparent,#000)}
+.stage::after{content:"AA";position:absolute;top:90px;left:14px;font-size:160px;line-height:1;font-weight:800;letter-spacing:-15px;color:#8ad5e908;transform:rotate(-13deg);pointer-events:none}
+.plinth{border-width:2px;box-shadow:0 0 0 7px #0c1b27,0 0 0 8px #5ed9cc45,0 0 32px #3fd5c855,inset 0 6px 14px #000a}
+.who .mut{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:10px}.game-mark{display:grid;place-items:center;width:28px;height:28px;border-radius:7px;background:#20373c;color:#88e6d8;font-size:11px;font-weight:800}
+.stats{gap:7px;margin:22px 14px 16px;border:0}
+.stats>.resource{position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--resource-color) 25%,transparent);border-radius:12px;padding:46px 10px 13px;background:radial-gradient(circle at 80% 0,color-mix(in srgb,var(--resource-color) 18%,transparent),transparent 75%),#101b28}
+.resource-gems,.stat-gems{--resource-color:#70d9ff}.resource-gold,.stat-gold{--resource-color:#ffd36e}.resource-wave,.stat-wave{--resource-color:#bda1ff}
+.resource-icon{position:absolute;top:8px;left:10px;width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--resource-color) 35%,transparent))}
+.stats .resource span{font-size:14px;color:#b4c8d8}.stats .resource b{font-size:21px;color:var(--resource-color);line-height:1.4}
+.wave-box{position:relative;min-width:100px;gap:2px;padding:12px 16px;background:radial-gradient(ellipse at 80% 0,#8f5fed44,transparent),#141c2c;border:1px solid #9d7bda55;box-shadow:inset 0 1px #ffffff0c}
+.wave-box img{width:25px;height:25px}.wave-box span{font-size:12px;color:#c4b3e2}.wave-box b{font-size:34px;color:#e6d8ff}
+.team-panel{background:radial-gradient(ellipse at 100% 0,#294b4a55,transparent 65%),#0e1925}
+.team-head{background:transparent;border-bottom-color:#ffffff08}.team-units{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:18px 24px 24px}
+.team-portrait,.unit-portrait{border-radius:11px;border-top-width:2px;box-shadow:inset 0 0 18px #0003;background:radial-gradient(ellipse at 50% 35%,#345066,#152330 76%)}
+.portrait-image{object-fit:contain;object-position:center bottom;transition:transform .18s}.unit-card:hover .portrait-image{transform:scale(1.045)}
+.portrait-placeholder{inset:0 0 26px;display:flex;flex-direction:column;justify-content:center;gap:1px;font-size:12px;color:#819bad}.portrait-monogram{font-size:25px;font-weight:800;letter-spacing:1px;opacity:.5}.portrait-placeholder small{font-size:11px}
+.portrait-name{font-size:12px;min-height:32px;line-height:1.25;padding:12px 6px 6px;background:linear-gradient(transparent,#050b13 40%)}
+.unit-level{font-size:11px;top:5px;left:5px;padding:1px 4px}.trait-stack{top:5px;right:5px}
+.tiles{gap:10px;padding:18px 20px;border-bottom:1px solid #ffffff08}
+.tile{display:grid;grid-template-columns:34px 1fr;text-align:left;column-gap:10px;align-items:center;border-radius:13px;padding:12px;background:#101a26;border:1px solid #ffffff0b}
+.tile.on{background:linear-gradient(135deg,#153d45,#122a37);border-color:#5dd8d866;box-shadow:inset 0 1px #ffffff12}.tile-icon{width:30px;height:30px;grid-row:span 2;opacity:.8}.tile.on .tile-icon{opacity:1}
+.tile-n{font-size:23px;line-height:1.2}.tile-t{font-size:13px;color:#99b1c4;white-space:normal;line-height:1.5}.tile.on .tile-t{color:#b2ebe5}
+.bag-items,.unit-grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;padding:20px 24px 24px}
+.bag-item{width:auto;aspect-ratio:1;border-radius:11px;background:radial-gradient(circle at 50% 30%,#274454,#121d29 75%);border:1px solid #3e606e}
+.bag-art{inset:8px 8px 24px;width:auto;height:auto}.bag-name{font-size:12px;min-height:32px;padding:12px 6px 6px;line-height:1.25}.bag-count{font-size:13px;top:5px;right:6px}.bag-placeholder{font-size:12px}
+.tab-tools p{font-size:13px;line-height:1.7}.tab-tools input{font-size:14px}
+.aa-account{background:radial-gradient(ellipse at 100% 0,#173f4c66,transparent 60%),linear-gradient(145deg,#152332,#0e1722);padding:22px;gap:8px;box-shadow:0 12px 35px #0002}
+.aa-stats{display:flex;flex-wrap:wrap;gap:7px;padding:16px 0 8px;margin-top:12px;border-color:#ffffff0a}
+.stat-chip{display:grid;grid-template-columns:23px 1fr;column-gap:6px;align-items:center;flex:1;min-width:70px;padding:9px 7px;border:1px solid color-mix(in srgb,var(--resource-color) 20%,transparent);border-radius:10px;background:color-mix(in srgb,var(--resource-color) 5%,#101925);font-size:13px}
+.stat-chip-icon{width:23px;height:23px;object-fit:contain;grid-row:span 2}.stat-chip-label{font-size:11px;color:#9bb0c4}.stat-chip b{font-size:14px;color:var(--resource-color);overflow-wrap:anywhere;line-height:1.3}
+.hero-collectibles{position:absolute;inset:0;pointer-events:none}.hero-collectibles img{position:absolute;width:75px;height:75px;object-fit:contain;filter:drop-shadow(0 10px 22px #0006);transform:rotate(-15deg)}.hero-collectibles img:first-child{top:22%;left:3%}.hero-collectibles img:last-child{bottom:25%;right:1%;transform:rotate(18deg)}
+@media(max-width:650px){
+ .detailgrid{gap:16px}.main-col{gap:16px}.team-head{padding:16px}.team-units{padding:16px;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}.team-portrait{max-width:none}
+ .stats{gap:8px;margin:18px 16px 16px}.stats>.resource{padding:46px 12px 12px}.stats .resource b{font-size:22px}
+ .tiles{gap:6px;padding:12px}.tile{column-gap:7px;padding:10px 7px;grid-template-columns:23px 1fr}.tile-icon{width:22px;height:22px}.tile-n{font-size:20px}.tile-t{font-size:12px}
+ .bag-items,.unit-grid{grid-template-columns:repeat(3,minmax(0,1fr));padding:16px;gap:9px}.bag-name,.portrait-name{font-size:12px}
+ .wave-box{min-width:85px}.aa-stats{flex-wrap:nowrap}.head{gap:10px}.stage{min-height:360px}.figure{min-height:220px}.figure-image{max-height:250px}
+}
+@media(prefers-reduced-motion:reduce){.portrait-image{transition:none}.unit-card:hover .portrait-image{transform:none}}
+
+.detail-view{padding-top:26px}.detail-view>.head{display:none}.detail-view>#status:empty{display:none}
+
+.credits-link{color:#90b8c6;font-size:12px;margin-left:12px}a{color:#7edccf}
+
+/* v3.5: rarity belongs to each item/unit, independently of trait rarity. */
+.team-portrait,.unit-portrait,.bag-item{--rarity:#718599;--rarity-fill:#263949;background:radial-gradient(ellipse at 50% 25%,var(--rarity-fill),#101a25 78%);border:1px solid #344956;border-top:3px solid var(--rarity)}
+:is(.team-portrait,.unit-portrait,.bag-item,.reward)[data-rarity=common]{--rarity:#b2bfcc;--rarity-fill:#38444f}
+:is(.team-portrait,.unit-portrait,.bag-item,.reward)[data-rarity=uncommon]{--rarity:#60d78c;--rarity-fill:#244b3d}
+:is(.team-portrait,.unit-portrait,.bag-item,.reward)[data-rarity=rare]{--rarity:#46aaff;--rarity-fill:#1d3c60}
+:is(.team-portrait,.unit-portrait,.bag-item,.reward)[data-rarity=epic]{--rarity:#b16bff;--rarity-fill:#402957}
+:is(.team-portrait,.unit-portrait,.bag-item,.reward)[data-rarity=legendary]{--rarity:#f9cc54;--rarity-fill:#514827}
+:is(.team-portrait,.unit-portrait,.bag-item,.reward)[data-rarity=mythic]{--rarity:#ff6aca;--rarity-fill:#3c3049}
+:is(.team-portrait,.unit-portrait,.bag-item,.reward)[data-rarity=secret]{--rarity:#ff374d;--rarity-fill:#51232d}
+:is(.team-portrait,.unit-portrait,.bag-item,.reward)[data-rarity=exclusive]{--rarity:#ff69bd;--rarity-fill:#4b2942}
+:is(.team-portrait,.unit-portrait,.bag-item)[data-rarity=mythic]{border-color:transparent;background:radial-gradient(ellipse at 50% 25%,#3d344e,#101a25 78%) padding-box,linear-gradient(100deg,#ff6b7d,#ffd66b,#7df1a8,#5bc9ff,#b48aff,#ff76d6,#ff6b7d) border-box;background-size:100% 100%,300% 100%;animation:card-rainbow 6s linear infinite}
+@keyframes card-rainbow{from{background-position:0 0,0 0}to{background-position:0 0,300% 0}}
+.card-flags{position:absolute;left:5px;top:5px;z-index:4;display:flex;flex-direction:column;align-items:flex-start;gap:3px;pointer-events:none;max-width:calc(100% - 32px)}
+:is(.unit-portrait,.team-portrait) .card-flags{top:29px;max-width:calc(100% - 30px)}
+.limited-badge,.shiny-badge{border-radius:4px;background:#0b1524e6;font-size:10px;font-weight:700;line-height:1.5;padding:0 3px;white-space:nowrap;text-shadow:0 1px 2px #000}
+.limited-badge{color:#ffe188}.shiny-badge{color:#e8ccff}
+.unit-quantity{position:absolute;right:5px;top:4px;z-index:4;font-size:12px;font-weight:800;font-style:italic;text-shadow:0 1px 3px #000}
+.unit-portrait .trait-stack{top:auto;bottom:34px;right:5px}
+.reward{position:relative;border-left:3px solid var(--rarity,#344956);padding-left:10px}.reward .card-flags{position:static;order:3;max-width:none}.reward .item-icon{border-bottom:2px solid var(--rarity,#344956)}
+@media(prefers-reduced-motion:reduce){:is(.team-portrait,.unit-portrait,.bag-item)[data-rarity=mythic]{animation:none;background-position:0 0,50% 0}}

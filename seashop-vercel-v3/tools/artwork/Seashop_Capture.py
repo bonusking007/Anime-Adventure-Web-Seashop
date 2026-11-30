@@ -10,6 +10,78 @@ from PIL import Image, ImageChops, ImageGrab, ImageDraw
 
 COLORS = [(253, 17, 179), (14, 247, 173), (251, 103, 19), (122, 26, 247)]
 CATEGORIES = {"items", "units", "traits"}
+VERSION = "3.5.0"
+
+
+def resolve_capture_folder(path):
+    base = Path(path).expanduser().resolve()
+    if base.is_file():
+        if base.name not in {"capture_request.json", "artwork_manifest.json", "coverage.json"}:
+            raise ValueError("Choose an executor workspace folder or an export JSON file")
+        base = base.parent
+    if not base.is_dir():
+        raise ValueError("The selected folder does not exist")
+    if base.name.casefold() == "png_checked":
+        folder = base
+    elif base.name.casefold() == "seashop_targeted_paths":
+        folder = base / "PNG_Checked"
+    else:
+        candidates = [base / "Seashop_Targeted_Paths" / "PNG_Checked",
+                      base / "workspace" / "Seashop_Targeted_Paths" / "PNG_Checked",
+                      base / "Workspace" / "Seashop_Targeted_Paths" / "PNG_Checked"]
+        existing = list(dict.fromkeys(p.resolve() for p in candidates if p.is_dir()))
+        if len(existing) > 1:
+            raise ValueError("Several capture folders found. Select the intended PNG_Checked folder directly")
+        folder = existing[0] if existing else candidates[0]
+    folder.mkdir(parents=True, exist_ok=True)
+    return folder
+
+
+def last_completed_token(folder):
+    try:
+        reply = json.loads((folder / "capture_reply.json").read_text(encoding="utf-8"))
+        return reply.get("token") if isinstance(reply, dict) else None
+    except (OSError, ValueError):
+        return None
+
+
+def update_metadata(public, records):
+    path = public / "assets" / "game-metadata.js"
+    catalog = {"format": "SeashopMetadataV1", "items": {}, "units": {}}
+    if path.is_file():
+        text = path.read_text(encoding="utf-8")
+        catalog = json.loads(text[text.index("{"):].strip().rstrip(";"))
+    names = {}
+    updates = []
+    rarities = {"common", "uncommon", "rare", "epic", "legendary", "mythic", "mythical", "secret", "exclusive"}
+    for record in records:
+        group, ident = record.get("category"), record.get("id")
+        if group not in {"items", "units"} or not isinstance(ident, str) or not ident:
+            continue
+        name = key(record.get("name", ""))
+        names.setdefault((group, name), set()).add(ident)
+        raw_rarity = record.get("rarity")
+        rarity = raw_rarity.strip().lower() if isinstance(raw_rarity, str) else None
+        live = record.get("provenance") == "live_data"
+        values = {}
+        if rarity in rarities:
+            values["rarity"] = rarity
+        for field in ["limited", "limitedShiny"]:
+            if type(record.get(field)) is bool and (live or rarity in rarities or record[field]):
+                values[field] = record[field]
+        if values:
+            updates.append((group, ident, name, values))
+    for (group, name), ids in names.items():
+        if len(ids) > 1:
+            catalog.setdefault(group, {}).pop(name, None)
+    for group, ident, name, values in updates:
+        entries = catalog.setdefault(group, {})
+        entries["id:" + ident] = {**entries.get("id:" + ident, {}), **values}
+        if name and len(names[(group, name)]) == 1:
+            entries[name] = {**entries.get(name, {}), **values}
+    if updates:
+        path.write_text("globalThis.seashopGameMetadata = " + json.dumps(catalog, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
+    return len(updates)
 
 
 def clean_model_item(image):
@@ -183,6 +255,7 @@ def apply_to_website(folder, project):
         valid.append((record, source, category, name, filename))
     if not valid:
         raise ValueError("No successfully exported PNGs to import")
+    update_metadata(public, manifest["records"])
     backup = catalog_path.with_suffix(".js.before-artwork")
     if not backup.exists():
         shutil.copy2(catalog_path, backup)
@@ -210,6 +283,9 @@ def apply_to_website(folder, project):
     index = public / "index.html"
     html = index.read_text(encoding="utf-8")
     html = re.sub(r'game-images\.js(?:\?v=[^"\s<>]+)?', "game-images.js?v=" + str(time.time_ns()), html)
+    if 'game-metadata.js' not in html:
+        html = html.replace('</head>', '<script src="/assets/game-metadata.js" defer></script></head>')
+    html = re.sub(r'game-metadata\.js(?:\?v=[^"\s<>]+)?', "game-metadata.js?v=" + str(time.time_ns()), html)
     index.write_text(html, encoding="utf-8")
     (public / "assets" / "artwork-coverage.json").write_text(json.dumps({
         "format": "SeashopCoverageV1", "counts": manifest.get("counts"),
@@ -231,50 +307,64 @@ def main():
     import tkinter as tk
     from tkinter import filedialog, messagebox
     app = tk.Tk()
-    app.title("SEASHOP / PNG capture helper v3.3.0")
-    app.geometry("570x300")
+    app.title("SEASHOP / PNG capture helper v" + VERSION)
+    app.geometry("620x350")
     state = {"folder": None, "running": False, "last": None, "pending": None, "attempt": 0,
              "bounds": None, "heartbeat": 0}
     selected = tk.StringVar(value="Select the executor workspace folder")
-    status = tk.StringVar(value="Run the Lua exporter, then select its workspace here")
+    status = tk.StringVar(value="Select your executor workspace or Seashop_Targeted_Paths / PNG_Checked. You can start the watcher at any time.")
     tk.Label(app, text="SEASHOP / Automatic PNG capture", font=("Arial", 14, "bold")).pack(pady=12)
     tk.Label(app, textvariable=selected, wraplength=540).pack(pady=5)
     tk.Label(app, textvariable=status, wraplength=540).pack(pady=8)
 
     def choose():
-        path = filedialog.askdirectory(title="Choose executor workspace (contains Seashop_Targeted_Paths)")
+        path = filedialog.askdirectory(title="Choose executor workspace, Seashop_Targeted_Paths, or PNG_Checked")
         if not path:
             return
-        base = Path(path)
-        folder = base if base.name == "PNG_Checked" else base / "Seashop_Targeted_Paths" / "PNG_Checked"
-        if not folder.is_dir():
-            messagebox.showerror("Folder not found", "Run Seashop_PNG_Export.lua first, then select the executor workspace containing Seashop_Targeted_Paths")
+        try:
+            folder = resolve_capture_folder(path)
+        except (OSError, ValueError) as err:
+            messagebox.showerror("Cannot select folder", str(err))
             return
+        if state["running"]:
+            stop()
         state["folder"] = folder
         state["bounds"] = None
+        state["last"] = None
+        state["pending"] = None
+        state["heartbeat"] = 0
         selected.set(str(folder))
+        status.set("Folder selected. Start watcher to wait for capture jobs here.")
 
     def start():
         if not state["folder"]:
             choose()
         if not state["folder"]:
             return
+        state["last"] = last_completed_token(state["folder"])
+        state["pending"] = None
+        state["attempt"] = 0
+        state["heartbeat"] = 0
         try:
-            old = json.loads((state["folder"] / "capture_request.json").read_text(encoding="utf-8"))
-            state["last"] = old.get("token")
-        except (OSError, ValueError):
-            pass
+            atomic_json(state["folder"] / "watcher_ready.json", {"time": int(time.time()), "version": VERSION})
+        except OSError as err:
+            messagebox.showerror("Cannot write to selected folder", str(err))
+            return
         state["running"] = True
-        status.set("Ready. Switch to Roblox and click Save All. Keep the artwork square visible.")
-        app.iconify()
+        status.set("Watching this folder. Waiting for capture jobs; click Save All in Roblox when ready. Keep the artwork square visible.")
 
     def stop():
         state["running"] = False
         status.set("Stopped. Click Start watcher to resume.")
         if state["folder"]:
-            atomic_json(state["folder"] / "watcher_ready.json", {"time": 0})
+            try:
+                atomic_json(state["folder"] / "watcher_ready.json", {"time": 0, "version": VERSION})
+            except OSError as err:
+                status.set(str(err))
 
     def import_images():
+        if not state["folder"]:
+            choose()
         if not state["folder"]:
             return
         path = filedialog.askdirectory(title="Choose website project root (contains public folder)")
@@ -296,6 +386,12 @@ def main():
                 request_path = folder / "capture_request.json"
                 if request_path.is_file():
                     job = json.loads(request_path.read_text(encoding="utf-8"))
+                    if not isinstance(job, dict) or not isinstance(job.get("token"), str) or not job["token"]:
+                        raise ValueError("Invalid capture request; waiting for a valid job")
+                    requested_at = job.get("requestedAt")
+                    if isinstance(requested_at, (int, float)) and time.time() - requested_at > 35 and job["token"] != state["last"]:
+                        atomic_json(folder / "capture_reply.json", {"token": job["token"], "ok": False, "error": "Capture request expired; retry Save All"})
+                        state["last"] = job["token"]
                     if job.get("token") != state["last"]:
                         if state["pending"] != job.get("token"):
                             state["pending"] = job.get("token")

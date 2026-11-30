@@ -1,3 +1,8 @@
+# Current version: Seashop v3.5.0
+
+Helper folder selection and rarity-card update: see UPDATE-README.txt.
+Keep your existing BaseUrl and TrackerKey when updating seashop-tracker.lua.
+
 # Seashop Anime Adventures Tracker v3
 
 หน้าเว็บใช้เลย์เอาต์จาก Seashop Steal an Egg โดยเปลี่ยนการ์ดและหน้ารายละเอียดให้แสดงข้อมูล Anime Adventures

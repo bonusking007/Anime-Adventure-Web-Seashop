@@ -85,7 +85,9 @@ globalThis.seashopGameImages = {
     "perfectstatcube": "items/reroll_stat_specific_72151729057939.webp",
     "dungeonrunkey": "items/dungeon_key_99356555324797.webp",
     "starfruitgreen": "artwork/items/starfruitgreen.webp",
-    "starfruitblue": "artwork/items/starfruitblue.webp"
+    "starfruitblue": "artwork/items/starfruitblue.webp",
+    "id:star_remnant_limited": "artwork/items/starremnant.webp",
+    "starremnantlimited": "artwork/items/starremnant.webp"
   },
   "traits": {
     "culling": "artwork/traits/culling.webp",

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Seashop · ติดตามการฟาร์ม</title><link rel="icon" href="/assets/sea-shop-logo.png"><link rel="stylesheet" href="/assets/styles.css?v=330"><script src="/assets/game-images.js?v=1796044373202436400" defer></script><script src="/assets/app.js?v=330" defer></script></head>
-<body><header><div class="bar"><a class="brand" href="#home"><img src="/assets/sea-shop-logo.png" alt=""><b>Sea<span>shop</span></b></a><span class="build-version">v3.3.0</span><nav aria-label="เมนูหลัก"><button id="nav-home">หน้าแรก</button><button id="nav-dash">ดูสถานะการฟาร์ม</button></nav></div></header>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Seashop · ติดตามการฟาร์ม</title><link rel="icon" href="/assets/sea-shop-logo.png"><link rel="stylesheet" href="/assets/styles.css?v=350"><script src="/assets/game-images.js?v=1796064975674273800" defer></script><script src="/assets/wiki-images.js?v=350" defer></script><script src="/assets/unit-names.js?v=350" defer></script><script src="/assets/game-metadata.js?v=1796064975675586800" defer></script><script src="/assets/app.js?v=350" defer></script></head>
+<body><header><div class="bar"><a class="brand" href="#home"><img src="/assets/sea-shop-logo.png" alt=""><b>Sea<span>shop</span></b></a><span class="build-version">v3.5.0</span><nav aria-label="เมนูหลัก"><button id="nav-home">หน้าแรก</button><button id="nav-dash">ดูสถานะการฟาร์ม</button></nav></div></header>
 <main>
 <section id="home" class="hero">
-<div class="hero-copy"><span class="eyebrow">SEASHOP · ANIME ADVENTURES</span><h1>ทุกไอเทมที่ได้<br><em>ติดตามได้ในที่เดียว</em></h1><p>เช็กสถิติและรางวัลของบัญชีคุณได้ง่าย ๆ<br>เลือกผู้เล่น แล้วดูข้อมูลล่าสุดจากเกม</p><button id="enter" class="primary">ดูสถานะการฟาร์ม <span>↗</span></button><div class="hero-note"><span class="dot"></span> ข้อมูลอัปเดตจากบัญชีที่เชื่อมต่อ</div></div>
-<div class="hero-art"><div class="art-label">ยินดีต้อนรับสู่ Seashop</div><img src="/assets/sea-shop-logo.png" alt="Seashop"><div class="art-bottom"><div><small>ติดตามบัญชีของคุณ</small><h2>Anime Adventures</h2></div><span class="art-arrow">↗</span></div></div>
+<div class="hero-copy"><span class="eyebrow">SEASHOP · ANIME ADVENTURES</span><h1>ทุกไอเทมที่ได้<br><em>ติดตามได้ในที่เดียว</em></h1><p>เช็กสถิติและรางวัลของบัญชีคุณได้ง่าย ๆ<br>เลือกผู้เล่น แล้วดูข้อมูลล่าสุดจากเกม</p><button id="enter" class="primary">ดูสถานะการฟาร์ม </button><div class="hero-note"><span class="dot"></span> ข้อมูลอัปเดตจากบัญชีที่เชื่อมต่อ</div></div>
+<div class="hero-art"><div class="hero-collectibles" aria-hidden="true"><img src="/assets/artwork/items/gems.webp" alt=""><img src="/assets/artwork/items/gold.webp" alt=""></div><div class="art-label">ยินดีต้อนรับสู่ Seashop</div><img src="/assets/sea-shop-logo.png" alt="Seashop"><div class="art-bottom"><div><small>ติดตามบัญชีของคุณ</small><h2>Anime Adventures</h2></div></div></div>
 </section>
 <section id="dashboard" hidden>
 <div class="head"><div><span class="eyebrow">ติดตามการฟาร์ม</span><h1 class="page-title">บัญชีผู้เล่น</h1><p class="mut">เลือกบัญชีเพื่อดูไอเทมและสถิติรายคน</p></div><span id="health" class="status">รอเชื่อมต่อ</span></div>
@@ -19,24 +19,24 @@
 <div class="detailgrid">
 <aside class="profile panel" aria-label="โปรไฟล์ผู้เล่น">
 <div class="stage"><span id="player-online" class="status"></span><p id="description" class="bubble"></p><div id="bigav" class="figure" aria-hidden="true"></div><div class="plinth" aria-hidden="true"></div></div>
-<div class="who"><h2 id="name" tabindex="-1"></h2><p class="mut">Anime Adventures</p></div>
-<div class="stats"><div><span>เพชร</span><b id="gems"></b></div><div><span>ทอง</span><b id="gold"></b></div><div><span>เวฟ</span><b id="wave"></b></div></div>
+<div class="who"><h2 id="name" tabindex="-1"></h2><p class="mut"><span class="game-mark">AA</span> Anime Adventures</p></div>
+<div class="stats"><div class="resource resource-gems"><img src="/assets/artwork/items/gems.webp" alt="" class="resource-icon"><span>เพชร</span><b id="gems"></b></div><div class="resource resource-gold"><img src="/assets/artwork/items/gold.webp" alt="" class="resource-icon"><span>ทอง</span><b id="gold"></b></div><div class="resource resource-wave"><img src="/assets/ui/wave.svg" alt="" class="resource-icon"><span>เวฟ</span><b id="wave"></b></div></div>
 <div class="profile-foot"><span id="updated"></span></div>
 </aside>
 <div class="main-col">
 <section class="panel team-panel" aria-label="ทีมที่สวมใส่">
-<div class="team-head"><div><h3>ทีมที่สวมใส่</h3><p id="team-note" class="mut"></p></div><div class="wave-box"><span>เวฟ</span><b id="wave-big">—</b></div></div>
+<div class="team-head"><div><span class="section-kicker">YOUR BATTLE SQUAD</span><h3>ทีมที่สวมใส่</h3><p id="team-note" class="mut"></p></div><div class="wave-box"><img src="/assets/ui/wave.svg" alt=""><span>เวฟปัจจุบัน</span><b id="wave-big">—</b></div></div>
 <ul id="team-units" class="team-units"></ul>
 </section>
 <section class="panel tabs-panel">
 <div class="tiles" role="group" aria-label="ข้อมูลของบัญชี">
-<button id="tab-bag" class="tile on" type="button" aria-pressed="true"><span class="tile-n" id="n-bag">—</span><span class="tile-t">กระเป๋า</span></button>
-<button id="tab-units" class="tile" type="button" aria-pressed="false"><span class="tile-n" id="n-units">—</span><span class="tile-t">Unit ทั้งหมด</span></button>
-<button id="tab-rewards" class="tile" type="button" aria-pressed="false"><span class="tile-n" id="n-rewards">—</span><span class="tile-t">รางวัลรอบล่าสุด</span></button>
+<button id="tab-bag" class="tile on" type="button" aria-pressed="true"><img class="tile-icon" src="/assets/ui/bag.svg" alt=""><span class="tile-n" id="n-bag">—</span><span class="tile-t">กระเป๋า</span></button>
+<button id="tab-units" class="tile" type="button" aria-pressed="false"><img class="tile-icon" src="/assets/ui/units.svg" alt=""><span class="tile-n" id="n-units">—</span><span class="tile-t">Unit ทั้งหมด</span></button>
+<button id="tab-rewards" class="tile" type="button" aria-pressed="false"><img class="tile-icon" src="/assets/ui/gift.svg" alt=""><span class="tile-n" id="n-rewards">—</span><span class="tile-t">รางวัลรอบล่าสุด</span></button>
 </div>
 <div id="bag-panel" class="tab-body"><div class="tab-tools"><p id="bag-note" class="mut"></p><input id="bag-filter" type="search" aria-label="ค้นหาไอเทมในกระเป๋า" placeholder="ค้นหาไอเทม…"></div><ul id="bag-items" class="bag-items"></ul></div>
 <div id="units-panel" class="tab-body" hidden><div class="tab-tools"><p id="units-note" class="mut"></p><input id="unit-filter" type="search" aria-label="ค้นหา Unit" placeholder="ค้นหา Unit…"></div><ul id="all-units" class="unit-grid"></ul></div>
 <div id="rewards-panel" class="tab-body" hidden><div class="tab-tools"><p id="rewards-note" class="mut"></p></div><ul id="rewards" class="reward-list"></ul></div>
 </section>
 </div></div>
-</section></div></section></main><footer>Seashop <span>·</span> Anime Adventures <span class="build-version">v3.3.0 · 30/11/2026</span></footer></body></html>
+</section></div></section></main><footer>Seashop <span>·</span> Anime Adventures <span class="build-version">v3.5.0 · 30/11/2026</span> <a class="credits-link" href="/credits.html">เครดิตภาพ</a></footer></body></html>

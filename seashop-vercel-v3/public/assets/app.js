@@ -37,24 +37,49 @@ let tab = 'bag';
 
 /* ---------- images ---------- */
 const imageKey = value => String(value ?? '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
-function gameImage(group, value) {
-  const entries = globalThis.seashopGameImages?.[group];
-  const path = entries?.['id:' + String(value ?? '')] || entries?.[imageKey(value)];
-  return typeof path === 'string' ? '/assets/' + path : null;
+function gameImages(group, values) {
+  const catalog = globalThis.seashopGameImages?.[group] || {};
+  const wiki = globalThis.seashopWikiImages?.[group] || {};
+  const aliases = globalThis.seashopUnitNames || {};
+  const capturedCandidates = [], wikiCandidates = [], legacyCandidates = [];
+  for (const value of values) {
+    if (value == null || value === '') continue;
+    const keys = ['id:' + String(value), imageKey(value)];
+    if (group === 'units' && aliases[String(value)]) keys.push(imageKey(aliases[String(value)]));
+    for (const key of keys) {
+      // New verified captures win; Wiki fills gaps without reusing bad old crops.
+      const captured = catalog[key];
+      if (typeof captured === 'string' && captured.startsWith('artwork/')) capturedCandidates.push('/assets/' + captured);
+      if (typeof wiki[key] === 'string') wikiCandidates.push('/assets/' + wiki[key]);
+      if (group !== 'units' && typeof captured === 'string') legacyCandidates.push('/assets/' + captured);
+    }
+  }
+  return [...new Set([...capturedCandidates, ...wikiCandidates, ...legacyCandidates])];
 }
+function gameImage(group, value) { return gameImages(group, [value])[0] || null; }
 
-function localPicture(path, className, alt = '') {
+function localPicture(paths, className, alt = '') {
+  const candidates = Array.isArray(paths) ? paths : [paths];
   const image = document.createElement('img');
-  image.src = path;
   image.className = className;
   image.alt = alt;
   image.loading = 'lazy';
   image.decoding = 'async';
+  let next = 0;
   image.addEventListener('error', () => {
+    if (++next < candidates.length) { image.src = candidates[next]; return; }
     image.hidden = true;
     image.parentElement?.classList.add('image-unavailable');
-  }, { once: true });
+  });
+  image.src = candidates[0];
   return image;
+}
+function statChip(key, value, label) {
+  const chip = el('span', 'stat-chip stat-' + key);
+  const path = key === 'wave' ? '/assets/ui/wave.svg' : gameImage('items', key);
+  if (path) chip.append(localPicture(path, 'stat-chip-icon'));
+  chip.append(el('span', 'stat-chip-label', label), el('b', '', count(value)));
+  return chip;
 }
 
 // Roblox avatar thumbnails: full body first, then headshot, then the brand logo.
@@ -128,24 +153,51 @@ function traitStack(traits) {
   return stack;
 }
 
+const rarityKeys = new Set(['common', 'uncommon', 'rare', 'epic', 'legendary', 'mythic', 'mythical', 'secret', 'exclusive']);
+function cardMetadata(group, entry) {
+  const catalog = globalThis.seashopGameMetadata?.[group] || {};
+  const saved = catalog['id:' + String(entry.id ?? entry.key ?? '')] || catalog[imageKey(entry.name)] || {};
+  const liveRarity = imageKey(entry.rarity);
+  const savedRarity = imageKey(saved.rarity);
+  const rarity = rarityKeys.has(liveRarity) ? liveRarity : rarityKeys.has(savedRarity) ? savedRarity : 'unknown';
+  const limited = typeof entry.limited === 'boolean' ? entry.limited
+    : (entry.shiny === true && typeof saved.limitedShiny === 'boolean' ? saved.limitedShiny : saved.limited) === true;
+  return { rarity: rarity === 'mythical' ? 'mythic' : rarity, limited, shiny: entry.shiny === true };
+}
+function decorateCard(card, group, entry) {
+  const info = cardMetadata(group, entry);
+  card.dataset.rarity = info.rarity;
+  const label = info.rarity === 'unknown' ? 'ไม่ทราบระดับความแรร์' : info.rarity[0].toUpperCase() + info.rarity.slice(1);
+  card.title = [card.title || entry.name, label, info.limited ? 'Limited' : '', info.shiny ? 'Shiny' : ''].filter(Boolean).join(' · ');
+  card.setAttribute('aria-label', card.title);
+  if (info.limited || info.shiny) {
+    const flags = el('span', 'card-flags');
+    if (info.limited) flags.append(el('span', 'limited-badge', '✦ Limited'));
+    if (info.shiny) flags.append(el('span', 'shiny-badge', '✧ Shiny'));
+    card.append(flags);
+  }
+}
+
 function portrait(unit, className) {
   const frame = el('div', className);
   frame.title = unit.name;
   frame.setAttribute('aria-label', unit.name);
-  const candidate = gameImage('units', unit.id) || gameImage('units', unit.name);
-  const path = candidate?.includes('/artwork/units/') ? candidate : null;
-  frame.append(el('span', 'portrait-placeholder', 'รอภาพใหม่'));
+  const paths = gameImages('units', [unit.id, unit.name]);
+  const path = paths[0];
+  const placeholder = el('span', 'portrait-placeholder');
+  placeholder.append(el('span', 'portrait-monogram', unit.name.slice(0, 2).toUpperCase()), el('small', '', 'ยังไม่มีรูป'));
+  frame.append(placeholder);
   if (!path) frame.title += ' · ยังไม่มีภาพเรนเดอร์ใหม่';
   if (path) {
     frame.classList.add('has-image');
-    frame.append(localPicture(path, 'portrait-image', unit.name));
+    frame.append(localPicture(paths, 'portrait-image', unit.name));
   }
-  const rarity = imageKey(unit.rarity);
-  if (['rare', 'epic', 'legendary', 'mythic', 'mythical', 'secret'].includes(rarity)) frame.dataset.rarity = rarity;
+  decorateCard(frame, 'units', unit);
+  if (className === 'unit-portrait') frame.append(el('span', 'unit-quantity', '×1'));
   frame.append(el('span', 'portrait-topshade'));
   if (unit.traits?.length) frame.append(traitStack(unit.traits));
   if (unit.level != null) frame.append(el('span', 'unit-level', 'Lv.' + count(unit.level)));
-  frame.append(el('span', 'portrait-name', (unit.shiny ? '✦ ' : '') + unit.name));
+  frame.append(el('span', 'portrait-name', unit.name));
   return frame;
 }
 
@@ -166,11 +218,12 @@ const sample = () => {
     inventory: [
       { name: 'Gems', amount: 12345, id: 'gems' }, { name: 'Gold', amount: 67890, id: 'gold' },
       { name: 'Summer Pearls', amount: 120, id: 'summerpearls' }, { name: 'Candies', amount: 45, id: 'candies' },
+      { name: 'Star Remnant (Limited)', amount: 5, id: 'star_remnant_limited' },
     ],
     inventoryUpdatedAt: now,
     units: [
       { name: 'Captain', level: 110, traits: ['golden'] }, { name: 'Captain', level: 12, traits: [] },
-      { name: 'Blossom', level: 110, traits: ['reaper', 'range'] }, { name: 'Jane', level: 100, traits: ['sniper'] },
+      { name: 'Blossom', level: 110, traits: ['reaper', 'range'] }, { name: 'Jane', level: 100, traits: ['sniper'], rarity: 'Secret', limited: true, shiny: true },
       { name: 'Ghoul', level: 60, traits: [] }, { name: 'Hammergirl', level: 45, traits: ['nimble'] },
     ],
     unitsUpdatedAt: now,
@@ -202,9 +255,9 @@ function render() {
       el('strong', '', displayName(player)),
       el('span', 'card-badge', onlineLabel(player)),
       el('span', 'custom-description', player.description || 'ยังไม่ได้ตั้งสถานะ'),
-      el('span', 'aa-stats', 'เพชร ' + count(player.gems) + ' · เวฟ ' + count(player.wave)),
+      (() => { const stats = el('div', 'aa-stats'); stats.append(statChip('gems', player.gems, 'เพชร'), statChip('gold', player.gold, 'ทอง'), statChip('wave', player.wave, 'เวฟ')); return stats; })(),
     );
-    const button = el('button', 'card-action', 'ดูไอเทม  ↗');
+    const button = el('button', 'card-action', 'ดูรายละเอียด');
     button.type = 'button';
     button.dataset.userId = player.userId;
     button.setAttribute('aria-label', 'ดูไอเทมของ ' + displayName(player));
@@ -239,7 +292,15 @@ function selectTab(next) {
   }
 }
 
+const renderSignatures = new Map();
+function unchanged(section, value) {
+  const signature = JSON.stringify(value);
+  if (renderSignatures.get(section) === signature) return true;
+  renderSignatures.set(section, signature);
+  return false;
+}
 function renderTeam(team) {
+  if (unchanged('team', [openedId, team])) return;
   const bySlot = new Map((Array.isArray(team) ? team : []).map(unit => [unit.slot, unit]));
   const slots = [];
   for (let slot = 1; slot <= 6; slot += 1) {
@@ -267,6 +328,7 @@ function readNote(label, list, status, updatedAt) {
 }
 
 function renderBag(player) {
+  if (unchanged('bag', [openedId, player.inventory, player.readStatus, player.inventoryUpdatedAt, byId('bag-filter').value])) return;
   const items = Array.isArray(player.inventory) ? player.inventory : null;
   const status = player.readStatus?.inventory;
   let note = readNote('กระเป๋า', items, status, player.inventoryUpdatedAt);
@@ -279,9 +341,10 @@ function renderBag(player) {
   byId('bag-items').replaceChildren(...shown.map(item => {
     const card = el('li', 'bag-item');
     card.title = item.name + ' · ×' + count(item.amount);
+    decorateCard(card, 'items', item);
     const path = gameImage('items', item.id) || gameImage('items', item.imageId) || gameImage('items', item.name);
     const art = el('span', 'bag-art');
-    art.append(el('span', 'bag-placeholder', 'รอภาพใหม่'));
+    art.append(el('span', 'bag-placeholder', 'ยังไม่มีรูป'));
     if (path) {
       art.classList.add('has-image');
       if (['starfruitblue', 'starfruitgreen'].includes(imageKey(item.name))) art.classList.add('model-item');
@@ -294,6 +357,7 @@ function renderBag(player) {
 }
 
 function renderUnits(player) {
+  if (unchanged('units', [openedId, player.units, player.readStatus, player.unitsUpdatedAt, byId('unit-filter').value])) return;
   const units = Array.isArray(player.units) ? player.units : null;
   const status = player.readStatus?.units;
   let note = readNote('คลัง Unit', units, status, player.unitsUpdatedAt);
@@ -315,6 +379,7 @@ function renderUnits(player) {
 }
 
 function renderRewards(player) {
+  if (unchanged('rewards', [openedId, player.round])) return;
   const round = player.round;
   const rows = [
     { name: 'เพชร', amount: round?.gems, key: 'gems' },
@@ -327,6 +392,7 @@ function renderRewards(player) {
     : 'ยังไม่มีผลจบรอบ รอข้อมูลหลังจบรอบ';
   byId('rewards').replaceChildren(...rows.map(reward => {
     const row = el('li', 'reward');
+    decorateCard(row, 'items', reward);
     const path = gameImage('items', reward.key || reward.imageId) || gameImage('items', reward.name);
     row.append(path ? localPicture(path, 'item-icon') : el('span', 'bag-placeholder small', '◇'),
       el('span', 'reward-name', reward.name), el('strong', 'reward-count', '×' + count(reward.amount)));
@@ -338,6 +404,7 @@ function renderDetail() {
   const player = findPlayer();
   byId('overview').hidden = Boolean(player);
   byId('detail').hidden = !player;
+  byId('dashboard').classList.toggle('detail-view', Boolean(player));
   if (!player) return;
   byId('preview-ribbon').hidden = !player.preview;
   byId('name').textContent = displayName(player);
