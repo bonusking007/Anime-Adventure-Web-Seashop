@@ -156,6 +156,7 @@ function traitStack(traits) {
 }
 
 const rarityKeys = new Set(['common', 'uncommon', 'rare', 'epic', 'legendary', 'mythic', 'mythical', 'secret', 'exclusive']);
+const rarityOrder = ['secret','exclusive','mythic','legendary','epic','rare','uncommon','common','unknown'];
 function cardMetadata(group, entry) {
   const catalog = globalThis.seashopGameMetadata?.[group] || {};
   const saved = catalog['id:' + String(entry.id ?? entry.key ?? '')] || catalog[imageKey(entry.name)] || {};
@@ -180,7 +181,7 @@ function decorateCard(card, group, entry) {
   }
 }
 
-function portrait(unit, className) {
+function portrait(unit, className, quantity = 1) {
   const frame = el('div', className);
   frame.title = unit.name;
   frame.setAttribute('aria-label', unit.name);
@@ -195,10 +196,10 @@ function portrait(unit, className) {
     frame.append(localPicture(paths, 'portrait-image', unit.name));
   }
   decorateCard(frame, 'units', unit);
-  if (className === 'unit-portrait') frame.append(el('span', 'unit-quantity', '×1'));
+  if (className === 'unit-portrait') frame.append(el('span', 'unit-quantity', '×' + count(quantity)));
   frame.append(el('span', 'portrait-topshade'));
   if (className === 'team-portrait' && unit.traits?.length) frame.append(traitStack(unit.traits));
-  if (unit.level != null) frame.append(el('span', 'unit-level', 'Lv.' + count(unit.level)));
+  if (className === "team-portrait" && unit.level != null) frame.append(el('span', 'unit-level', 'Lv.' + count(unit.level)));
   frame.append(el('span', 'portrait-name', unit.name));
   return frame;
 }
@@ -350,9 +351,8 @@ function renderBag(player) {
   byId('bag-note').textContent = note;
   byId('n-bag').textContent = items ? count(items.length) : '—';
   const term = byId('bag-filter').value.trim().toLowerCase();
-  const rank = ['secret','exclusive','mythic','legendary','epic','rare','uncommon','common','unknown'];
   const shown = (items ?? []).filter(item => item.name.toLowerCase().includes(term))
-    .sort((a,b) => rank.indexOf(cardMetadata('items', a).rarity) - rank.indexOf(cardMetadata('items', b).rarity) || a.name.localeCompare(b.name));
+    .sort((a,b) => rarityOrder.indexOf(cardMetadata('items', a).rarity) - rarityOrder.indexOf(cardMetadata('items', b).rarity) || a.name.localeCompare(b.name));
   byId('bag-filter').hidden = !items?.length;
   byId('bag-items').replaceChildren(...shown.map(item => {
     const card = el('li', 'bag-item');
@@ -380,14 +380,20 @@ function renderUnits(player) {
   byId('n-units').textContent = units ? count(units.length) : '—';
   const term = byId('unit-filter').value.trim().toLowerCase();
   byId('unit-filter').hidden = !units?.length;
-  // Duplicates are separate instances; sort only changes display order.
-  const shown = (units ?? []).map((unit, index) => ({ unit, index }))
-    .filter(({ unit }) => unit.name.toLowerCase().includes(term))
-    .sort((a, b) => (b.unit.level ?? -1) - (a.unit.level ?? -1) || a.unit.name.localeCompare(b.unit.name) || a.index - b.index);
-  byId('all-units').replaceChildren(...shown.map(({ unit }) => {
+  const groups = new Map();
+  for (const unit of units ?? []) {
+    const { rarity, limited, shiny } = cardMetadata('units', unit);
+    const key = JSON.stringify([unit.id || unit.name.trim().toLowerCase(), rarity, limited, shiny]);
+    const existing = groups.get(key);
+    if (existing) existing.quantity++;
+    else groups.set(key, { unit, rarity, quantity: 1 });
+  }
+  const shown = [...groups.values()].filter(({unit}) => unit.name.toLowerCase().includes(term))
+    .sort((a,b) => rarityOrder.indexOf(a.rarity) - rarityOrder.indexOf(b.rarity) || a.unit.name.localeCompare(b.unit.name));
+  if (units?.length) byId('units-note').textContent = count(groups.size) + ' แบบ · ' + note.replace('รายการ','ตัว');
+  byId('all-units').replaceChildren(...shown.map(({unit, quantity}) => {
     const card = el('li', 'unit-card');
-    card.append(portrait(unit, 'unit-portrait'));
-    if (unit.xp != null) card.title = (unit.shiny ? 'Shiny · ' : '') + 'XP ' + count(unit.xp);
+    card.append(portrait(unit, 'unit-portrait', quantity));
     return card;
   }));
 }
