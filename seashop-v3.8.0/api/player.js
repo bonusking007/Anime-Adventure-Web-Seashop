@@ -10,8 +10,8 @@ const name = value => typeof value === 'string' ? value.slice(0, 80) : '';
 const amount = value => Number.isSafeInteger(value) && value >= 0 ? value : null;
 
 const mask = value => { const chars = Array.from(name(value)); return chars.length > 4 ? chars.slice(0,2).join('') + '***' + chars.slice(-2).join('') : (chars[0] || '') + '***'; };
-const publicPlayer = ({ userId, username, gems, gold, wave, description, tracking, team, round, inventory, inventoryUpdatedAt, units, unitsUpdatedAt, readStatus, updatedAt }) => ({
-  userId, username: mask(username), displayName: mask(username), gems, gold, wave, description, tracking,
+const publicPlayer = ({ userId, gameId, placeId, username, gems, gold, wave, description, tracking, team, round, inventory, inventoryUpdatedAt, units, unitsUpdatedAt, readStatus, updatedAt }) => ({
+  userId, gameId, placeId, username: mask(username), displayName: mask(username), gems, gold, wave, description, tracking,
   team, round, inventory, inventoryUpdatedAt, units: units ?? null, unitsUpdatedAt: unitsUpdatedAt ?? null,
   readStatus: readStatus ?? null, updatedAt,
 });
@@ -177,6 +177,8 @@ export default {
       const now = new Date().toISOString();
       const player = {
         userId: id,
+        gameId: validId(data.gameId) ? String(data.gameId) : null,
+        placeId: validId(data.placeId) ? String(data.placeId) : null,
         username: name(data.username),
         displayName: name(data.displayName),
         gems: amount(data.gems),

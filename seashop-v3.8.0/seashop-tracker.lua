@@ -724,6 +724,7 @@ local function send()
             Headers = {["Content-Type"] = "application/json", ["X-API-Key"] = TrackerKey},
             Body = HttpService:JSONEncode({
                 userId = Player.UserId, username = Player.Name, displayName = Player.DisplayName,
+                gameId = tostring(game.GameId), placeId = tostring(game.PlaceId),
                 gems = numberValue(stats, "gem_amount"), gold = numberValue(stats, "gold_amount"),
                 wave = numberValue(workspace, "_wave_num"),
                 description = description, tracking = enabled, team = sessionTeam or readTeam(), inventory = inventory, units = units,

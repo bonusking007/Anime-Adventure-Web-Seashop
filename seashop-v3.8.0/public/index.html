@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Seashop · ติดตามการฟาร์ม</title><link rel="icon" href="/assets/sea-shop-logo.png"><link rel="stylesheet" href="/assets/styles.css?v=370"><script src="/assets/game-images.js?v=370" defer></script><script src="/assets/wiki-images.js?v=370" defer></script><script src="/assets/unit-names.js?v=370" defer></script><script src="/assets/game-metadata.js?v=370" defer></script><script src="/assets/app.js?v=370" defer></script></head>
-<body><header><div class="bar"><a class="brand" href="#home"><img src="/assets/sea-shop-logo.png" alt=""><b>Sea<span>shop</span></b></a><span class="build-version">v3.7.0</span><nav aria-label="เมนูหลัก"><button id="nav-home">หน้าแรก</button><button id="nav-dash">ดูสถานะการฟาร์ม</button></nav></div></header>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Seashop · ติดตามการฟาร์ม</title><link rel="icon" href="/assets/sea-shop-logo.png"><link rel="stylesheet" href="/assets/styles.css?v=380"><script src="/assets/game-images.js?v=380" defer></script><script src="/assets/wiki-images.js?v=380" defer></script><script src="/assets/unit-names.js?v=380" defer></script><script src="/assets/game-metadata.js?v=380" defer></script><script src="/assets/app.js?v=380" defer></script></head>
+<body><header><div class="bar"><a class="brand" href="#home"><img src="/assets/sea-shop-logo.png" alt=""><b>Sea<span>shop</span></b></a><span class="build-version">v3.8.0</span><nav aria-label="เมนูหลัก"><button id="nav-home">หน้าแรก</button><button id="nav-dash">ดูสถานะการฟาร์ม</button></nav><a class="shop-discord" target="_blank" rel="noopener noreferrer" href="https://discord.gg/PU9j3KtVuX">Discord ร้าน ↗</a></div></header>
 <main>
 <section id="home" class="hero">
 <div class="hero-copy"><span class="eyebrow">SEASHOP · ANIME ADVENTURES</span><h1>ทุกไอเทมที่ได้<br><em>ติดตามได้ในที่เดียว</em></h1><p>เช็กสถิติและรางวัลของบัญชีคุณได้ง่าย ๆ<br>เลือกผู้เล่น แล้วดูข้อมูลล่าสุดจากเกม</p><button id="enter" class="primary">ดูสถานะการฟาร์ม </button><div class="hero-note"><span class="dot"></span> ข้อมูลอัปเดตจากบัญชีที่เชื่อมต่อ</div></div>
 <div class="hero-art"><div class="hero-collectibles" aria-hidden="true"><img src="/assets/artwork/items/gems.webp" alt=""><img src="/assets/artwork/items/gold.webp" alt=""></div><div class="art-label">ยินดีต้อนรับสู่ Seashop</div><img src="/assets/sea-shop-logo.png" alt="Seashop"><div class="art-bottom"><div><small>ติดตามบัญชีของคุณ</small><h2>Anime Adventures</h2></div></div></div>
 </section>
 <section id="dashboard" hidden>
-<div class="head"><div><span class="eyebrow">ติดตามการฟาร์ม</span><h1 class="page-title">บัญชีผู้เล่น</h1><p class="mut">เลือกบัญชีเพื่อดูไอเทมและสถิติรายคน</p></div><span id="health" class="status">รอเชื่อมต่อ</span></div>
+<div class="head"><div><span class="eyebrow">ติดตามการฟาร์ม</span><h1 class="page-title">Live <em>Farming</em></h1><p class="mut">เลือกบัญชีเพื่อดูไอเทมและสถิติรายคน</p></div><span id="health" class="status">รอเชื่อมต่อ</span></div>
 <p id="status" class="mut" role="status"></p>
 <div id="feed" hidden><section id="overview">
-<div class="overview-bar"><div class="total"><span>ผู้ใช้ทั้งหมด</span><strong id="account-count">0</strong><span>บัญชี</span></div><div class="tools"><input id="search" type="search" aria-label="ค้นหาผู้เล่นหรือไอเทม" placeholder="ค้นหาผู้เล่นหรือไอเทม…"><label class="check"><input id="online" type="checkbox"> ออนไลน์เท่านั้น</label><button id="refresh" class="secondary">รีเฟรช</button></div></div>
+<div class="live-summary"><div><span>บัญชีทั้งหมด</span><strong id="account-count">—</strong></div><div><span>ออนไลน์</span><strong id="online-count">—</strong></div><div><span>ขาดการติดต่อ</span><strong id="lost-count">—</strong></div><div><span>พักการติดตาม</span><strong id="paused-count">—</strong></div></div><div class="overview-bar"><div class="tools"><input id="search" type="search" aria-label="ค้นหาผู้เล่นหรือไอเทม" placeholder="ค้นหาผู้เล่นหรือไอเทม…"><label class="check"><input id="online" type="checkbox"> ออนไลน์เท่านั้น</label><button id="refresh" class="secondary">รีเฟรช</button></div></div>
 <div id="empty-wrap" class="empty-wrap"><p id="empty" class="empty"></p><button id="open-preview" class="secondary" type="button" hidden>ดูตัวอย่างหน้ารายละเอียด</button></div><div id="cards" class="accounts"></div>
 </section>
 <section id="detail" hidden aria-labelledby="name">
@@ -19,7 +19,7 @@
 <div class="detailgrid">
 <aside class="profile panel" aria-label="โปรไฟล์ผู้เล่น">
 <div class="stage"><span id="player-online" class="status"></span><p id="description" class="bubble"></p><div id="bigav" class="figure" aria-hidden="true"></div><div class="plinth" aria-hidden="true"></div></div>
-<div class="who"><h2 id="name" tabindex="-1"></h2><p class="mut"><span class="game-mark">AA</span> Anime Adventures</p></div>
+<div class="who"><h2 id="name" tabindex="-1"></h2><div class="game-line"><img id="game-cover" src="/assets/ui/aa-cover.png" alt="" hidden><div><strong id="game-label"></strong><small id="place-label"></small></div></div></div>
 <div class="stats"><div class="resource resource-gems"><img src="/assets/artwork/items/gems.webp" alt="" class="resource-icon"><span>เพชรในกระเป๋า</span><b id="gems"></b></div><div class="resource resource-gold"><img src="/assets/artwork/items/gold.webp" alt="" class="resource-icon"><span>ทองในกระเป๋า</span><b id="gold"></b></div><div class="resource resource-wave"><img src="/assets/ui/wave.svg" alt="" class="resource-icon"><span>เวฟ</span><b id="wave"></b></div></div>
 <div class="profile-foot"><span id="updated"></span></div>
 </aside>
@@ -40,4 +40,4 @@
 <div id="rewards-panel" class="tab-body" hidden><div class="tab-tools"><p id="rewards-note" class="mut"></p></div><ul id="rewards" class="reward-list"></ul></div>
 </section>
 </div></div>
-</section></div></section></main><footer>Seashop <span>·</span> Anime Adventures <span class="build-version">v3.7.0 · 01/12/2026</span></footer></body></html>
+</section></div></section></main><footer>Seashop <span>·</span> Anime Adventures <span class="build-version">v3.8.0 · 01/12/2026</span></footer></body></html>

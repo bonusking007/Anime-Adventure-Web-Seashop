@@ -253,7 +253,12 @@ function render() {
       ...(player.units ?? []).map(unit => unit.name)];
     return (!onlineOnly || active(player)) && names.some(name => String(name).toLowerCase().includes(term));
   });
+  const online = players.filter(active).length;
+  const paused = players.filter(p => p.tracking === false).length;
   byId('account-count').textContent = count(players.length);
+  byId('online-count').textContent = count(online);
+  byId('lost-count').textContent = count(players.length - online - paused);
+  byId('paused-count').textContent = count(paused);
   const focusedId = document.activeElement?.dataset?.userId;
   const cards = filtered.map(player => {
     const card = el('article', 'aa-account');
@@ -448,6 +453,11 @@ function renderDetail() {
   if (!player) return;
   byId('preview-ribbon').hidden = !player.preview;
   byId('name').textContent = displayName(player);
+  const aa = player.preview || String(player.gameId) === '3183403065';
+  byId('detail').classList.toggle('aa-world', aa);
+  byId('game-cover').hidden = !aa;
+  byId('game-label').textContent = aa ? 'Anime Adventures' : player.gameId ? 'เกม Roblox อื่น' : 'ยังไม่ทราบเกม';
+  byId('place-label').textContent = aa && String(player.placeId) === '8304191830' ? 'พื้นที่หลัก' : player.placeId ? 'Place ' + player.placeId : '';
   const figure = byId('bigav');
   if (player.preview) {
     if (figure.dataset.userId !== PREVIEW_ID) {

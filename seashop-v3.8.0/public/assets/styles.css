@@ -316,3 +316,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .match-art img{width:72%;height:72%;object-fit:contain}.match-body{min-width:0;overflow-wrap:anywhere}.match-body small{display:block}.drops{margin-top:6px}
 .drop{display:inline-flex;align-items:center;gap:5px;background:#182738;border:1px solid #364859;border-radius:8px;padding:3px 7px;font-size:.8rem}.drop img{width:22px;height:22px;object-fit:contain}
 #tab-rewards{order:-1}
+
+.shop-discord{display:inline-flex;align-items:center;white-space:nowrap;border-radius:10px;background:#5756c7;color:#fff;padding:9px 14px;text-decoration:none;font-weight:750}.shop-discord:hover,.shop-discord:focus-visible{background:#6b69df}
+.page-title em{color:#62e3d0;font-style:normal}.live-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0 20px}
+.live-summary>div{--tone:#73d5ff;min-width:0;display:grid;gap:5px;border:1px solid #324557;border-left:3px solid var(--tone);border-radius:12px;padding:14px 18px;background:linear-gradient(110deg,color-mix(in srgb,var(--tone) 9%,#101b28),#101b28)}
+.live-summary>div:nth-child(2){--tone:#73efb6}.live-summary>div:nth-child(3){--tone:#ffbc69}.live-summary>div:nth-child(4){--tone:#b2b2cb}.live-summary span{font-size:.83rem;color:#d4e1ea}.live-summary strong{font-size:1.9rem;line-height:1;color:var(--tone)}
+.aa-world .detailgrid{background:linear-gradient(to bottom,#0e172a45,#0c1524 560px),url('/assets/ui/aa-panorama.png') center top / 100% auto no-repeat,#0c1524;padding:clamp(8px,1.6vw,20px);border:1px solid #3b4b63;border-radius:22px}
+.aa-world .profile,.aa-world .stage,.aa-world .team-panel,.aa-world .farm-report{background:linear-gradient(145deg,#101a2bc2,#0c1827eb)}.aa-world .stage:after{content:none}
+.game-line{display:flex;align-items:center;gap:11px}.game-line img{width:42px;height:42px;border-radius:11px;object-fit:cover}.game-line strong,.game-line small{display:block}.game-line small{color:#a6b8c5}
+.farm-values .stat-chip{grid-template-columns:auto minmax(0,1fr)}.farm-values .stat-chip-label,.farm-values .stat-chip b{grid-column:2}
+@media(max-width:680px){.live-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.shop-discord{margin-left:auto;font-size:.82rem;padding:8px 10px}.bar nav{order:2;width:100%}.aa-world .detailgrid{background-size:auto,auto 580px}}
