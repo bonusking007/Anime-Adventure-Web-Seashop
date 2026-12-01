@@ -80,6 +80,27 @@ function cleanStatus(value) {
   return { inventory: pick('inventory'), units: pick('units'), reason: reason || null };
 }
 
+// A result can arrive again when the game fills in rewards or a client retries.
+const recordRound = `
+local old = redis.call('HGET', KEYS[2], ARGV[1])
+if not old or cjson.decode(old).revision < tonumber(ARGV[3]) then
+  redis.call('HSET', KEYS[2], ARGV[1], ARGV[4])
+  redis.call('ZADD', KEYS[1], ARGV[2], ARGV[1])
+  local expired = redis.call('ZRANGE', KEYS[1], 0, -51)
+  for _, id in ipairs(expired) do
+    redis.call('HDEL', KEYS[2], id)
+    redis.call('ZREM', KEYS[1], id)
+  end
+end
+redis.call('EXPIRE', KEYS[1], 604800)
+redis.call('EXPIRE', KEYS[2], 604800)
+return 1`;
+const historyKeys = id => ['seashop-aa:history:{' + id + '}', 'seashop-aa:results:{' + id + '}'];
+async function history(id) {
+  const rows = await redisCommand(['HVALS', historyKeys(id)[1]]);
+  return rows.map(decode).sort((a, b) => b.at - a.at || b.id.localeCompare(a.id));
+}
+
 async function listPlayers() {
   const keys = new Set();
   let cursor = '0';
@@ -125,7 +146,7 @@ export default {
       if (method === 'GET') {
         const stored = await redisCommand(['GET', key]);
         if (!stored) return response({ error: 'Player has not sent data' }, 404);
-        return response({ player: publicPlayer(decode(stored)) });
+        return response({ player: { ...publicPlayer(decode(stored)), rounds: await history(id) } });
       }
       const body = await request.text();
       if (body.length > 96_000) return response({ error: 'Payload too large' }, 413);
@@ -133,6 +154,16 @@ export default {
       try { data = JSON.parse(body); } catch { return response({ error: 'Invalid JSON' }, 400); }
       if (!name(data?.username) || String(data.userId) !== id) {
         return response({ error: 'Invalid player' }, 400);
+      }
+      if (data.event === 'round') {
+        const r = data.round;
+        if (!r || !/^[a-zA-Z0-9-]{1,80}$/.test(r.id || '') ||
+            !amount(r.revision) || !amount(r.at) || r.at > Date.now() + 86400000)
+          return response({ error: 'Invalid round' }, 400);
+        const row = { id: r.id, at: r.at, revision: r.revision, stage: name(r.stage),
+          wave: amount(r.wave), gems: amount(r.gems), gold: amount(r.gold), items: cleanRewards(r.items) };
+        await redisCommand(['EVAL', recordRound, 2, ...historyKeys(id), row.id, row.at, row.revision, JSON.stringify(row)]);
+        return response({ acknowledged: row.id, revision: row.revision });
       }
       const readStatus = cleanStatus(data.readStatus);
       // An empty list only counts as "really empty" when the tracker says so; otherwise it is a failed read
@@ -159,7 +190,7 @@ export default {
           gems: amount(data.round.gems),
           gold: amount(data.round.gold),
           items: cleanRewards(data.round.items),
-        } : null,
+        } : prior?.round ?? null,
         inventory: inventory ?? prior?.inventory ?? null,
         inventoryUpdatedAt: inventory !== null ? now : prior?.inventoryUpdatedAt ?? null,
         units: units ?? prior?.units ?? null,

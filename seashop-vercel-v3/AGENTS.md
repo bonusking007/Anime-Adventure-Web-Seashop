@@ -18,3 +18,5 @@ This project tracks Anime Adventures. Preserve its existing API, real account va
 
 - Keep all imported artwork and artwork-import-report.json in every future release ZIP. Assets are bundled with this project; users do not need to re-import after a website update. Normalize new artwork with prepare_artwork from the helper, preserving aspect ratios and rejecting isolated capture specks. Preserve artwork-review.json preferences for the same render version.
 - Show trait badges only on equipped team cards, pinned to the upper-right; inventory unit cards retain quantity and no trait overlay. Do not apply a global CSS brightness filter to every portrait.
+
+- Skin items must resolve their usage.skin_id to an exact skin rig or a loaded Inventory > Skins view; never substitute the base unit. Support both Models directly inside ViewportFrame and WorldModel wrappers, rich-text/line-wrapped labels, and exact item ID attributes. Keep portrait=true and skinId in export manifests. Save skins only must preserve prior images and non-selected export states.

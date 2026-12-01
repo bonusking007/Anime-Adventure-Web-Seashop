@@ -334,6 +334,7 @@ local function readRound()
     local holder = child(results, "Holder")
     local stage = child(holder, "LevelName")
     local list = child(child(holder, "LevelRewards"), "ScrollingFrame")
+    if not list then return end
     local items = {}
     if list then
         for _, entry in ipairs(list:GetChildren()) do
@@ -629,7 +630,6 @@ local Tabs = {
 }
 local running, enabled, busy = true, false, false
 local description, draft = "", ""
-local lastRound
 local sessionBag, inventoryMessage
 local autoDumped = false
 local inventoryState, inventoryReason = "pending", "Waiting for first read"
@@ -638,11 +638,81 @@ local unitsState, unitsReason = "pending", nil
 local status = Tabs.Main:AddParagraph({Title = "Connection", Content = "Tracking is off"})
 inventoryMessage = Tabs.Main:AddParagraph({Title = "Inventory", Content = "Waiting for game data"})
 local url = BaseUrl:gsub("/+$", "") .. "/api/player?id=" .. tostring(Player.UserId)
+-- Keep each result until the matching revision is acknowledged, including across teleports.
+local queuePath = LOG_DIR .. "/rounds_" .. tostring(Player.UserId) .. ".json"
+local outbox = {}
+pcall(function()
+    if isfile(queuePath) then outbox = HttpService:JSONDecode(readfile(queuePath)) end
+end)
+local function persistRounds()
+    ensureDir()
+    if type(writefile) == "function" then
+        local ok = pcall(writefile, queuePath, HttpService:JSONEncode(outbox))
+        if not ok then logLine("round queue write failed") end
+    end
+end
+task.spawn(function()
+    local gui, connection, roundId, started, revision, signature
+    local function capture()
+        if not running or not gui or not gui.Enabled then
+            roundId = nil
+            return
+        end
+        if not enabled then return end
+        if not roundId then
+            roundId, started = HttpService:GenerateGUID(false), DateTime.now().UnixTimestampMillis
+            revision, signature = 0, nil
+        end
+        local row = readRound()
+        if not row then return end
+        if #row.items == 0 and row.gems == nil and row.gold == nil and row.stage == "" then return end
+        row.wave = numberValue(workspace, "_wave_num")
+        local encoded = HttpService:JSONEncode(row)
+        if signature == encoded then return end
+        revision, signature = revision + 1, encoded
+        row.id, row.at, row.revision = roundId, started, revision
+        outbox[roundId] = row
+        persistRounds()
+    end
+    while running do
+        local current = child(child(Player, "PlayerGui"), "ResultsUI")
+        if gui ~= current then
+            if connection then connection:Disconnect(); connection = nil end
+            gui, roundId = current, nil
+            if gui and gui:IsA("ScreenGui") then
+                connection = gui:GetPropertyChangedSignal("Enabled"):Connect(capture)
+            end
+        end
+        if gui and gui:IsA("ScreenGui") then capture() end
+        task.wait(0.1)
+    end
+    if connection then connection:Disconnect() end
+end)
+task.spawn(function()
+    while running do
+        local id, row = next(outbox)
+        if row then
+            local ok, ack = pcall(function()
+                local result = SendRequest({Url = url, Method = "POST",
+                    Headers = {["Content-Type"] = "application/json", ["X-API-Key"] = TrackerKey},
+                    Body = HttpService:JSONEncode({event = "round", userId = Player.UserId,
+                        username = Player.Name, round = row})})
+                if result.StatusCode == 200 then return HttpService:JSONDecode(result.Body) end
+            end)
+            if not running then break end
+            if ok and ack and ack.acknowledged == id and ack.revision == row.revision then
+                if outbox[id] == row then outbox[id] = nil; persistRounds() end
+            else
+                task.wait(3)
+            end
+        end
+        task.wait(0.25)
+    end
+end)
 local function send()
     if busy or not running then return end
     busy = true
     local success, r = pcall(function()
-        lastRound = readRound() or lastRound
         local inventory = sessionBag or readInventory()
         -- Tell the website what we really could read: unreadable / not loaded / truly empty are different things.
         local state, reason = inventoryState, inventoryReason
@@ -655,7 +725,7 @@ local function send()
             Body = HttpService:JSONEncode({
                 userId = Player.UserId, username = Player.Name, displayName = Player.DisplayName,
                 gems = numberValue(stats, "gem_amount"), gold = numberValue(stats, "gold_amount"),
-                wave = numberValue(workspace, "_wave_num"), round = lastRound,
+                wave = numberValue(workspace, "_wave_num"),
                 description = description, tracking = enabled, team = sessionTeam or readTeam(), inventory = inventory, units = units,
                 readStatus = {inventory = state, units = unitsState, reason = reason or unitsReason}
             })

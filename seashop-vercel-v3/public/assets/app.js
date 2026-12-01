@@ -19,7 +19,7 @@ function el(tag, className, text) {
 }
 
 const active = player => !player.preview && player.tracking !== false && Date.now() - Date.parse(player.updatedAt) < 60_000;
-const onlineLabel = player => player.preview ? 'ตัวอย่าง' : active(player) ? 'กำลังส่งข้อมูล' : 'ออฟไลน์';
+const onlineLabel = player => player.preview ? 'ตัวอย่าง' : active(player) ? 'ออนไลน์' : player.tracking === false ? 'พักการติดตาม' : 'ขาดการติดต่อ';
 const timestamp = value => new Date(value).toLocaleString('th-TH', { timeZone: 'Asia/Bangkok' });
 function relative(value) {
   const seconds = Math.max(0, Math.round((Date.now() - Date.parse(value)) / 1000));
@@ -33,7 +33,7 @@ function relative(value) {
 let players = [];
 let openedId;
 let pending;
-let tab = 'bag';
+let tab = 'rewards';
 
 /* ---------- images ---------- */
 const imageKey = value => String(value ?? '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
@@ -258,6 +258,7 @@ function render() {
   const cards = filtered.map(player => {
     const card = el('article', 'aa-account');
     card.dataset.userId = player.userId;
+    card.dataset.live = String(active(player));
     card.append(
       avatar(player.userId, 'aa-initial', ['avatar']),
       el('strong', '', displayName(player)),
@@ -270,7 +271,7 @@ function render() {
     button.dataset.userId = player.userId;
     button.setAttribute('aria-label', 'ดูไอเทมของ ' + displayName(player));
     button.addEventListener('click', () => openPlayer(player.userId));
-    card.append(button);
+    card.append(el('small', 'mut', 'รายงานล่าสุด ' + relative(player.updatedAt)), button);
     return card;
   });
   byId('cards').replaceChildren(...cards);
@@ -283,8 +284,9 @@ function render() {
 
 function openPlayer(id) {
   openedId = id;
-  tab = 'bag';
+  tab = 'rewards';
   renderDetail();
+  loadHistory(id);
   byId('name').focus();
 }
 
@@ -340,11 +342,12 @@ function renderBag(player) {
   const items = Array.isArray(player.inventory) ? player.inventory : null;
   const status = player.readStatus?.inventory;
   let note = readNote('กระเป๋า', items, status, player.inventoryUpdatedAt);
-  if (!items && status === 'unavailable' && player.readStatus?.reason) note += ' (' + player.readStatus.reason + ')';
   byId('bag-note').textContent = note;
   byId('n-bag').textContent = items ? count(items.length) : '—';
   const term = byId('bag-filter').value.trim().toLowerCase();
-  const shown = (items ?? []).filter(item => item.name.toLowerCase().includes(term));
+  const rank = ['secret','exclusive','mythic','legendary','epic','rare','uncommon','common','unknown'];
+  const shown = (items ?? []).filter(item => item.name.toLowerCase().includes(term))
+    .sort((a,b) => rank.indexOf(cardMetadata('items', a).rarity) - rank.indexOf(cardMetadata('items', b).rarity) || a.name.localeCompare(b.name));
   byId('bag-filter').hidden = !items?.length;
   byId('bag-items').replaceChildren(...shown.map(item => {
     const card = el('li', 'bag-item');
@@ -368,7 +371,6 @@ function renderUnits(player) {
   const units = Array.isArray(player.units) ? player.units : null;
   const status = player.readStatus?.units;
   let note = readNote('คลัง Unit', units, status, player.unitsUpdatedAt);
-  if (!units && status === 'unavailable' && player.readStatus?.reason) note += ' (' + player.readStatus.reason + ')';
   byId('units-note').textContent = note;
   byId('n-units').textContent = units ? count(units.length) : '—';
   const term = byId('unit-filter').value.trim().toLowerCase();
@@ -385,25 +387,56 @@ function renderUnits(player) {
   }));
 }
 
+const histories = new Map();
+let historyRequest = 0;
+async function loadHistory(id) {
+  const request = ++historyRequest;
+  try {
+    const response = await fetch('/api/player?id=' + encodeURIComponent(id), {cache: 'no-store'});
+    if (!response.ok) throw new Error();
+    const {player} = await response.json();
+    if (request !== historyRequest || openedId !== id) return;
+    histories.set(id, {rounds: player.rounds || []});
+  } catch {
+    if (request !== historyRequest || openedId !== id) return;
+    histories.set(id, {...histories.get(id), error: true});
+  }
+  renderDetail();
+}
+
 function renderRewards(player) {
-  if (unchanged('rewards', [openedId, player.round])) return;
-  const round = player.round;
-  const rows = [
-    { name: 'เพชร', amount: round?.gems, key: 'gems' },
-    { name: 'ทอง', amount: round?.gold, key: 'gold' },
-    ...(round?.items ?? []),
-  ].filter(item => item.amount != null);
-  byId('n-rewards').textContent = round ? count(rows.length) : '—';
-  byId('rewards-note').textContent = round
-    ? (round.stage || 'รอบล่าสุด') + ' · รางวัลหลังจบรอบ แยกจากกระเป๋าปัจจุบัน'
-    : 'ยังไม่มีผลจบรอบ รอข้อมูลหลังจบรอบ';
-  byId('rewards').replaceChildren(...rows.map(reward => {
-    const row = el('li', 'reward');
-    decorateCard(row, 'items', reward);
-    const path = gameImage('items', reward.key || reward.imageId) || gameImage('items', reward.name);
-    row.append(path ? localPicture(path, 'item-icon') : el('span', 'bag-placeholder small', '◇'),
-      el('span', 'reward-name', reward.name), el('strong', 'reward-count', '×' + count(reward.amount)));
-    return row;
+  const state = histories.get(player.userId);
+  const rounds = state?.rounds?.length ? state.rounds : player.round ? [player.round] : [];
+  if (unchanged('rewards', [openedId, rounds, !!state, state?.error])) return;
+  const note = state?.error ? 'โหลดประวัติไม่สำเร็จ' : !state && !player.preview ? 'กำลังโหลดประวัติ…' :
+    rounds.length ? 'จาก ' + count(rounds.length) + ' รอบที่แสดง' : 'รอผลรอบแรก';
+  byId('farm-scope').textContent = note;
+  const sum = key => {
+    const values = rounds.map(r => r[key]).filter(Number.isFinite);
+    return values.length ? values.reduce((a,b) => a+b, 0) : null;
+  };
+  byId('farm-values').replaceChildren(statChip('gems', sum('gems'), 'เพชรที่ได้รับ'), statChip('gold', sum('gold'), 'ทองที่ได้รับ'));
+  byId('n-rewards').textContent = rounds.length || '—';
+  byId('rewards-note').textContent = state?.error || !rounds.length ? note : 'ผลแต่ละด่าน · ล่าสุดก่อน';
+  byId('rewards').replaceChildren(...rounds.map(round => {
+    const row = el('li', 'match-row');
+    const rewards = [{name:'เพชร', key:'gems', amount:round.gems}, {name:'ทอง', key:'gold', amount:round.gold}, ...(round.items || [])].filter(r => r.amount != null);
+    const featured = rewards.find(r => !r.key && gameImage('items', r.id || r.name)) || rewards.find(r => r.key);
+    const art = el('div','match-art');
+    art.append(localPicture(featured && gameImage('items', featured.key || featured.id || featured.name) || '/assets/ui/units.svg', ''));
+    const body = el('div','match-body');
+    body.append(el('strong','',round.stage || 'จบรอบ'), el('small','mut',[round.wave != null && 'เวฟ ' + count(round.wave), round.at && timestamp(round.at)].filter(Boolean).join(' · ')));
+    const drops = el('div','drops');
+    for (const r of rewards) {
+      const chip = el('span','drop');
+      decorateCard(chip, 'items', r);
+      const paths = gameImages('items',[r.key, r.id, r.imageId, r.name]);
+      if (paths.length) chip.append(localPicture(paths,''));
+      chip.append(el('span','',r.name),el('b','','×' + count(r.amount)));
+      drops.append(chip);
+    }
+    if (!rewards.length) drops.append(el('small','mut','ยังไม่มีข้อมูลรางวัล'));
+    body.append(drops); row.append(art,body); return row;
   }));
 }
 
@@ -453,6 +486,7 @@ async function sync() {
     if (!Array.isArray(data.players)) throw new Error('Invalid response');
     if (pending !== controller) return;
     players = data.players;
+    if (openedId && openedId !== PREVIEW_ID) loadHistory(openedId);
     byId('feed').hidden = false;
     byId('health').dataset.state = 'ready';
     byId('health').textContent = 'เชื่อมต่อแล้ว';
@@ -460,6 +494,7 @@ async function sync() {
     render();
   } catch {
     if (pending !== controller) return;
+    render();
     byId('health').dataset.state = 'error';
     byId('health').textContent = 'API ERROR';
     byId('status').textContent = 'เชื่อมต่อ Tracker ไม่ได้ ระบบจะลองใหม่อัตโนมัติ';
@@ -478,7 +513,7 @@ function route() {
   if (preview) {
     previewPlayer = sample();
     openedId = PREVIEW_ID;
-    tab = 'bag';
+    tab = 'rewards';
     byId('feed').hidden = false;
     renderDetail();
   } else if (openedId === PREVIEW_ID) {

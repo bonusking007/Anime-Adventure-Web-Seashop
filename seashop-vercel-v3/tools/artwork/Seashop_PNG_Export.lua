@@ -199,10 +199,10 @@ if previousUI then previousUI:Destroy() end
 local gui = Instance.new("ScreenGui")
 gui.Name="SeashopPNGExport"; gui.ResetOnSpawn=false; gui.IgnoreGuiInset=true; gui.DisplayOrder=10000; gui.Parent=parent
 local cameraSize = workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or Vector2.new(1000,700)
-local SIDE = math.floor(math.min(640, cameraSize.X-64, cameraSize.Y-188))
+local SIDE = math.floor(math.min(640, cameraSize.X-64, cameraSize.Y-220))
 assert(SIDE>=256,"Increase Roblox window size before export")
 local panel=Instance.new("Frame",gui)
-panel.Size=UDim2.fromOffset(SIDE+24,SIDE+160);panel.AnchorPoint=Vector2.new(.5,.5);panel.Position=UDim2.fromScale(.5,.5)
+panel.Size=UDim2.fromOffset(SIDE+24,SIDE+192);panel.AnchorPoint=Vector2.new(.5,.5);panel.Position=UDim2.fromScale(.5,.5)
 panel.BackgroundColor3=Color3.fromRGB(20,28,36);panel.BorderSizePixel=0
 local function label(class, text, x,y,w,h)
     local n=Instance.new(class,panel);n.Position=UDim2.fromOffset(x,y);n.Size=UDim2.fromOffset(w,h)
@@ -231,10 +231,12 @@ local stop=label("TextButton","Stop",282,y,64,28)
 local copy=label("TextButton","Copy log",8,y+32,100,26)
 local rescan=label("TextButton","Scan catalog",112,y+32,140,26)
 local collect=label("TextButton","Collect loaded models",256,y+32,140,26)
+local saveSkins=label("TextButton","Save skins only",8,y+64,140,26)
+label("TextLabel","Collect views: open Inventory > Skins, then Finish",156,y+64,math.max(100,SIDE-140),26)
 local restore=Instance.new("TextButton",gui)
 restore.Size=UDim2.fromOffset(290,48);restore.Position=UDim2.fromOffset(12,12)
 restore.BackgroundColor3=Color3.fromRGB(20,28,36);restore.TextColor3=Color3.new(1,1,1);restore.TextSize=14
-restore.Text="Open Collection, scroll all rows / Finish";restore.Visible=false
+restore.Text="Open Collection or Inventory > Skins, scroll / Finish";restore.Visible=false
 local session=Http:GenerateGUID(false)
 local linkCode=session:gsub("[^%w]",""):sub(1,8)
 local helperLink={state="idle",code=linkCode,expectedFolder=OUT}
@@ -319,7 +321,7 @@ local function portraitFront(body,row)
     if forward.Magnitude<.1 then forward=Vector3.new(0,0,-1) end
     return forward.Unit
 end
-local EXPORTER_VERSION="3.5.1"
+local EXPORTER_VERSION="3.6.1"
 local RENDER_VERSION="3.4.0"
 local FAST={workers=4,preloadTimeout=8,preloadAttempts=2,directTimeout=6,checkpointSeconds=2}
 local speedAudit={workers=FAST.workers,directAssets=0,directFailures=0,reusedAssets=0,renderJobs=0,seconds=0}
@@ -414,6 +416,7 @@ local function inspectRenderModel(model,row)
         end
     end
     if row.definition and row.definition._use_setup_script then table.insert(issues,"Definition requests game setup script; base model alone is not verified") end
+    if row.skinNeedsSetup and not row.loadedSkinAppearance then table.insert(issues,"Skin needs setup; collect its visible Inventory > Skins model to verify the appearance") end
     if #issues>0 then row.warning=table.concat(issues,"; ") end
     return needsWorld
 end
@@ -544,7 +547,8 @@ local function ingest(id,def,category,path,provenance)
     for _,k in ipairs({"character_model","model","model_id","model_name","placement_character_model"}) do
         if type(def[k])=="string" then table.insert(row.modelKeys,def[k]) end
     end
-    if type(def.usage)=="table" and type(def.usage.skin_id)=="string" then table.insert(row.modelKeys,def.usage.skin_id) end
+    row.skinId=type(def.usage)=="table" and type(def.usage.skin_id)=="string" and def.usage.skin_id or nil
+    if row.skinId then table.insert(row.modelKeys,row.skinId) end
     if typeof(def.frame_c0)=="CFrame" then row.frame=def.frame_c0 end
     catalogue[key]=row
 end
@@ -742,12 +746,13 @@ local function resolveModel(row)
     local skin=type(usage)=="table" and skinDefinitions[usage.skin_id]
     if skin then
         row.skinDefinitionPath=skin.path
+        row.skinNeedsSetup=skin.definition._use_setup_script==true
         if type(skin.definition.character_model)=="string" then table.insert(keys,skin.definition.character_model) end
     end
     for _,name in ipairs(keys) do
         for _,obj in ipairs(modelIndex[name] or {}) do
             local valid
-            if row.category=="units" then valid=obj:IsA("Model") and findBody(obj)~=nil
+            if row.category=="units" or row.skinId then valid=validProviderModel(obj)
             else valid=items and obj:IsDescendantOf(items) end
             if valid then
                 row.model=obj;row.sourcePath=obj:GetFullName();row.portrait=findBody(obj)~=nil;row.resolution="replicated_model";return
@@ -757,40 +762,45 @@ local function resolveModel(row)
 end
 local function supplementLoadedViews()
     local byName={}
+    local byModelKey={}
     for _,row in pairs(catalogue) do
-        local k=row.name
+        local k=normalized(row.name)
         if not byName[k] then byName[k]={} end
         table.insert(byName[k],row)
+        if row.skinId then
+            byModelKey[row.skinId]=byModelKey[row.skinId] or {}
+            table.insert(byModelKey[row.skinId],row)
+        end
     end
     local objects=parent:GetDescendants();local cache=RS:FindFirstChild("_FX_CACHE")
     if cache then for _,obj in ipairs(cache:GetDescendants()) do table.insert(objects,obj) end end
     for _,view in ipairs(objects) do
         if view:IsA("ViewportFrame") and not view:IsDescendantOf(gui) then
-            local world=view:FindFirstChildOfClass("WorldModel")
-            local body=world and findBody(world)
-            if body then
+            local body=findBody(view)
+            if body and validProviderModel(body.model) then
                 local matches={};local ancestor=view.Parent
                 for _=1,5 do
                     if not ancestor then break end
                     for _,category in ipairs({"units","items"}) do
                         local row=catalogue[category..":"..ancestor.Name]
                         if row then matches={row};break end
+                        for _,field in ipairs({"item_id","ItemId","definition_id","DefinitionId","unit_id","UnitId"}) do
+                            local ident=ancestor:GetAttribute(field)
+                            if type(ident)=="string" and catalogue[category..":"..ident] then matches={catalogue[category..":"..ident]};break end
+                        end
+                        if #matches>0 then break end
                     end
                     if #matches>0 then break end
                     ancestor=ancestor.Parent
                 end
                 if #matches==0 then
-                    local row=catalogue["units:"..body.model.Name]
-                    if row then matches={row} end
-                end
-                if #matches==0 then
                     ancestor=view.Parent
-                    for _=1,4 do
+                    for _=1,5 do
                         if not ancestor then break end
-                        for _,field in ipairs({"name","Name","UnitName"}) do
+                        for _,field in ipairs({"name","Name","UnitName","ItemName","DisplayName"}) do
                             local text=ancestor:FindFirstChild(field)
                             if text and text:IsA("TextLabel") then
-                                local name=text.Text:gsub("<[^>]*>",""):match("^%s*(.-)%s*$")
+                                local name=normalized(text.Text:gsub("<[^>]*>",""))
                                 if byName[name] and #byName[name]==1 then matches=byName[name];break end
                             end
                         end
@@ -798,10 +808,21 @@ local function supplementLoadedViews()
                         ancestor=ancestor.Parent
                     end
                 end
+                if #matches==0 then
+                    local skinRows=byModelKey[body.model.Name]
+                    if skinRows and #skinRows==1 then matches=skinRows end
+                end
+                if #matches==0 then
+                    local row=catalogue["units:"..body.model.Name]
+                    if row then matches={row} end
+                end
                 for _,row in ipairs(matches) do
-                    if not row.model and not row.assetId then
+                    if (not row.model or (row.skinId and not row.loadedSkinAppearance)) and not row.assetId then
                         local clone=snapshot(body.model)
-                        if clone then row.model=clone;row.ownedSnapshot=true;row.portrait=true;row.sourcePath=view:GetFullName();row.resolution="loaded_model_snapshot" end
+                        if clone then
+                            row.model=clone;row.ownedSnapshot=true;row.portrait=true;row.sourcePath=view:GetFullName();row.resolution="loaded_model_snapshot"
+                            if row.skinId then row.loadedSkinAppearance=true end
+                        end
                     end
                 end
             end
@@ -855,7 +876,7 @@ local function catalogueReport()
         if row.provenance=="dump_snapshot" then counts.snapshotOnly=counts.snapshotOnly+1 end
         table.insert(records,{id=row.id,name=row.name,category=row.category,status=state,
             file=row.exportFile,filename=row.filename,assetId=row.assetId,imageField=row.imageField,rarity=row.rarity,limited=row.limited,limitedShiny=row.limitedShiny,
-            definitionPath=row.definitionPath,skinDefinitionPath=row.skinDefinitionPath,sourcePath=row.sourcePath,provenance=row.provenance,
+            definitionPath=row.definitionPath,skinDefinitionPath=row.skinDefinitionPath,skinId=row.skinId,portrait=row.portrait,loadedSkinAppearance=row.loadedSkinAppearance,sourcePath=row.sourcePath,provenance=row.provenance,
             resolution=row.resolution,providerMethod=row.providerMethod,providerKey=row.providerKey,aliases=row.aliases,error=row.exportError,warning=row.warning,renderVersion=row.renderVersion,renderMode=row.renderMode,renderAngle=row.renderAngle,frontSource=row.frontSource,assetFailures=row.assetFailures,sourceComponents=row.sourceComponents,cloneComponents=row.cloneComponents,width=row.exportWidth,height=row.exportHeight})
     end
     for _,entry in ipairs(moduleAudit) do
@@ -932,7 +953,7 @@ local function capture(row)
     until os.clock()>untilTime
     error("Capture timed out; keep Roblox visible and check helper status")
 end
-local function restoreProgress()
+local function restoreProgress(preserveOther)
     local ok,previous=pcall(function() return Http:JSONDecode(readfile(OUT.."/artwork_manifest.json")) end)
     if not ok or type(previous)~="table" or type(previous.records)~="table" then return end
     local byKey={}
@@ -940,10 +961,19 @@ local function restoreProgress()
     for _,row in ipairs(rows) do
         local record=byKey[row.key]
         local expected=OUT.."/"..row.category.."/"..row.filename..".png"
+        if preserveOther and not row.skinId and record and record.status~="saved" then
+            local state=record.status
+            if state=="failed" or state=="unverified" or (state=="missing" and not row.available) then
+                row.exportStatus=state;row.exportError=record.error;row.warning=record.warning
+                row.exportFile=record.file;row.exportWidth=record.width;row.exportHeight=record.height
+                row.renderVersion=record.renderVersion;row.renderMode=record.renderMode;row.renderAngle=record.renderAngle
+            end
+        end
         if record and record.status=="saved" and record.file==expected and (record.renderVersion==RENDER_VERSION or record.renderMode=="original_pixels" or record.renderMode=="icon_render") and (record.renderAngle or 0)==(angles[row.key] or 0) then
             local valid,bytes=pcall(readfile,expected)
             if valid and pcall(checkPNG,bytes) then
                 row.exportStatus="saved";row.exportFile=expected;row.exportWidth=record.width;row.exportHeight=record.height;row.renderVersion=record.renderVersion;row.renderMode=record.renderMode;row.renderAngle=record.renderAngle
+                row.portrait=row.portrait or record.portrait
             end
         end
     end
@@ -971,18 +1001,18 @@ local function runPool(jobs,callback,progress)
         task.wait(.1)
     end
 end
-local function saveAll()
+local function saveAll(skinsOnly)
     if busy or previewing or collecting or scanning then return end
     busy=true;cancel=false;helperLink.state="idle";helperLink.reason=nil
     task.spawn(function()
         local started=os.clock()
         local ok,issue=pcall(function()
-            restoreProgress()
+            restoreProgress(skinsOnly)
             -- A new explicit batch may retry previously failed downloads.
             preloadCache={}
             local directJobs,byAsset,renders={},{},{}
             for _,row in ipairs(rows) do
-                if row.exportStatus~="saved" then
+                if row.exportStatus~="saved" and (not skinsOnly or row.skinId) then
                     row.exportError=nil;row.warning=nil;row.preloadDone=nil;row.preloadOK=nil;row.preloadError=nil
                     if row.available then row.exportStatus="pending" end
                     if not row.available then
@@ -1106,6 +1136,16 @@ local function saveAll()
         if not ok or not reportOK then status.Text="Export/report error: "..tostring(not ok and issue or result);return end
         local c=result.counts
         status.Text=string.format("%s / Saved %d/%d / Missing %d / Failed %d\nUnverified %d / Pending %d / %ds",result.complete and "COMPLETE" or (cancel and "STOPPED" or "INCOMPLETE"),c.saved,c.total,c.missing,c.failed,c.unverified,c.pending,speedAudit.seconds)
+        if skinsOnly and not cancel then
+            local saved,ready,missing,failed=0,0,0,0
+            for _,row in ipairs(rows) do
+                if row.skinId then
+                    if row.available then ready=ready+1 else missing=missing+1 end
+                    if row.exportStatus=="saved" then saved=saved+1 elseif row.exportStatus=="failed" then failed=failed+1 end
+                end
+            end
+            status.Text=string.format("SKINS ONLY / Saved %d / Ready %d / Missing %d / Failed %d\nWhole catalogue: Saved %d/%d / %ds",saved,ready,missing,failed,c.saved,c.total,speedAudit.seconds)
+        end
         log(status.Text)
     end)
 end
@@ -1122,7 +1162,9 @@ collect.Activated:Connect(function()
             if not ok then log(issue) end
             local n=0
             for _,row in ipairs(rows) do if row.category=="units" and row.available then n=n+1 end end
-            restore.Text=n.." available unit artworks / Open Collection + scroll / Finish"
+            local skins=0
+            for _,row in ipairs(rows) do if row.skinId and row.available then skins=skins+1 end end
+            restore.Text=n.." units / "..skins.." skins available / Open Inventory > Skins + scroll / Finish"
             task.wait(2)
         end
     end)
@@ -1131,7 +1173,8 @@ restore.Activated:Connect(function()
     collecting=false;restore.Visible=false;panel.Visible=true
     task.spawn(function() task.wait(.2);show() end)
 end)
-save.Activated:Connect(saveAll)
+save.Activated:Connect(function() saveAll(false) end)
+saveSkins.Activated:Connect(function() saveAll(true) end)
 stop.Activated:Connect(function() cancel=true;helperLink.state="stopped";helperLink.reason="Stop button pressed";pcall(writefile,OUT.."/helper_probe.json",Http:JSONEncode({format="SeashopHelperProbeV1",nonce=session.."-stopped",code=linkCode,stopped=true}));log("Stop button pressed / Code "..linkCode);cleanupStage() end)
 copy.Activated:Connect(function()
     if type(setclipboard)=="function" then setclipboard(table.concat(logs,"\n"));copy.Text="Copied"

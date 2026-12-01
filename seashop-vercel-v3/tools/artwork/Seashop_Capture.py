@@ -10,7 +10,7 @@ from PIL import Image, ImageChops, ImageGrab, ImageDraw
 
 COLORS = [(253, 17, 179), (14, 247, 173), (251, 103, 19), (122, 26, 247)]
 CATEGORIES = {"items", "units", "traits"}
-VERSION = "3.6.0"
+VERSION = "3.6.1"
 
 
 def artwork_bounds(image, screenshot=False):
@@ -63,7 +63,7 @@ def prepare_artwork(image, category, record):
     bounds = artwork_bounds(image, screenshot)
     rgba = image.convert("RGBA")
     gamma = 1.0
-    if category == "units":
+    if category == "units" or record.get("portrait") is True:
         # Original captures stay intact; a separate display copy frames the upper body.
         if screenshot:
             left, top, right, bottom = bounds

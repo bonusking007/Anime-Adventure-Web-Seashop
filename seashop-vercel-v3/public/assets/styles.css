@@ -303,3 +303,16 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .bag-count{z-index:4;padding:1px 3px;border-radius:4px;background:#061018bf}
 .reward{position:relative;border-left:3px solid var(--rarity,#344956);padding-left:10px}.reward .card-flags{position:static;order:3;max-width:none}.reward .item-icon{border-bottom:2px solid var(--rarity,#344956)}
 @media(prefers-reduced-motion:reduce){:is(.team-portrait,.unit-portrait,.bag-item)[data-rarity=mythic]{animation:none;background-position:0 0,50% 0}}
+
+.aa-account[data-live=true]{border-color:#398e80;background:radial-gradient(ellipse at 100% 0,#19594c 0,transparent 50%),#101d29}
+.card-badge,#player-online{font-weight:800;border:1px solid #607085;border-radius:24px;background:#172330;color:#c1cbd6;padding:5px 12px}
+[data-live=true] .card-badge,#player-online[data-state=ready]{background:#103f35;border-color:#45c899;color:#a6ffda}
+.card-badge:before,#player-online:before{content:'';display:inline-block;width:7px;height:7px;background:currentColor;border-radius:50%;margin-right:6px}
+.farm-report{padding:20px 24px;background:radial-gradient(ellipse at 95% 0,#1c575b70,transparent 65%),#101e2c;border-top:2px solid #51d4c2}
+.farm-report h3,.farm-report p{margin:0}.farm-report p{font-size:.82rem}
+.farm-values,.drops{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.farm-values .stat-chip{flex:1;min-width:110px;padding:10px}.farm-values .stat-chip b{font-size:1.4rem}
+.match-row{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:15px 0;border-bottom:1px solid #273442;align-items:center}.match-row:last-child{border:0}
+.match-art{aspect-ratio:1;border-radius:14px;display:grid;place-items:center;background:repeating-linear-gradient(135deg,transparent 0 9px,#70cfbd10 10px 11px),radial-gradient(at top left,#28676a,#142335 75%);border:1px solid #365665}
+.match-art img{width:72%;height:72%;object-fit:contain}.match-body{min-width:0;overflow-wrap:anywhere}.match-body small{display:block}.drops{margin-top:6px}
+.drop{display:inline-flex;align-items:center;gap:5px;background:#182738;border:1px solid #364859;border-radius:8px;padding:3px 7px;font-size:.8rem}.drop img{width:22px;height:22px;object-fit:contain}
+#tab-rewards{order:-1}
