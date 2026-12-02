@@ -43,7 +43,7 @@ function cleanRewards(value, limit = 50) {
   return value.slice(0, limit).flatMap(item => {
     const label = name(item?.name).trim();
     const count = amount(item?.amount);
-    return label && count !== null ? [{ name: label, amount: count, id: name(item.id) || null, imageId: imageId(item.imageId), rarity: cleanRarity(item.rarity), limited: cleanLimited(item.limited) }] : [];
+    return label && count !== null ? [{ name: label, amount: count, kind: ['unit','currency'].includes(item.kind) ? item.kind : 'item', id: name(item.id) || null, imageId: imageId(item.imageId), rarity: cleanRarity(item.rarity), limited: cleanLimited(item.limited) }] : [];
   });
 }
 
@@ -160,8 +160,8 @@ export default {
         if (!r || !/^[a-zA-Z0-9-]{1,80}$/.test(r.id || '') ||
             !amount(r.revision) || !amount(r.at) || r.at > Date.now() + 86400000)
           return response({ error: 'Invalid round' }, 400);
-        const row = { id: r.id, at: r.at, revision: r.revision, stage: name(r.stage),
-          wave: amount(r.wave), gems: amount(r.gems), gold: amount(r.gold), items: cleanRewards(r.items) };
+        const row = { id: r.id, at: r.at, revision: r.revision, stageImage: imageId(r.stageImage), stage: name(r.stage),
+          won: typeof r.won === 'boolean' ? r.won : null, duration: amount(r.duration), wave: amount(r.wave), gems: amount(r.gems), gold: amount(r.gold), items: cleanRewards(r.items) };
         await redisCommand(['EVAL', recordRound, 2, ...historyKeys(id), row.id, row.at, row.revision, JSON.stringify(row)]);
         return response({ acknowledged: row.id, revision: row.revision });
       }

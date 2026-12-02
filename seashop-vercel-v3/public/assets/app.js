@@ -359,6 +359,7 @@ function renderBag(player) {
     card.title = item.name + ' · ×' + count(item.amount);
     decorateCard(card, 'items', item);
     const paths = gameImages('items', [item.id, item.imageId, item.name]);
+    if (/^[1-9][0-9]{0,15}$/.test(item.imageId || '')) paths.push('/api/image?kind=asset&id=' + item.imageId);
     const art = el('span', 'bag-art');
     art.append(el('span', 'bag-placeholder', 'ยังไม่มีรูป'));
     if (paths.length) {
@@ -434,14 +435,20 @@ function renderRewards(player) {
     const rewards = [{name:'เพชร', key:'gems', amount:round.gems}, {name:'ทอง', key:'gold', amount:round.gold}, ...(round.items || [])].filter(r => r.amount != null);
     const featured = rewards.find(r => !r.key && gameImage('items', r.id || r.name)) || rewards.find(r => r.key);
     const art = el('div','match-art');
-    art.append(localPicture(featured && gameImage('items', featured.key || featured.id || featured.name) || '/assets/ui/units.svg', ''));
+    const artPaths = [];
+    if (/^[1-9][0-9]{0,15}$/.test(round.stageImage || '')) artPaths.push('/api/image?kind=asset&id=' + round.stageImage);
+    if (featured) artPaths.push(...gameImages(featured.kind === 'unit' ? 'units' : 'items',[featured.key,featured.id,featured.name]));
+    artPaths.push('/assets/ui/units.svg');
+    art.append(localPicture(artPaths,''));
     const body = el('div','match-body');
-    body.append(el('strong','',round.stage || 'จบรอบ'), el('small','mut',[round.wave != null && 'เวฟ ' + count(round.wave), round.at && timestamp(round.at)].filter(Boolean).join(' · ')));
+    body.append(el('strong','',round.stage || 'จบรอบ'), el('small','mut',[typeof round.won === 'boolean' && (round.won ? 'ชนะ' : 'แพ้'), round.duration != null && Math.floor(round.duration / 60) + ':' + String(round.duration % 60).padStart(2,'0') + ' นาที', round.wave != null && 'เวฟ ' + count(round.wave), round.at && timestamp(round.at)].filter(Boolean).join(' · ')));
     const drops = el('div','drops');
     for (const r of rewards) {
       const chip = el('span','drop');
-      decorateCard(chip, 'items', r);
-      const paths = gameImages('items',[r.key, r.id, r.imageId, r.name]);
+      const group = r.kind === 'unit' ? 'units' : 'items';
+      decorateCard(chip, group, r);
+      const paths = gameImages(group,[r.key, r.id, r.imageId, r.name]);
+      if (/^[1-9][0-9]{0,15}$/.test(r.imageId || '')) paths.push('/api/image?kind=asset&id=' + r.imageId);
       if (paths.length) chip.append(localPicture(paths,''));
       chip.append(el('span','',r.name),el('b','','×' + count(r.amount)));
       drops.append(chip);

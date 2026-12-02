@@ -264,15 +264,21 @@ end
 -- END SESSION READER
 
 local function readTeam()
-    local hud = child(child(Player, "PlayerGui"), "spawn_units")
+    local gui = child(Player, "PlayerGui")
+    local hud = child(gui, "spawn_units")
     local lives = child(hud, "Lives")
     local container = child(child(lives, "Frame"), "Units")
-    if not container then return nil end
+    if not container or not shown(container, gui) then return nil end
     local team = {}
     for slot = 1, 6 do
         local card = child(container, tostring(slot))
         local main = child(card, "Main")
-        local label = textOf(child(card, "name")) or textOf(child(main, "Name"))
+        local title = child(main, "Name")
+        local label = shown(title, gui) and textOf(title)
+        if not label or label == "" then
+            title = child(card, "name")
+            label = shown(main, gui) and shown(title, gui) and textOf(title)
+        end
         local name = label and label:match("^%s*(.-)%s*$")
         if name and name ~= "" and not name:match("^%?+$") then
             local levelText = textOf(child(main, "Level"))
@@ -651,42 +657,151 @@ local function persistRounds()
         if not ok then logLine("round queue write failed") end
     end
 end
-task.spawn(function()
-    local gui, connection, roundId, started, revision, signature
-    local function capture()
-        if not running or not gui or not gui.Enabled then
-            roundId = nil
-            return
-        end
-        if not enabled then return end
-        if not roundId then
-            roundId, started = HttpService:GenerateGUID(false), DateTime.now().UnixTimestampMillis
-            revision, signature = 0, nil
-        end
-        local row = readRound()
-        if not row then return end
-        if #row.items == 0 and row.gems == nil and row.gold == nil and row.stage == "" then return end
-        row.wave = numberValue(workspace, "_wave_num")
-        local encoded = HttpService:JSONEncode(row)
-        if signature == encoded then return end
-        revision, signature = revision + 1, encoded
-        row.id, row.at, row.revision = roundId, started, revision
-        outbox[roundId] = row
-        persistRounds()
+local function parsedResult(payload, catalogs, owned)
+    if type(payload) ~= "table" then return end
+    local stats = type(payload.stats) == "table" and payload.stats or {}
+    local won = payload.victory
+    if type(won) ~= "boolean" then won = stats.victory end
+    if type(won) ~= "boolean" then return end
+    local function integer(v)
+        local n = tonumber(v)
+        if n and n >= 0 and n <= 1e12 and n == math.floor(n) then return n end
     end
-    while running do
-        local current = child(child(Player, "PlayerGui"), "ResultsUI")
-        if gui ~= current then
-            if connection then connection:Disconnect(); connection = nil end
-            gui, roundId = current, nil
-            if gui and gui:IsA("ScreenGui") then
-                connection = gui:GetPropertyChangedSignal("Enabled"):Connect(capture)
+    local rows, byKey = {}, {}
+    local function collect(values, kind)
+        if type(values) ~= "table" then return end
+        for k,v in pairs(values) do
+            local id, n
+            if type(v) == "table" then
+                id = v.unit_id or v.item_id or v.id or v.uuid or k
+                n = integer(v.amount or v.count or v.Amount or 1)
+            elseif type(k) == "string" and tonumber(v) then
+                id, n = k, integer(v)
+            elseif type(k) == "number" and type(v) == "string" then
+                id, n = v, 1
+            end
+            if type(id) == "string" and n and n > 0 then
+                if kind == "unit" and owned and type(owned[id]) == "table" then id = owned[id].unit_id or id end
+                local key = kind .. ":" .. id
+                local row = byKey[key]
+                if row then row.amount = row.amount + n
+                elseif #rows < 50 then
+                    local catalog = kind == "unit" and catalogs.units or catalogs.items
+                    local rarity, limited = definitionMetadata(catalog, id)
+                    row = {id=id, name=displayName(catalog,id), kind=kind, amount=n, rarity=rarity, limited=limited}
+                    byKey[key] = row
+                    table.insert(rows,row)
+                end
             end
         end
-        if gui and gui:IsA("ScreenGui") then capture() end
+    end
+    collect(payload.resource_reward, "currency")
+    collect(payload.new_items, "item")
+    collect(payload.new_units, "unit")
+    table.sort(rows,function(a,b) return a.kind .. ":" .. a.id < b.kind .. ":" .. b.id end)
+    return {won=won, wave=integer(stats.waves_completed), duration=integer(stats.time_taken),
+        gems=integer(payload.gem_reward), gold=integer(payload.gold_reward), items=rows}
+end
+local resultCatalogs = {}
+local stageInfo = {}
+task.spawn(function()
+    local rs = game:GetService("ReplicatedStorage")
+    local loader
+    while running do
+        if enabled and game.GameId == 3183403065 then
+            local module = child(child(rs,"src"),"Loader")
+            if not loader and module then
+                local ok,value = pcall(require,module)
+                if ok and type(value) == "table" then loader = value end
+            end
+            local level = loader and loader.LevelData
+            local info = {}
+            if type(level) == "table" then
+                info.name = type(level._location_name) == "string" and level._location_name or nil
+                local icons = child(child(child(rs,"packages"),"assets"),"MapIcons")
+                local icon = type(level.map) == "string" and child(child(icons,level.map),"main")
+                if icon and (icon:IsA("ImageLabel") or icon:IsA("ImageButton")) then
+                    info.image = icon.Image:match("^rbxassetid://(%d+)$") or icon.Image:match("[?&]id=(%d+)") or icon.Image:match("^(%d+)$")
+                end
+            end
+            stageInfo = info
+        end
+        task.wait(2)
+    end
+end)
+task.spawn(function()
+    local rs = game:GetService("ReplicatedStorage")
+    local gui, guiConn, event, eventConn, current, previous
+    local function start()
+        return {id=HttpService:GenerateGUID(false), at=DateTime.now().UnixTimestampMillis, revision=0}
+    end
+    local function store(run,row)
+        local signature = HttpService:JSONEncode(row)
+        if signature == run.signature then return end
+        run.signature,run.revision = signature,run.revision + 1
+        row.id,row.at,row.revision = run.id,run.at,run.revision
+        outbox[run.id] = row
+        persistRounds()
+    end
+    local function capture()
+        if not running or not enabled then return end
+        if not gui or not gui.Enabled then
+            if current and current.visible then
+                previous,current = current,nil
+                previous.closed = os.clock()
+            end
+            return
+        end
+        current = current or start()
+        current.visible = true
+        local row = readRound()
+        if not row then return end
+        current.stage = stageInfo.name or row.stage
+        if current.result then
+            row = table.clone(current.result)
+        else
+            row.wave = numberValue(workspace,"_wave_num")
+        end
+        row.stage = current.stage
+        row.stageImage = stageInfo.image or row.stageImage
+        store(current,row)
+    end
+    local function finished(payload)
+        if not running or not enabled then return end
+        local owned = sessionRef and ownedUnits(sessionRef)
+        local row = parsedResult(payload,resultCatalogs,owned)
+        if not row then return end
+        local run = current
+        if not run and previous and not previous.result and os.clock()-previous.closed < 4 then run = previous end
+        if run and run.result then
+            if os.clock()-run.received < 3 then return end
+            run = nil
+        end
+        if not run then current=start(); run=current end
+        row.stageImage = stageInfo.image
+        run.result,run.received = row,os.clock()
+        local copy = table.clone(row)
+        copy.stage = stageInfo.name or run.stage
+        store(run,copy)
+    end
+    while running do
+        local source = child(child(child(rs,"endpoints"),"server_to_client"),"game_finished")
+        if source ~= event then
+            if eventConn then eventConn:Disconnect() end
+            event = source
+            if event and event:IsA("RemoteEvent") then eventConn=event.OnClientEvent:Connect(finished) end
+        end
+        local nextGui = child(child(Player,"PlayerGui"),"ResultsUI")
+        if nextGui ~= gui then
+            if guiConn then guiConn:Disconnect() end
+            gui = nextGui
+            if gui and gui:IsA("ScreenGui") then guiConn=gui:GetPropertyChangedSignal("Enabled"):Connect(capture) end
+        end
+        capture()
         task.wait(0.1)
     end
-    if connection then connection:Disconnect() end
+    if guiConn then guiConn:Disconnect() end
+    if eventConn then eventConn:Disconnect() end
 end)
 task.spawn(function()
     while running do
@@ -832,6 +947,7 @@ task.spawn(function()
                 itemCatalog = itemCatalog or loadCatalog("Items", {})
                 unitCatalog = unitCatalog or loadCatalog("Units", {})
                 traitCatalog = traitCatalog or loadCatalog("Traits", {})
+                resultCatalogs.items, resultCatalogs.units = itemCatalog, unitCatalog
                 local items, itemNote = readOwnedItems(session, itemCatalog)
                 if not items then error(itemNote, 0) end
                 local hudTeam = readTeam()

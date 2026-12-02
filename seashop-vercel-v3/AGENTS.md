@@ -20,3 +20,5 @@ This project tracks Anime Adventures. Preserve its existing API, real account va
 - Show trait badges only on equipped team cards, pinned to the upper-right; inventory unit cards retain quantity and no trait overlay. Do not apply a global CSS brightness filter to every portrait.
 
 - Skin items must resolve their usage.skin_id to an exact skin rig or a loaded Inventory > Skins view; never substitute the base unit. Support both Models directly inside ViewportFrame and WorldModel wrappers, rich-text/line-wrapped labels, and exact item ID attributes. Keep portrait=true and skinId in export manifests. Save skins only must preserve prior images and non-selected export states.
+
+- When comparing a reference tracker, trace AA-specific inputs through normalization and the posted payload to rendering. Verify reward variants, false victory, missing data, event/UI duplicates, and distinct item/unit artwork namespaces. A stage image ID does not establish the origin of inventory portraits.
