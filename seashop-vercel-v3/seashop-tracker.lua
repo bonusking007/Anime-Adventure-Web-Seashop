@@ -411,6 +411,122 @@ local function readDailyProfile(profile)
     if snapshot.quests or snapshot.challenge then return snapshot end
 end
 
+local function dailyText(object)
+    if not (object:IsA("TextLabel") or object:IsA("TextButton")) then return nil end
+    local value = object.ContentText or object.Text
+    if type(value) ~= "string" then return nil end
+    return value:gsub("<[^>]*>", ""):match("^%s*(.-)%s*$")
+end
+
+local dailyQuestTitles = {
+    kills = true, multiplayer = true, summoning = true, story = true,
+    challenge = true, infinite = true, raids = true, raid = true,
+}
+
+local function dailyQuestName(value)
+    local family = value:lower():match("^(%a+)%s+[ivx]+$")
+    return dailyQuestTitles[family] == true or value:lower() == "free!"
+end
+
+local function dailyProgress(value)
+    local current, goal = value:lower():gsub(",", ""):match("^progress%s*:?%s*(%d+)%s*/%s*(%d+)%s*$")
+    if not current then current, goal = value:gsub(",", ""):match("^(%d+)%s*/%s*(%d+)%s*$") end
+    current, goal = tonumber(current), tonumber(goal)
+    if current and goal and goal > 0 and current <= 1e12 and goal <= 1e12 then return current, goal end
+end
+
+local function dailyPanelText(root, gui, cap)
+    local labels = {}
+    for _, object in ipairs(root:GetDescendants()) do
+        local text = dailyText(object)
+        if text and text ~= "" and shown(object, gui) then
+            table.insert(labels, text)
+            if #labels > cap then return nil end
+        end
+    end
+    return labels
+end
+
+local function readQuestCard(title, layer, gui)
+    local card = title.Parent
+    while card and card ~= layer do
+        local labels = dailyPanelText(card, gui, 18)
+        if not labels then return nil end
+        local countTitles, progress, goal = 0, nil, nil
+        local claimed, ready, rewards = false, false, {}
+        for _, value in ipairs(labels) do
+            local lower = value:lower()
+            if dailyQuestName(value) then countTitles = countTitles + 1 end
+            local current, target = dailyProgress(value)
+            if current and progress then return nil end
+            if current then progress, goal = current, target end
+            claimed = claimed or lower == "claimed" or lower == "already claimed" or lower == "reward claimed"
+            ready = ready or lower == "completed" or lower == "completed!"
+            local gems = lower:gsub(",", ""):match("^%+?%s*(%d+)%s+gems$")
+            if gems then rewards[1] = {name = "Gems", amount = tonumber(gems)} end
+        end
+        if countTitles > 1 then return nil end
+        if countTitles == 1 and (progress or claimed or ready) then
+            return {name = dailyText(title), progress = progress, goal = goal, claimed = claimed, completed = ready, rewards = rewards}
+        end
+        card = card.Parent
+    end
+end
+
+local function readChallengeCard(heading, layer, gui)
+    local card = heading.Parent
+    while card and card ~= layer do
+        local labels = dailyPanelText(card, gui, 18)
+        if not labels then return nil end
+        local titleCount, name, complete = 0, nil, nil
+        for _, value in ipairs(labels) do
+            local lower = value:lower()
+            if lower == "daily challenge" or lower == "challenge" or lower == "challenges" then titleCount = titleCount + 1 end
+            if lower:match("^map%s*:") or lower:match("^stage%s*:") then name = value:match(":%s*(.+)") end
+            if lower == "completed" or lower == "completed!" or lower == "cleared" or lower == "already completed" then complete = true end
+            if lower == "not completed" or lower == "not cleared" then complete = false end
+        end
+        if titleCount > 1 then return nil end
+        if titleCount == 1 and (name or complete ~= nil) then
+            return {name = name or "Daily Challenge", completed = complete}
+        end
+        card = card.Parent
+    end
+end
+
+local function readDailyGui(gui)
+    if not gui then return nil end
+    local output = {}
+    for _, layer in ipairs(gui:GetChildren()) do
+        if layer:IsA("ScreenGui") and layer.Enabled then
+            local questMenu, questTitles, seen = false, {}, {}
+            for _, object in ipairs(layer:GetDescendants()) do
+                local value = dailyText(object)
+                if value and shown(object, gui) then
+                    local lower = value:lower()
+                    questMenu = questMenu or lower == "your quests" or lower == "daily quests"
+                    if dailyQuestName(value) then table.insert(questTitles, object) end
+                    if lower == "daily challenge" and not output.challenge then
+                        output.challenge = readChallengeCard(object, layer, gui)
+                    end
+                end
+            end
+            if questMenu and #questTitles > 0 then
+                local quests = {}
+                for _, title in ipairs(questTitles) do
+                    local quest = readQuestCard(title, layer, gui)
+                    if quest and not seen[quest.name] then
+                        table.insert(quests, quest)
+                        seen[quest.name] = true
+                    end
+                end
+                if #quests > 0 and #quests <= 5 then output.quests = quests end
+            end
+        end
+    end
+    if output.quests or output.challenge then return output end
+end
+
 local function reward(entry)
     if not entry or not entry:IsA("GuiObject") or not entry.Visible then
         return
@@ -737,7 +853,22 @@ local Tabs = {
 }
 local running, enabled, busy = true, true, false
 local description, draft = "", ""
-local sessionBag, inventoryMessage, sessionBattlePass, sessionDaily
+local sessionBag, inventoryMessage, sessionBattlePass
+local sessionDaily = {}
+local dailyMessage = Tabs.Main:AddParagraph({Title = "Daily tracker", Content = "Open Quests > Daily and the Daily Challenge panel"})
+local function observeDaily(snapshot)
+    if not snapshot then return end
+    local now = DateTime.now().UnixTimestampMillis
+    if snapshot.quests then
+        sessionDaily.quests, sessionDaily.resetAt, sessionDaily.questObservedAt = snapshot.quests, snapshot.resetAt, now
+    end
+    if snapshot.challenge then
+        sessionDaily.challenge, sessionDaily.challengeObservedAt = snapshot.challenge, now
+    end
+    dailyMessage:SetDesc(string.format("Daily quests: %s | Daily Challenge: %s",
+        sessionDaily.quests and tostring(#sessionDaily.quests) .. " read" or "waiting",
+        sessionDaily.challenge and "read" or "waiting"))
+end
 local autoDumped = false
 local inventoryState, inventoryReason = "pending", "Waiting for first read"
 local sessionUnits, sessionTeam
@@ -938,6 +1069,15 @@ local function send()
         if inventory then state, reason = (#inventory > 0 and "ok" or "empty"), nil end
         local units = sessionUnits
         local stats = child(Player, "_stats")
+        local now = DateTime.now().UnixTimestampMillis
+        local daily = {}
+        if sessionDaily.questObservedAt and now - sessionDaily.questObservedAt < 86400000
+            and (not sessionDaily.resetAt or sessionDaily.resetAt > now) then
+            daily.quests, daily.questObservedAt, daily.resetAt = sessionDaily.quests, sessionDaily.questObservedAt, sessionDaily.resetAt
+        end
+        if sessionDaily.challengeObservedAt and now - sessionDaily.challengeObservedAt < 86400000 then
+            daily.challenge, daily.challengeObservedAt = sessionDaily.challenge, sessionDaily.challengeObservedAt
+        end
         return SendRequest({
             Url = url, Method = "POST",
             Headers = {["Content-Type"] = "application/json", ["X-API-Key"] = TrackerKey},
@@ -946,7 +1086,7 @@ local function send()
                 gameId = tostring(game.GameId), placeId = tostring(game.PlaceId),
                 gems = numberValue(stats, "gem_amount"), gold = numberValue(stats, "gold_amount"),
                 wave = numberValue(workspace, "_wave_num"),
-                playerLevel = playerLevel(stats), battlePassLevel = sessionBattlePass or false, daily = sessionDaily,
+                playerLevel = playerLevel(stats), battlePassLevel = sessionBattlePass or false, daily = next(daily) and daily or nil,
                 description = description, tracking = enabled, team = sessionTeam or readTeam(), inventory = inventory, units = units,
                 readStatus = {inventory = state, units = unitsState, reason = reason or unitsReason}
             })
@@ -1050,7 +1190,7 @@ task.spawn(function()
                 local session, why = findSession()
                 if not session then error(why or "session not found", 0) end
                 local profile = rawget(session, "profile_data")
-                sessionDaily = readDailyProfile(profile)
+                observeDaily(readDailyProfile(profile))
                 if type(profile) == "table" and type(rawget(profile, "battlepass_data")) == "table" then
                     if not passDefinitions then
                         local definitions = loadCatalog("BattlePass", {})
@@ -1086,7 +1226,7 @@ task.spawn(function()
             if ok and running and enabled then
                 queueSend()
             elseif running and enabled then
-                sessionBag, sessionUnits, sessionTeam, sessionBattlePass, sessionDaily = nil, nil, nil, nil, nil
+                sessionBag, sessionUnits, sessionTeam, sessionBattlePass = nil, nil, nil, nil
                 inventoryState, inventoryReason = "unavailable", tostring(err):sub(1, 120)
                 unitsState, unitsReason = "unavailable", inventoryReason
                 logLine("owned data unavailable: " .. inventoryReason)
@@ -1094,6 +1234,15 @@ task.spawn(function()
             end
         end
         task.wait(1)
+    end
+end)
+task.spawn(function()
+    while running and not Fluent.Unloaded do
+        if enabled then
+            local ok, snapshot = pcall(readDailyGui, child(Player, "PlayerGui"))
+            if ok and running and not Fluent.Unloaded then observeDaily(snapshot) end
+        end
+        task.wait(3)
     end
 end)
 task.spawn(function()

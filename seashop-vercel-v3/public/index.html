@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Seashop · ติดตามการฟาร์ม</title><link rel="icon" href="/assets/sea-shop-logo.png"><link rel="stylesheet" href="/assets/styles.css?v=397"><script src="/assets/game-images.js?v=397" defer></script><script src="/assets/wiki-images.js?v=397" defer></script><script src="/assets/unit-names.js?v=397" defer></script><script src="/assets/game-metadata.js?v=397" defer></script><script src="/assets/stage-images.js?v=397" defer></script><script src="/assets/app.js?v=397" defer></script></head>
-<body><header><div class="bar"><a class="brand" href="#home"><img src="/assets/sea-shop-logo.png" alt=""><b>Sea<span>shop</span></b></a><span class="build-version">v3.9.7</span><nav aria-label="เมนูหลัก"><button id="nav-home">หน้าแรก</button><button id="nav-dash">ดูสถานะการฟาร์ม</button></nav><a class="shop-discord" target="_blank" rel="noopener noreferrer" href="https://discord.gg/PU9j3KtVuX">Discord ร้าน ↗</a></div></header>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Seashop · ติดตามการฟาร์ม</title><link rel="icon" href="/assets/sea-shop-logo.png"><link rel="stylesheet" href="/assets/styles.css?v=398"><script src="/assets/game-images.js?v=398" defer></script><script src="/assets/wiki-images.js?v=398" defer></script><script src="/assets/unit-names.js?v=398" defer></script><script src="/assets/game-metadata.js?v=398" defer></script><script src="/assets/stage-images.js?v=398" defer></script><script src="/assets/app.js?v=398" defer></script></head>
+<body><header><div class="bar"><a class="brand" href="#home"><img src="/assets/sea-shop-logo.png" alt=""><b>Sea<span>shop</span></b></a><span class="build-version">v3.9.8</span><nav aria-label="เมนูหลัก"><button id="nav-home">หน้าแรก</button><button id="nav-dash">ดูสถานะการฟาร์ม</button></nav><a class="shop-discord" target="_blank" rel="noopener noreferrer" href="https://discord.gg/PU9j3KtVuX">Discord ร้าน ↗</a></div></header>
 <main>
 <section id="home" class="hero">
 <div class="hero-copy"><span class="eyebrow">SEASHOP · ANIME ADVENTURES</span><h1>ทุกไอเทมที่ได้<br><em>ติดตามได้ในที่เดียว</em></h1><p>เช็กสถิติและรางวัลของบัญชีคุณได้ง่าย ๆ<br>เลือกผู้เล่น แล้วดูข้อมูลล่าสุดจากเกม</p><button id="enter" class="primary">ดูสถานะการฟาร์ม </button><div class="hero-note"><span class="dot"></span> ข้อมูลอัปเดตจากบัญชีที่เชื่อมต่อ</div></div>
@@ -21,7 +21,10 @@
 <div class="stage"><span id="player-online" class="status"></span><p id="description" class="bubble"></p><div id="bigav" class="figure" aria-hidden="true"></div><div class="plinth" aria-hidden="true"></div></div>
 <div class="who"><h2 id="name" tabindex="-1"></h2><div class="game-line"><img id="game-cover" src="/assets/ui/aa-cover.png" alt="" hidden><div><strong id="game-label"></strong><small id="place-label"></small></div></div></div>
 <div class="stats"><div class="resource resource-gems"><img src="/assets/artwork/items/gems.webp" alt="" class="resource-icon"><span>เพชรในกระเป๋า</span><b id="gems"></b></div><div class="resource resource-gold"><img src="/assets/artwork/items/gold.webp" alt="" class="resource-icon"><span>ทองในกระเป๋า</span><b id="gold"></b></div><div class="resource resource-wave"><img src="/assets/ui/wave.svg" alt="" class="resource-icon"><span>เวฟ</span><b id="wave"></b></div></div>
-<dl class="profile-levels"><div><dt>เลเวลผู้เล่น</dt><dd id="player-level">—</dd></div><div><dt>เลเวล Battle Pass</dt><dd id="battlepass-level">—</dd></div></dl>
+<dl class="profile-levels">
+<div class="level-card level-player"><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0M12 16l4-5M4 17h2m12 0h2"/></svg>เลเวลผู้เล่น</dt><dd id="player-level">—</dd></div>
+<div class="level-card level-pass"><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v3a3 3 0 0 0 0 6v3H4v-3a3 3 0 0 0 0-6V6Zm8 2v2m0 4v2"/></svg>Battle Pass</dt><dd id="battlepass-level">—</dd></div>
+</dl>
 <div class="profile-foot"><span id="updated"></span></div>
 </aside>
 <div class="main-col">
@@ -44,4 +47,4 @@
 <div id="rewards-panel" class="tab-body" hidden><div class="tab-tools"><p id="rewards-note" class="mut"></p></div><ul id="rewards" class="reward-list"></ul></div>
 </section>
 </div></div>
-</section></div></section></main><footer>Seashop <span>·</span> Anime Adventures <span class="build-version">v3.9.7 · 05/12/2026</span></footer></body></html>
+</section></div></section></main><footer>Seashop <span>·</span> Anime Adventures <span class="build-version">v3.9.8 · 05/12/2026</span></footer></body></html>

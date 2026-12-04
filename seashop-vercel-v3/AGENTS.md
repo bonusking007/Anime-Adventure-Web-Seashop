@@ -22,3 +22,7 @@ This project tracks Anime Adventures. Preserve its existing API, real account va
 - Skin items must resolve their usage.skin_id to an exact skin rig or a loaded Inventory > Skins view; never substitute the base unit. Support both Models directly inside ViewportFrame and WorldModel wrappers, rich-text/line-wrapped labels, and exact item ID attributes. Keep portrait=true and skinId in export manifests. Save skins only must preserve prior images and non-selected export states.
 
 - When comparing a reference tracker, trace AA-specific inputs through normalization and the posted payload to rendering. Verify reward variants, false victory, missing data, event/UI duplicates, and distinct item/unit artwork namespaces. A stage image ID does not establish the origin of inventory portraits.
+
+- Render catalogue portraits for units and skins in an isolated ViewportFrame with neutral ambient and key lighting. Keep world-stage lighting for non-portrait effects that need it. A model containing particles must not switch a portrait to the live game scene, where ambient lighting and color grading can make it dark or purple. Re-capture old world-stage portraits before reusing them. Verify Spirit Reaper (Masked) and both Summer skins before exporting a full batch when the renderer changes.
+
+- Treat new dashboard metrics as designed cards. Give each metric a clear icon, readable value, and semantic accent color. Keep player level cyan and Battle Pass gold, and check the cards at narrow widths.

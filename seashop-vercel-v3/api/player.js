@@ -57,13 +57,43 @@ function cleanDaily(value) {
     const label = name(quest?.name).trim();
     const progress = amount(quest?.progress);
     const goal = amount(quest?.goal);
-    return label && progress !== null && goal > 0
-      ? [{ name: label, progress, goal, claimed: quest.claimed === true, rewards: cleanRewards(quest.rewards, 8) }]
+    const hasProgress = progress !== null && goal > 0;
+    const claimed = quest?.claimed === true;
+    const completed = quest?.completed === true;
+    return label && (hasProgress || claimed || completed)
+      ? [{ name: label, progress: hasProgress ? progress : null, goal: hasProgress ? goal : null, claimed, completed, rewards: cleanRewards(quest.rewards, 8) }]
       : [];
   }) : null;
   const resetAt = amount(value.resetAt);
   if (!quests?.length && !challenge) return null;
-  return { challenge, quests: quests?.length ? quests : null, resetAt: resetAt >= 1e12 && resetAt <= Date.now() + 7 * 86400000 ? resetAt : null };
+  const observedAt = input => {
+    const timestamp = amount(input);
+    const now = Date.now();
+    return timestamp && timestamp >= now - 7 * 86400000 && timestamp <= now + 60000 ? Math.min(timestamp, now) : null;
+  };
+  return {
+    challenge, quests: quests?.length ? quests : null,
+    resetAt: resetAt >= 1e12 && resetAt <= Date.now() + 7 * 86400000 ? resetAt : null,
+    questObservedAt: observedAt(value.questObservedAt),
+    challengeObservedAt: observedAt(value.challengeObservedAt),
+  };
+}
+
+function mergeDaily(incoming, prior, previousUpdate, now) {
+  if (!incoming) return prior ?? null;
+  const oldQuests = prior?.questObservedAt ?? Date.parse(previousUpdate);
+  const oldChallenge = prior?.challengeObservedAt ?? Date.parse(previousUpdate);
+  const questTime = incoming.questObservedAt ?? now;
+  const challengeTime = incoming.challengeObservedAt ?? now;
+  const takeQuests = incoming.quests && (!oldQuests || questTime >= oldQuests);
+  const takeChallenge = incoming.challenge && (!oldChallenge || challengeTime >= oldChallenge);
+  return {
+    quests: takeQuests ? incoming.quests : prior?.quests ?? null,
+    questObservedAt: takeQuests ? questTime : oldQuests || null,
+    resetAt: takeQuests ? incoming.resetAt : prior?.resetAt ?? null,
+    challenge: takeChallenge ? incoming.challenge : prior?.challenge ?? null,
+    challengeObservedAt: takeChallenge ? challengeTime : oldChallenge || null,
+  };
 }
 
 function cleanTeam(value) {
@@ -194,7 +224,7 @@ export default {
       const stored = await redisCommand(['GET', key]);
       const prior = stored ? decode(stored) : null;
       const now = new Date().toISOString();
-      const daily = cleanDaily(data.daily);
+      const daily = mergeDaily(cleanDaily(data.daily), prior?.daily, prior?.dailyUpdatedAt, Date.parse(now));
       const player = {
         userId: id,
         gameId: validId(data.gameId) ? String(data.gameId) : null,
@@ -206,8 +236,10 @@ export default {
         wave: amount(data.wave),
         playerLevel: amount(data.playerLevel) ?? prior?.playerLevel ?? null,
         battlePassLevel: Object.hasOwn(data, 'battlePassLevel') ? amount(data.battlePassLevel) : prior?.battlePassLevel ?? null,
-        daily: daily ?? prior?.daily ?? null,
-        dailyUpdatedAt: daily ? now : prior?.dailyUpdatedAt ?? null,
+        daily,
+        dailyUpdatedAt: daily && (daily.questObservedAt || daily.challengeObservedAt)
+          ? new Date(Math.max(daily.questObservedAt || 0, daily.challengeObservedAt || 0)).toISOString()
+          : prior?.dailyUpdatedAt ?? null,
         description: name(data.description),
         tracking: data.tracking !== false,
         team: cleanTeam(data.team),
