@@ -433,15 +433,17 @@ function renderRewards(player) {
   byId('rewards').replaceChildren(...rounds.map(round => {
     const row = el('li', 'match-row');
     const rewards = [{name:'เพชร', key:'gems', amount:round.gems}, {name:'ทอง', key:'gold', amount:round.gold}, ...(round.items || [])].filter(r => r.amount != null);
-    const featured = rewards.find(r => !r.key && gameImage('items', r.id || r.name)) || rewards.find(r => r.key);
-    const art = el('div','match-art');
-    const artPaths = [];
-    if (/^[1-9][0-9]{0,15}$/.test(round.stageImage || '')) artPaths.push('/api/image?kind=asset&id=' + round.stageImage);
-    if (featured) artPaths.push(...gameImages(featured.kind === 'unit' ? 'units' : 'items',[featured.key,featured.id,featured.name]));
-    artPaths.push('/assets/ui/units.svg');
-    art.append(localPicture(artPaths,''));
+    const art = el('div','match-art stage-art');
+    const catalog = globalThis.seashopStageImages || {};
+    const ids = [...new Set([round.stageImage, catalog[round.mapId || round.stage]])]
+      .filter(id => /^[1-9][0-9]{0,15}$/.test(id || ''));
+    art.append(el('span','stage-symbol','◇'));
+    if (ids.length) art.append(localPicture(ids.map(id => '/api/image?kind=asset&id=' + id),'stage-shot',''));
     const body = el('div','match-body');
-    body.append(el('strong','',round.stage || 'จบรอบ'), el('small','mut',[typeof round.won === 'boolean' && (round.won ? 'ชนะ' : 'แพ้'), round.duration != null && Math.floor(round.duration / 60) + ':' + String(round.duration % 60).padStart(2,'0') + ' นาที', round.wave != null && 'เวฟ ' + count(round.wave), round.at && timestamp(round.at)].filter(Boolean).join(' · ')));
+    const heading = el('div','match-heading');
+    if (typeof round.won === 'boolean') heading.append(el('b',round.won ? 'match-win' : 'match-loss',round.won ? 'ชนะ' : 'แพ้'));
+    heading.append(el('strong','',round.stage || round.mapId || 'จบรอบ'));
+    body.append(heading, el('small','mut',[round.wave != null && 'เวฟ ' + count(round.wave), round.duration != null && Math.floor(round.duration / 60) + ':' + String(round.duration % 60).padStart(2,'0') + ' นาที', round.at && timestamp(round.at)].filter(Boolean).join(' · ')));
     const drops = el('div','drops');
     for (const r of rewards) {
       const chip = el('span','drop');

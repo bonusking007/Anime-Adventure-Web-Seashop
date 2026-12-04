@@ -160,7 +160,7 @@ export default {
         if (!r || !/^[a-zA-Z0-9-]{1,80}$/.test(r.id || '') ||
             !amount(r.revision) || !amount(r.at) || r.at > Date.now() + 86400000)
           return response({ error: 'Invalid round' }, 400);
-        const row = { id: r.id, at: r.at, revision: r.revision, stageImage: imageId(r.stageImage), stage: name(r.stage),
+        const row = { id: r.id, at: r.at, revision: r.revision, mapId: name(r.mapId) || null, stageImage: imageId(r.stageImage), stage: name(r.stage),
           won: typeof r.won === 'boolean' ? r.won : null, duration: amount(r.duration), wave: amount(r.wave), gems: amount(r.gems), gold: amount(r.gold), items: cleanRewards(r.items) };
         await redisCommand(['EVAL', recordRound, 2, ...historyKeys(id), row.id, row.at, row.revision, JSON.stringify(row)]);
         return response({ acknowledged: row.id, revision: row.revision });

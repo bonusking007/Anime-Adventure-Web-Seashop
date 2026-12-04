@@ -717,6 +717,7 @@ task.spawn(function()
             local level = loader and loader.LevelData
             local info = {}
             if type(level) == "table" then
+                info.mapId = type(level.map) == "string" and level.map or nil
                 info.name = type(level._location_name) == "string" and level._location_name or nil
                 local icons = child(child(child(rs,"packages"),"assets"),"MapIcons")
                 local icon = type(level.map) == "string" and child(child(icons,level.map),"main")
@@ -763,6 +764,7 @@ task.spawn(function()
             row.wave = numberValue(workspace,"_wave_num")
         end
         row.stage = current.stage
+        row.mapId = stageInfo.mapId or row.mapId
         row.stageImage = stageInfo.image or row.stageImage
         store(current,row)
     end
@@ -778,6 +780,7 @@ task.spawn(function()
             run = nil
         end
         if not run then current=start(); run=current end
+        row.mapId = stageInfo.mapId or row.mapId
         row.stageImage = stageInfo.image
         run.result,run.received = row,os.clock()
         local copy = table.clone(row)
