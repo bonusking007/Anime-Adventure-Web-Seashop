@@ -2,14 +2,14 @@
   "format": "SeashopCoverageV1",
   "counts": {
     "total": 1859,
-    "missing": 1362,
+    "missing": 1364,
     "pending": 0,
     "moduleErrors": 0,
-    "saved": 461,
+    "saved": 468,
     "snapshotOnly": 0,
-    "unverified": 20,
+    "unverified": 11,
     "failed": 16,
-    "ready": 497
+    "ready": 495
   },
   "complete": false,
   "ambiguousNames": [

@@ -861,7 +861,7 @@ globalThis.seashopGameImages = {
     "explosionhero": "units/explosionhero.webp",
     "ghoul": "artwork/units/id_kaneki_31318f6b.webp",
     "jane": "artwork/units/id_juvia_9e00fd63.webp",
-    "zenith": "artwork/units/zenith.webp",
+    "zenith": "artwork/units/id_mihawk_63d82a69.webp",
     "hammergirl": "artwork/units/id_nobara_fa60dfef.webp",
     "kato": "artwork/units/id_tanjiro_19cea53d.webp",
     "zen": "artwork/units/id_zoro_635a5072.webp",
@@ -985,6 +985,19 @@ globalThis.seashopGameImages = {
     "id:sakura": "artwork/units/id_sakura_5ee820e7.webp",
     "id:sanji": "artwork/units/id_sanji_5ad889bf.webp",
     "id:shinobu": "artwork/units/id_shinobu_483c2088.webp",
-    "flutter": "artwork/units/id_shinobu_483c2088.webp"
+    "flutter": "artwork/units/id_shinobu_483c2088.webp",
+    "sandy": "artwork/units/id_crocodile_84e3d9aa.webp",
+    "id:crocodile": "artwork/units/id_crocodile_84e3d9aa.webp",
+    "spiritreapermasked": "artwork/units/id_ichigo_mask_4ac9bf88.webp",
+    "id:ichigo_mask": "artwork/units/id_ichigo_mask_4ac9bf88.webp",
+    "killer": "artwork/units/id_killua_f70354ea.webp",
+    "id:killua": "artwork/units/id_killua_f70354ea.webp",
+    "wordmage": "artwork/units/id_levy_d3124bfc.webp",
+    "id:levy": "artwork/units/id_levy_d3124bfc.webp",
+    "joyo": "artwork/units/id_luffy_1df5c2b0.webp",
+    "id:luffy": "artwork/units/id_luffy_1df5c2b0.webp",
+    "id:mihawk": "artwork/units/id_mihawk_63d82a69.webp",
+    "swordqueen": "artwork/units/id_saber_54eace81.webp",
+    "id:saber": "artwork/units/id_saber_54eace81.webp"
   }
 };
