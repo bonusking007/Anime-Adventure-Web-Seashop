@@ -116,6 +116,22 @@ local function definitionMetadata(catalog, id, isShiny)
     return type(def.rarity) == "string" and def.rarity or nil, limited
 end
 
+local function definitionImage(catalog, id)
+    local def = type(catalog) == "table" and catalog[id]
+    if type(def) ~= "table" then return nil end
+    local fields = {"icon", "Icon", "icon_id", "IconId", "image", "Image", "image_id", "ImageId", "portrait", "thumbnail"}
+    for _, field in ipairs(fields) do
+        local value = rawget(def, field)
+        if type(value) == "number" and value > 0 and value % 1 == 0 then
+            value = string.format("%.0f", value)
+        end
+        if type(value) == "string" then
+            local idText = value:match("^rbxassetid://([1-9]%d*)$") or value:match("^([1-9]%d*)$")
+            if idText and #idText <= 16 then return idText end
+        end
+    end
+end
+
 local function readOwnedItems(session, catalog)
     local inventory = rawget(session, "inventory")
     local data = type(inventory) == "table" and rawget(inventory, "inventory_profile_data")
@@ -138,7 +154,7 @@ local function readOwnedItems(session, catalog)
     for index = 1, math.min(#ids, 240) do
         local id = ids[index]
         local rarity, limited = definitionMetadata(catalog, id)
-        table.insert(rows, {id = id, name = displayName(catalog, id), amount = counts[id], rarity = rarity, limited = limited})
+        table.insert(rows, {id = id, name = displayName(catalog, id), imageId = definitionImage(catalog, id), amount = counts[id], rarity = rarity, limited = limited})
     end
     return rows, (#ids > 240) and ("bag truncated to 240 of " .. #ids) or nil
 end
@@ -179,7 +195,7 @@ local function readOwnedUnits(session, catalog, levelOf, traitCatalog)
             local traits = unitTraits(unit, traitCatalog)
             local rarity, limited = definitionMetadata(catalog, unit.unit_id, unit.shiny == true)
             table.insert(rows, {
-                id = unit.unit_id, name = displayName(catalog, unit.unit_id),
+                id = unit.unit_id, name = displayName(catalog, unit.unit_id), imageId = definitionImage(catalog, unit.unit_id),
                 rarity = rarity, limited = limited,
                 level = levelOf and levelOf(unit) or nil, traits = traits,
                 xp = type(unit.xp) == "number" and math.floor(unit.xp) or nil, shiny = unit.shiny == true,
@@ -205,7 +221,7 @@ local function readEquippedTeam(session, catalog, levelOf, traitCatalog, hud)
         local unit = uuid and owned[uuid]
         if type(unit) == "table" and type(unit.unit_id) == "string" then
             local rarity, limited = definitionMetadata(catalog, unit.unit_id, unit.shiny == true)
-            table.insert(team, {slot = slot, id = unit.unit_id, name = displayName(catalog, unit.unit_id),
+            table.insert(team, {slot = slot, id = unit.unit_id, name = displayName(catalog, unit.unit_id), imageId = definitionImage(catalog, unit.unit_id),
                 rarity = rarity, limited = limited, shiny = unit.shiny == true,
                 level = levelOf and levelOf(unit) or levels[slot], traits = unitTraits(unit, traitCatalog)})
         end
@@ -634,7 +650,7 @@ local Tabs = {
     Main = Window:AddTab({Title = "Tracker", Icon = "radio"}),
     Settings = Window:AddTab({Title = "Settings", Icon = "settings"})
 }
-local running, enabled, busy = true, false, false
+local running, enabled, busy = true, true, false
 local description, draft = "", ""
 local sessionBag, inventoryMessage
 local autoDumped = false
@@ -863,7 +879,7 @@ local function queueSend()
         if running then send() end
     end)
 end
-local toggle = Tabs.Main:AddToggle("AutoTrack", {Title = "Auto Track", Default = false})
+local toggle = Tabs.Main:AddToggle("AutoTrack", {Title = "Auto Track", Default = enabled})
 toggle:OnChanged(function(value)
     enabled = value == true
     queueSend()

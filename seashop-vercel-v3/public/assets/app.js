@@ -44,6 +44,31 @@ const inventoryPreviews = {
     'id:sakura_summer_skin': 'blossom-summer-capture', blossomsummer: 'blossom-summer-capture'
   }
 };
+const ambiguousImageNames = {"items":["gems","gold","demonacademyportal","dockagencyportal","currentlyunavailable","wishcityportal","devilportal","summerportal","summercharm"],"units":["illusionist","illusionistchrysalis","magma","snake","martialdemon","curse","mountaindemon","aliensoldier","aliencaptain","dracula","assassin","watergoddess","alienking","enlightened","armorunit","frozenknight","darkmage","zombie","decayedzombie","zombieleader","firecurse","saka","shadebirth","armoredcrusader","daedz","demon","strongdemon","wingeddemon","stringy","skygod","usurperfoundingcolossus","icequeen","berserker","goldenking","spearer","hex","spider","griffindarkness","firemage","tyrantfinal","goldentyrant","mechatyrant","killstreak","gazu","","gene","sepsis","clonedemon","sorrowdemon","joydemon","angerdemon","pleasuredemon","crusader","deathninja","idol","idolstar","icemage","izo","calmkiller","undeadartcurse","sharkfin","zap","akane","panda","holywarlord","explosionmage","morbid","switchblade","demongirl","highendthug","somber","raukai","animalpath","ghostlady","seagod","legendaryassassin","sashora","goldennavy","goldennavybuddha","smoka","psychicprincess","jackal","spiritwolf","tangoscore","blazefrost","mageslayer","captaintimeskip","wallcolossus","clone"]};
+
+const playableImageNameIds = {"illusionist":"aizen","illusionistchrysalis":"aizen_chrys","magma":"akainu","curse":"aki","dracula":"alucard","watergoddess":"aqua","alienking":"boros","enlightened":"buddha","darkmage":"judar","zombie":"giselle","saka":"daki","armoredcrusader":"darkness","stringy":"doflamingo","skygod":"enel","usurperfoundingcolossus":"eren_founding_titan","icequeen":"esdeath","berserker":"guts","goldenking":"gilgamesh","spearer":"lancer","hex":"medea","spider":"feitan","griffindarkness":"femto","tyrantfinal":"frieza","goldentyrant":"frieza_golden","mechatyrant":"frieza_mecha","killstreak":"gaku","gazu":"geto","":"gogeta_failed__placeholder","sepsis":"gyutaro","crusader":"heathcliff","deathninja":"hidan_unit","izo":"itachi","calmkiller":"kira","sharkfin":"kisame_unit","zap":"kizaru_unit","akane":"konan_unit","panda":"kuma_unit","holywarlord":"mahoraga","explosionmage":"megumin","morbid":"moria","switchblade":"nagumo","somber":"osaragi","raukai":"pain","ghostlady":"perona","seagod":"poseidon","legendaryassassin":"sakamoto","sashora":"sasori_clone","goldennavy":"sengoku_unit","goldennavybuddha":"sengoku_unit_evolved","smoka":"smoker_unit","jackal":"starrk","spiritwolf":"starrk_wolf_unit","tangoscore":"tengen_2","mageslayer":"toji","captaintimeskip":"usopp_ts","wallcolossus":"wall_titan_founding","clone":"zetsu_clone_new"};
+
+function cardImagePaths(group, entry) {
+  const exact = entry.id == null ? null : String(entry.id);
+  const exactKey = 'id:' + exact;
+  const mapped = globalThis.seashopGameImages?.[group]?.[exactKey];
+  const preview = inventoryPreviews[group]?.[exactKey];
+  const paths = [];
+  if (typeof mapped === 'string') paths.push('/assets/' + mapped);
+  if (preview) paths.push('/assets/inventory-previews/' + preview + '.webp');
+  if (/^[1-9][0-9]{0,15}$/.test(entry.imageId || '')) {
+    paths.push(...gameImages(group, [entry.imageId]));
+    paths.push('/api/image?kind=asset&id=' + entry.imageId);
+  }
+  // An ambiguous display name is never evidence of a variant's appearance.
+  const nameKey = imageKey(entry.name);
+  if (!ambiguousImageNames[group]?.includes(nameKey)
+      || (group === 'units' && playableImageNameIds[nameKey] === exact)) {
+    paths.push(...gameImages(group, [entry.name]));
+  }
+  return [...new Set(paths)];
+}
+
 function gameImages(group, values) {
   const catalog = globalThis.seashopGameImages?.[group] || {};
   const wiki = globalThis.seashopWikiImages?.[group] || {};
@@ -194,7 +219,7 @@ function portrait(unit, className, quantity = 1) {
   const frame = el('div', className);
   frame.title = unit.name;
   frame.setAttribute('aria-label', unit.name);
-  const paths = gameImages('units', [unit.id, unit.name]);
+  const paths = cardImagePaths('units', unit);
   const path = paths[0];
   const placeholder = el('span', 'portrait-placeholder');
   placeholder.append(el('span', 'portrait-silhouette'), el('small', '', 'ยังไม่มีรูป'));
@@ -367,8 +392,7 @@ function renderBag(player) {
     const card = el('li', 'bag-item');
     card.title = item.name + ' · ×' + count(item.amount);
     decorateCard(card, 'items', item);
-    const paths = gameImages('items', [item.id, item.imageId, item.name]);
-    if (/^[1-9][0-9]{0,15}$/.test(item.imageId || '')) paths.push('/api/image?kind=asset&id=' + item.imageId);
+    const paths = cardImagePaths('items', item);
     const art = el('span', 'bag-art');
     art.append(el('span', 'bag-placeholder', 'ยังไม่มีรูป'));
     if (paths.length) {
@@ -466,8 +490,7 @@ function renderRewards(player) {
       const chip = el('span','drop');
       const group = r.kind === 'unit' ? 'units' : 'items';
       decorateCard(chip, group, r);
-      const paths = gameImages(group,[r.key, r.id, r.imageId, r.name]);
-      if (/^[1-9][0-9]{0,15}$/.test(r.imageId || '')) paths.push('/api/image?kind=asset&id=' + r.imageId);
+      const paths = cardImagePaths(group, r);
       if (paths.length) chip.append(localPicture(paths,''));
       chip.append(el('span','',r.name),el('b','','×' + count(r.amount)));
       drops.append(chip);
