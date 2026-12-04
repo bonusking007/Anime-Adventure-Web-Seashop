@@ -772,9 +772,36 @@ local function supplementLoadedViews()
             table.insert(byModelKey[row.skinId],row)
         end
     end
+    local portraitFields={UnitImage="units",UnitPortrait="units",ItemImage="items",SkinImage="items",SkinPortrait="items"}
+    local function collectCardImage(image,category)
+        local id=assetId(image.Image)
+        if not id or tonumber(id)==0 then return end
+        local card=image
+        for _=1,5 do
+            if not card or card:IsA("ScrollingFrame") or card:IsA("ScreenGui") then break end
+            local fields=category=="units" and {"unit_id","UnitId","definition_id","DefinitionId"} or {"item_id","ItemId","definition_id","DefinitionId"}
+            local row=catalogue[category..":"..card.Name]
+            for _,field in ipairs(fields) do
+                local value=card:GetAttribute(field)
+                if type(value)=="string" and catalogue[category..":"..value] then row=catalogue[category..":"..value];break end
+            end
+            if row then
+                if not row.model and not row.assetId then
+                    local offset,size=image.ImageRectOffset,image.ImageRectSize
+                    row.assetId=id;row.imageField=image.Name;row.crop={offset.X,offset.Y,size.X,size.Y}
+                    row.sourcePath=image:GetFullName();row.resolution="inventory_card_image"
+                end
+                break
+            end
+            card=card.Parent
+        end
+    end
     local objects=parent:GetDescendants();local cache=RS:FindFirstChild("_FX_CACHE")
     if cache then for _,obj in ipairs(cache:GetDescendants()) do table.insert(objects,obj) end end
     for _,view in ipairs(objects) do
+        if portraitFields[view.Name] and (view:IsA("ImageLabel") or view:IsA("ImageButton")) and view:IsDescendantOf(parent) and not view:IsDescendantOf(gui) then
+            collectCardImage(view,portraitFields[view.Name])
+        end
         if view:IsA("ViewportFrame") and not view:IsDescendantOf(gui) then
             local body=findBody(view)
             if body and validProviderModel(body.model) then

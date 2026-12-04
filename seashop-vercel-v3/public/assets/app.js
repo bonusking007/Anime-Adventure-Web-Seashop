@@ -37,11 +37,18 @@ let tab = 'rewards';
 
 /* ---------- images ---------- */
 const imageKey = value => String(value ?? '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+const inventoryPreviews = {
+  units: {'id:killua': 'killua', killer: 'killua', 'id:luffy': 'luffy', joyo: 'luffy'},
+  items: {
+    'id:rukia_summer_skin': 'snow-reaper-summer-capture', snowreapersummer: 'snow-reaper-summer-capture',
+    'id:sakura_summer_skin': 'blossom-summer-capture', blossomsummer: 'blossom-summer-capture'
+  }
+};
 function gameImages(group, values) {
   const catalog = globalThis.seashopGameImages?.[group] || {};
   const wiki = globalThis.seashopWikiImages?.[group] || {};
   const aliases = globalThis.seashopUnitNames || {};
-  const capturedCandidates = [], wikiCandidates = [], legacyCandidates = [];
+  const capturedCandidates = [], wikiCandidates = [], previews = [], legacyCandidates = [];
   for (const value of values) {
     if (value == null || value === '') continue;
     const keys = ['id:' + String(value), imageKey(value)];
@@ -49,13 +56,15 @@ function gameImages(group, values) {
     for (const key of keys) {
       // New verified captures win; Wiki fills gaps without reusing bad old crops.
       const captured = catalog[key];
+      const preview = inventoryPreviews[group]?.[key];
+      if (typeof preview === 'string') previews.push('/assets/inventory-previews/' + preview + '.webp');
       if (typeof captured === 'string' && captured.startsWith('artwork/')) capturedCandidates.push('/assets/' + captured);
       if (typeof captured === 'string' && captured.startsWith('wiki/')) wikiCandidates.push('/assets/' + captured);
       if (typeof wiki[key] === 'string') wikiCandidates.push('/assets/' + wiki[key]);
       if (group !== 'units' && typeof captured === 'string') legacyCandidates.push('/assets/' + captured);
     }
   }
-  return [...new Set([...capturedCandidates, ...wikiCandidates, ...legacyCandidates])];
+  return [...new Set([...capturedCandidates, ...wikiCandidates, ...previews, ...legacyCandidates])];
 }
 function gameImage(group, value) { return gameImages(group, [value])[0] || null; }
 
@@ -188,7 +197,7 @@ function portrait(unit, className, quantity = 1) {
   const paths = gameImages('units', [unit.id, unit.name]);
   const path = paths[0];
   const placeholder = el('span', 'portrait-placeholder');
-  placeholder.append(el('span', 'portrait-monogram', unit.name.slice(0, 2).toUpperCase()), el('small', '', 'ยังไม่มีรูป'));
+  placeholder.append(el('span', 'portrait-silhouette'), el('small', '', 'ยังไม่มีรูป'));
   frame.append(placeholder);
   if (!path) frame.title += ' · ยังไม่มีภาพเรนเดอร์ใหม่';
   if (path) {
