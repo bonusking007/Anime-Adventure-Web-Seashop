@@ -10,8 +10,9 @@ const name = value => typeof value === 'string' ? value.slice(0, 80) : '';
 const amount = value => Number.isSafeInteger(value) && value >= 0 ? value : null;
 
 const mask = value => { const chars = Array.from(name(value)); return chars.length > 4 ? chars.slice(0,2).join('') + '***' + chars.slice(-2).join('') : (chars[0] || '') + '***'; };
-const publicPlayer = ({ userId, gameId, placeId, username, gems, gold, wave, description, tracking, team, round, inventory, inventoryUpdatedAt, units, unitsUpdatedAt, readStatus, updatedAt }) => ({
+const publicPlayer = ({ userId, gameId, placeId, username, gems, gold, wave, playerLevel, battlePassLevel, daily, dailyUpdatedAt, description, tracking, team, round, inventory, inventoryUpdatedAt, units, unitsUpdatedAt, readStatus, updatedAt }) => ({
   userId, gameId, placeId, username: mask(username), displayName: mask(username), gems, gold, wave, description, tracking,
+  playerLevel: playerLevel ?? null, battlePassLevel: battlePassLevel ?? null, daily: daily ?? null, dailyUpdatedAt: dailyUpdatedAt ?? null,
   team, round, inventory, inventoryUpdatedAt, units: units ?? null, unitsUpdatedAt: unitsUpdatedAt ?? null,
   readStatus: readStatus ?? null, updatedAt,
 });
@@ -45,6 +46,24 @@ function cleanRewards(value, limit = 50) {
     const count = amount(item?.amount);
     return label && count !== null ? [{ name: label, amount: count, kind: ['unit','currency'].includes(item.kind) ? item.kind : 'item', id: name(item.id) || null, imageId: imageId(item.imageId), rarity: cleanRarity(item.rarity), limited: cleanLimited(item.limited) }] : [];
   });
+}
+
+function cleanDaily(value) {
+  if (!value || typeof value !== 'object') return null;
+  const challengeName = name(value.challenge?.name).trim();
+  const completed = value.challenge?.completed;
+  const challenge = challengeName ? { name: challengeName, completed: typeof completed === 'boolean' ? completed : null } : null;
+  const quests = Array.isArray(value.quests) ? value.quests.slice(0, 50).flatMap(quest => {
+    const label = name(quest?.name).trim();
+    const progress = amount(quest?.progress);
+    const goal = amount(quest?.goal);
+    return label && progress !== null && goal > 0
+      ? [{ name: label, progress, goal, claimed: quest.claimed === true, rewards: cleanRewards(quest.rewards, 8) }]
+      : [];
+  }) : null;
+  const resetAt = amount(value.resetAt);
+  if (!quests?.length && !challenge) return null;
+  return { challenge, quests: quests?.length ? quests : null, resetAt: resetAt >= 1e12 && resetAt <= Date.now() + 7 * 86400000 ? resetAt : null };
 }
 
 function cleanTeam(value) {
@@ -175,6 +194,7 @@ export default {
       const stored = await redisCommand(['GET', key]);
       const prior = stored ? decode(stored) : null;
       const now = new Date().toISOString();
+      const daily = cleanDaily(data.daily);
       const player = {
         userId: id,
         gameId: validId(data.gameId) ? String(data.gameId) : null,
@@ -184,6 +204,10 @@ export default {
         gems: amount(data.gems),
         gold: amount(data.gold),
         wave: amount(data.wave),
+        playerLevel: amount(data.playerLevel) ?? prior?.playerLevel ?? null,
+        battlePassLevel: Object.hasOwn(data, 'battlePassLevel') ? amount(data.battlePassLevel) : prior?.battlePassLevel ?? null,
+        daily: daily ?? prior?.daily ?? null,
+        dailyUpdatedAt: daily ? now : prior?.dailyUpdatedAt ?? null,
         description: name(data.description),
         tracking: data.tracking !== false,
         team: cleanTeam(data.team),

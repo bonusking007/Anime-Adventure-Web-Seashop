@@ -3,6 +3,7 @@ const LOGO = '/assets/sea-shop-logo.png';
 const PREVIEW_ID = 'preview';
 const format = new Intl.NumberFormat('th-TH');
 const count = value => value == null ? '—' : format.format(value);
+const compact = new Intl.NumberFormat('en', {notation: 'compact', maximumFractionDigits: 1});
 
 const displayName = player => {
   const value = player.username || player.displayName || '';
@@ -113,7 +114,8 @@ function statChip(key, value, label) {
   const chip = el('span', 'stat-chip stat-' + key);
   const path = key === 'wave' ? '/assets/ui/wave.svg' : gameImage('items', key);
   if (path) chip.append(localPicture(path, 'stat-chip-icon'));
-  chip.append(el('span', 'stat-chip-label', label), el('b', '', count(value)));
+  chip.append(el('span', 'stat-chip-label', label), el('b', '', value == null ? '—' : compact.format(value)));
+  if (value != null) chip.title = label + ' · ' + count(value);
   return chip;
 }
 
@@ -243,7 +245,11 @@ const sample = () => {
   const now = new Date().toISOString();
   return {
     preview: true, userId: null, username: 'SeashopSample', tracking: true, updatedAt: now,
-    description: 'ตัวอย่างข้อความสถานะ', gems: 12345, gold: 67890, wave: 18,
+    description: 'ตัวอย่างข้อความสถานะ', gems: 12345, gold: 392983, wave: 18, playerLevel: 109, battlePassLevel: 42,
+    daily: {challenge: {name: 'ตัวอย่างด่านประจำวัน', completed: true}, quests: [
+      {name: 'ผ่านด่าน 2 ครั้ง', progress: 1, goal: 2, rewards: [{name: 'เพชร', amount: 80}]},
+      {name: 'กำจัดศัตรู 750 ตัว', progress: 750, goal: 750, claimed: true, rewards: [{name: 'เพชร', amount: 100}]},
+    ]},
     team: [
       { slot: 1, name: 'Captain', level: 110, traits: ['golden'] },
       { slot: 2, name: 'Blossom', level: 110, traits: ['reaper', 'range'] },
@@ -331,14 +337,14 @@ function openPlayer(id) {
 }
 
 /* ---------- detail ---------- */
+const detailTabs = ['bag', 'units', 'loot', 'rewards', 'daily'];
 function selectTab(next) {
   tab = next;
-  byId('bag-panel').hidden = next !== 'bag';
-  byId('units-panel').hidden = next !== 'units';
-  byId('rewards-panel').hidden = next !== 'rewards';
-  for (const [key, id] of [['bag', 'tab-bag'], ['units', 'tab-units'], ['rewards', 'tab-rewards']]) {
-    byId(id).classList.toggle('on', key === next);
-    byId(id).setAttribute('aria-pressed', String(key === next));
+  for (const key of detailTabs) {
+    const selected = key === next;
+    byId(key + '-panel').hidden = !selected;
+    byId('tab-' + key).classList.toggle('on', selected);
+    byId('tab-' + key).setAttribute('aria-pressed', String(selected));
   }
 }
 
@@ -388,21 +394,23 @@ function renderBag(player) {
   const shown = (items ?? []).filter(item => item.name.toLowerCase().includes(term))
     .sort((a,b) => rarityOrder.indexOf(cardMetadata('items', a).rarity) - rarityOrder.indexOf(cardMetadata('items', b).rarity) || a.name.localeCompare(b.name));
   byId('bag-filter').hidden = !items?.length;
-  byId('bag-items').replaceChildren(...shown.map(item => {
-    const card = el('li', 'bag-item');
-    card.title = item.name + ' · ×' + count(item.amount);
-    decorateCard(card, 'items', item);
-    const paths = cardImagePaths('items', item);
-    const art = el('span', 'bag-art');
-    art.append(el('span', 'bag-placeholder', 'ยังไม่มีรูป'));
-    if (paths.length) {
-      art.classList.add('has-image');
-      art.append(localPicture(paths, 'bag-icon', item.name));
-    }
-    card.append(art,
-      el('span', 'bag-name', item.name), el('strong', 'bag-count', '×' + count(item.amount)));
-    return card;
-  }));
+  byId('bag-items').replaceChildren(...shown.map(item => rewardCard(item)));
+}
+
+function rewardCard(item, group = 'items') {
+  const card = el('li', 'bag-item');
+  card.title = item.name + ' · ×' + count(item.amount);
+  decorateCard(card, group, item);
+  const currencyImage = item.key && gameImage('items', item.key);
+  const paths = currencyImage ? [currencyImage] : cardImagePaths(group, item);
+  const art = el('span', 'bag-art');
+  art.append(el('span', 'bag-placeholder', 'ยังไม่มีรูป'));
+  if (paths.length) {
+    art.classList.add('has-image');
+    art.append(localPicture(paths, 'bag-icon', item.name));
+  }
+  card.append(art, el('span', 'bag-name', item.name), el('strong', 'bag-count', '×' + count(item.amount)));
+  return card;
 }
 
 function renderUnits(player) {
@@ -459,23 +467,114 @@ function stagePictures(round) {
     ...ids.map(id => '/api/image?kind=asset&id=' + id)];
 }
 
+const roundCurrency = [{key: 'gems', name: 'เพชร'}, {key: 'gold', name: 'ทอง'}];
+const currencyIds = new Map([['gem', 'gems'], ['gems', 'gems'], ['gem_amount', 'gems'], ['gold', 'gold'], ['gold_amount', 'gold']]);
+
+function roundRewards(round) {
+  const values = roundCurrency.filter(({key}) => Number.isFinite(round[key]) && round[key] > 0)
+    .map(({key, name}) => ({key, name, id: key, kind: 'currency', amount: round[key]}));
+  const explicit = new Set(values.map(row => row.key));
+  for (const row of round.items || []) {
+    if (!Number.isFinite(row.amount) || row.amount <= 0) continue;
+    const key = row.kind === 'currency' ? currencyIds.get((row.id || '').toLowerCase()) : null;
+    if (explicit.has(key)) continue;
+    const currency = roundCurrency.find(entry => entry.key === key);
+    values.push(currency ? {...row, ...currency, id: key} : row);
+  }
+  return values;
+}
+
+function aggregateRewards(rounds) {
+  const entries = new Map();
+  const idsByLabel = new Map();
+  const rows = rounds.flatMap(roundRewards);
+  const category = row => row.kind === 'unit' ? 'units' : 'items';
+  const labelKey = row => JSON.stringify([category(row), row.name.trim().normalize('NFC').toLowerCase()]);
+  for (const row of rows) {
+    if (!row.id) continue;
+    const label = labelKey(row);
+    if (!idsByLabel.has(label)) idsByLabel.set(label, new Set());
+    idsByLabel.get(label).add(row.id);
+  }
+  for (const row of rows) {
+    const label = labelKey(row);
+    const ids = idsByLabel.get(label);
+    const id = row.id ?? (ids?.size === 1 ? ids.values().next().value : null);
+    const key = JSON.stringify([category(row), id, id ? null : label]);
+    const entry = entries.get(key);
+    if (entry) {
+      entry.amount += row.amount;
+      entry.imageId ??= row.imageId;
+      entry.rarity ??= row.rarity;
+      entry.limited ??= row.limited;
+    } else {
+      entries.set(key, {...row, id});
+    }
+  }
+  return [...entries.values()].sort((a, b) => Number(Boolean(b.key)) - Number(Boolean(a.key)) || b.amount - a.amount || a.name.localeCompare(b.name));
+}
+
+function renderLoot(player, rounds, note) {
+  const filter = byId('loot-filter');
+  if (unchanged('loot', [player.userId, rounds, note, filter.value])) return;
+  const loot = aggregateRewards(rounds);
+  const term = filter.value.trim().toLowerCase();
+  const results = loot.filter(row => (row.name + ' ' + (row.id || '')).toLowerCase().includes(term));
+  byId('n-loot').textContent = count(loot.length);
+  filter.hidden = !loot.length;
+  byId('loot-note').textContent = note + (term && !results.length ? ' · ไม่พบไอเทมที่ค้นหา' : '');
+  byId('loot-items').replaceChildren(...results.map(row => rewardCard(row, row.kind === 'unit' ? 'units' : 'items')));
+}
+
+function renderDaily(player) {
+  const daily = player.daily;
+  const valid = daily && (!daily.resetAt || daily.resetAt > Date.now());
+  if (unchanged('daily', [player.userId, daily, valid, player.dailyUpdatedAt])) return;
+  const content = byId('daily-content');
+  const quests = valid ? daily.quests : null;
+  byId('n-daily').textContent = quests ? count(quests.length) : '—';
+  if (!valid) {
+    content.replaceChildren(el('p', 'mut', daily ? 'รอข้อมูลภารกิจรอบใหม่' : 'ยังไม่ได้รับข้อมูลภารกิจรายวันจาก Tracker'));
+    return;
+  }
+  const overview = el('div', 'daily-overview');
+  if (daily.challenge) {
+    const status = daily.challenge.completed == null ? '' : daily.challenge.completed ? ' · ผ่านแล้ว' : ' · ยังไม่ผ่าน';
+    overview.append(el('strong', '', 'Daily Challenge · ' + daily.challenge.name + status));
+  }
+  if (quests) {
+    const complete = quests.filter(quest => quest.claimed || quest.progress >= quest.goal).length;
+    overview.append(el('span', '', 'ทำแล้ว ' + count(complete) + ' / ' + count(quests.length) + ' ภารกิจ'));
+  }
+  if (daily.resetAt) overview.append(el('small', 'mut', 'รอบใหม่ ' + timestamp(daily.resetAt)));
+  const list = el('ul', 'daily-list');
+  for (const quest of quests || []) {
+    const row = el('li', 'daily-quest');
+    const progress = el('progress');
+    progress.max = quest.goal;
+    progress.value = quest.claimed ? quest.goal : Math.min(quest.progress, quest.goal);
+    progress.setAttribute('aria-label', quest.name);
+    row.append(el('strong', '', quest.name), el('span', 'mut', quest.claimed ? 'รับรางวัลแล้ว' : count(quest.progress) + ' / ' + count(quest.goal)), progress);
+    if (quest.rewards.length) row.append(el('small', 'mut', quest.rewards.map(r => r.name + ' ×' + count(r.amount)).join(' · ')));
+    list.append(row);
+  }
+  const nodes = [overview, list];
+  if (player.dailyUpdatedAt) nodes.push(el('small', 'mut', 'อัปเดต ' + timestamp(player.dailyUpdatedAt)));
+  content.replaceChildren(...nodes);
+}
+
 function renderRewards(player) {
   const state = histories.get(player.userId);
   const rounds = state?.rounds?.length ? state.rounds : player.round ? [player.round] : [];
-  if (unchanged('rewards', [openedId, rounds, !!state, state?.error])) return;
   const note = state?.error ? 'โหลดประวัติไม่สำเร็จ' : !state && !player.preview ? 'กำลังโหลดประวัติ…' :
-    rounds.length ? 'จาก ' + count(rounds.length) + ' รอบที่แสดง' : 'รอผลรอบแรก';
-  byId('farm-scope').textContent = note;
-  const sum = key => {
-    const values = rounds.map(r => r[key]).filter(Number.isFinite);
-    return values.length ? values.reduce((a,b) => a+b, 0) : null;
-  };
-  byId('farm-values').replaceChildren(statChip('gems', sum('gems'), 'เพชรที่ได้รับ'), statChip('gold', sum('gold'), 'ทองที่ได้รับ'));
+    rounds.length ? 'รวมของที่ได้รับจาก ' + count(rounds.length) + ' รอบที่บันทึก' : 'รอผลรอบแรก';
+  renderLoot(player, rounds, note);
+  if (unchanged('rewards', [openedId, rounds, !!state, state?.error])) return;
   byId('n-rewards').textContent = rounds.length || '—';
   byId('rewards-note').textContent = state?.error || !rounds.length ? note : 'ผลแต่ละด่าน · ล่าสุดก่อน';
   byId('rewards').replaceChildren(...rounds.map(round => {
     const row = el('li', 'match-row');
-    const rewards = [{name:'เพชร', key:'gems', amount:round.gems}, {name:'ทอง', key:'gold', amount:round.gold}, ...(round.items || [])].filter(r => r.amount != null);
+    const rewards = roundRewards(round);
     const art = el('div','match-art stage-art');
     const paths = stagePictures(round);
     art.append(el('span','stage-symbol','◇'));
@@ -490,7 +589,8 @@ function renderRewards(player) {
       const chip = el('span','drop');
       const group = r.kind === 'unit' ? 'units' : 'items';
       decorateCard(chip, group, r);
-      const paths = cardImagePaths(group, r);
+      const path = r.key && gameImage('items', r.key);
+      const paths = path ? [path] : cardImagePaths(group, r);
       if (paths.length) chip.append(localPicture(paths,''));
       chip.append(el('span','',r.name),el('b','','×' + count(r.amount)));
       drops.append(chip);
@@ -529,12 +629,19 @@ function renderDetail() {
   online.dataset.state = active(player) || player.preview ? 'ready' : 'idle';
   byId('updated').textContent = player.preview ? 'ข้อมูลตัวอย่าง' : 'อัปเดต ' + relative(player.updatedAt);
   byId('updated').title = player.preview ? '' : timestamp(player.updatedAt);
-  for (const field of ['gems', 'gold', 'wave']) byId(field).textContent = count(player[field]);
+  for (const field of ['gems', 'gold', 'wave']) {
+    const value = player[field];
+    byId(field).textContent = value == null ? '—' : compact.format(value);
+    byId(field).title = value == null ? '' : count(value);
+  }
+  byId('player-level').textContent = count(player.playerLevel);
+  byId('battlepass-level').textContent = count(player.battlePassLevel);
   byId('wave-big').textContent = count(player.wave);
   renderTeam(player.team);
   renderBag(player);
   renderUnits(player);
   renderRewards(player);
+  renderDaily(player);
   selectTab(tab);
 }
 
@@ -592,9 +699,8 @@ function route() {
   }
 }
 
-byId('tab-bag').addEventListener('click', () => selectTab('bag'));
-byId('tab-units').addEventListener('click', () => selectTab('units'));
-byId('tab-rewards').addEventListener('click', () => selectTab('rewards'));
+for (const key of detailTabs) byId('tab-' + key).addEventListener('click', () => selectTab(key));
+byId('loot-filter').addEventListener('input', renderDetail);
 byId('bag-filter').addEventListener('input', () => { const p = findPlayer(); if (p) renderBag(p); });
 byId('unit-filter').addEventListener('input', () => { const p = findPlayer(); if (p) renderUnits(p); });
 byId('nav-home').addEventListener('click', () => { location.hash = 'home'; });

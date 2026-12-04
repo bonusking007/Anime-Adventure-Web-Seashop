@@ -326,6 +326,91 @@ local function numberValue(parent, name)
     end
 end
 
+local function playerLevel(stats)
+    local xp = numberValue(stats, "player_xp")
+    if xp and xp >= 0 and xp < math.huge then
+        return math.max(0, math.floor((math.sqrt(56 * xp + 37249) - 179) / 14))
+    end
+end
+
+local function battlePassLevel(profile, definitions)
+    if type(profile) ~= "table" then return nil end
+    local passes = rawget(profile, "battlepass_data")
+    if type(passes) ~= "table" then return nil end
+    local bestTime, bestLevel
+    for id, pass in next, passes do
+        local def = definitions[id]
+        local xp = type(pass) == "table" and tonumber(rawget(pass, "xp"))
+        if xp and xp >= 0 and xp < math.huge and type(def) == "table" and type(def.tiers) == "table" then
+            local newest, level, hasTier = tonumber(def._unlock_time), 0, false
+            for key, tier in next, def.tiers do
+                if type(tier) == "table" then
+                    local unlock = tonumber(tier._unlock_time)
+                    if unlock and (not newest or unlock > newest) then newest = unlock end
+                    local index, required = tonumber(key), tonumber(tier.xp_required)
+                    if index and index >= 1 and index == math.floor(index) and required and required >= 0 then
+                        hasTier = true
+                        if required <= xp and index > level then level = index end
+                    end
+                end
+            end
+            if hasTier and newest and (not bestTime or newest > bestTime or (newest == bestTime and level > bestLevel)) then
+                bestTime, bestLevel = newest, level
+            end
+        end
+    end
+    return bestLevel
+end
+
+local function readDailyProfile(profile)
+    if type(profile) ~= "table" then return nil end
+    local quests = rawget(profile, "daily_quests")
+    local challenge = rawget(profile, "daily_challenge")
+    local snapshot = {}
+    if type(challenge) == "table" then
+        local label, completed = rawget(challenge, "name"), rawget(challenge, "completed")
+        if type(label) == "string" and label:match("%S") and type(completed) == "boolean" then
+            snapshot.challenge = {name = label:sub(1, 80), completed = completed}
+        end
+    end
+    if type(quests) == "table" then
+        local rows = {}
+        for _, quest in next, quests do
+            if type(quest) == "table" then
+                local label = rawget(quest, "name")
+                local progress, goal = rawget(quest, "progress"), rawget(quest, "goal")
+                if type(label) == "string" and label:match("%S")
+                    and type(progress) == "number" and progress >= 0 and progress <= 1e12 and progress % 1 == 0
+                    and type(goal) == "number" and goal > 0 and goal <= 1e12 and goal % 1 == 0 then
+                    local row = {name = label:sub(1, 80), progress = progress, goal = goal, claimed = rawget(quest, "claimed") == true}
+                    local rewards = rawget(quest, "rewards")
+                    if type(rewards) == "table" then
+                        row.rewards = {}
+                        for _, reward in ipairs(rewards) do
+                            if type(reward) == "table" and type(rawget(reward, "name")) == "string"
+                                and type(rawget(reward, "amount")) == "number" and reward.amount > 0 and reward.amount <= 1e12 and reward.amount % 1 == 0 then
+                                table.insert(row.rewards, {name = reward.name:sub(1, 80), amount = reward.amount})
+                                if #row.rewards == 8 then break end
+                            end
+                        end
+                    end
+                    table.insert(rows, row)
+                    if #rows == 50 then break end
+                end
+            end
+        end
+        if #rows > 0 then
+            table.sort(rows, function(a, b) return a.name < b.name end)
+            snapshot.quests = rows
+        end
+        local resetAt = rawget(quests, "reset_at")
+        if type(resetAt) == "number" and resetAt > 0 and resetAt < 1e13 then
+            snapshot.resetAt = math.floor(resetAt < 1e11 and resetAt * 1000 or resetAt)
+        end
+    end
+    if snapshot.quests or snapshot.challenge then return snapshot end
+end
+
 local function reward(entry)
     if not entry or not entry:IsA("GuiObject") or not entry.Visible then
         return
@@ -652,7 +737,7 @@ local Tabs = {
 }
 local running, enabled, busy = true, true, false
 local description, draft = "", ""
-local sessionBag, inventoryMessage
+local sessionBag, inventoryMessage, sessionBattlePass, sessionDaily
 local autoDumped = false
 local inventoryState, inventoryReason = "pending", "Waiting for first read"
 local sessionUnits, sessionTeam
@@ -861,6 +946,7 @@ local function send()
                 gameId = tostring(game.GameId), placeId = tostring(game.PlaceId),
                 gems = numberValue(stats, "gem_amount"), gold = numberValue(stats, "gold_amount"),
                 wave = numberValue(workspace, "_wave_num"),
+                playerLevel = playerLevel(stats), battlePassLevel = sessionBattlePass or false, daily = sessionDaily,
                 description = description, tracking = enabled, team = sessionTeam or readTeam(), inventory = inventory, units = units,
                 readStatus = {inventory = state, units = unitsState, reason = reason or unitsReason}
             })
@@ -951,7 +1037,7 @@ end
 Window:SelectTab(1)
 task.spawn(function()
     local nextRead = 0
-    local itemCatalog, unitCatalog, traitCatalog
+    local itemCatalog, unitCatalog, traitCatalog, passDefinitions
     local levelOf, levelNote
     local function showInventoryState(value)
         if running and not Fluent.Unloaded then inventoryMessage:SetDesc(value) end
@@ -963,6 +1049,17 @@ task.spawn(function()
             local ok, err = pcall(function()
                 local session, why = findSession()
                 if not session then error(why or "session not found", 0) end
+                local profile = rawget(session, "profile_data")
+                sessionDaily = readDailyProfile(profile)
+                if type(profile) == "table" and type(rawget(profile, "battlepass_data")) == "table" then
+                    if not passDefinitions then
+                        local definitions = loadCatalog("BattlePass", {})
+                        if next(definitions) then passDefinitions = definitions end
+                    end
+                    sessionBattlePass = passDefinitions and battlePassLevel(profile, passDefinitions)
+                else
+                    sessionBattlePass = nil
+                end
                 itemCatalog = itemCatalog or loadCatalog("Items", {})
                 unitCatalog = unitCatalog or loadCatalog("Units", {})
                 traitCatalog = traitCatalog or loadCatalog("Traits", {})
@@ -989,7 +1086,7 @@ task.spawn(function()
             if ok and running and enabled then
                 queueSend()
             elseif running and enabled then
-                sessionBag, sessionUnits, sessionTeam = nil, nil, nil
+                sessionBag, sessionUnits, sessionTeam, sessionBattlePass, sessionDaily = nil, nil, nil, nil, nil
                 inventoryState, inventoryReason = "unavailable", tostring(err):sub(1, 120)
                 unitsState, unitsReason = "unavailable", inventoryReason
                 logLine("owned data unavailable: " .. inventoryReason)
