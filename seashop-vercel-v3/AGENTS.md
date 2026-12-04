@@ -26,3 +26,5 @@ This project tracks Anime Adventures. Preserve its existing API, real account va
 - Render catalogue portraits for units and skins in an isolated ViewportFrame with neutral ambient and key lighting. Keep world-stage lighting for non-portrait effects that need it. A model containing particles must not switch a portrait to the live game scene, where ambient lighting and color grading can make it dark or purple. Re-capture old world-stage portraits before reusing them. Verify Spirit Reaper (Masked) and both Summer skins before exporting a full batch when the renderer changes.
 
 - Treat new dashboard metrics as designed cards. Give each metric a clear icon, readable value, and semantic accent color. Keep player level cyan and Battle Pass gold, and check the cards at narrow widths.
+
+- Tracker features must use real, verified game data and run with game menus closed. For Anime Adventures daily quests, use the ORIONS D71 schema at `session.profile_data.quest_handler.quests`. Display unavailable fields honestly. Keep daily quests separate from the Daily Challenge clear state and require evidence for each.

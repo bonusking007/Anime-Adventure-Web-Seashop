@@ -533,13 +533,15 @@ function renderDaily(player) {
   const current = observed => player.preview || (Number.isFinite(observed) && now - observed < 86400000);
   const questAt = daily?.questObservedAt ?? fallback;
   const challengeAt = daily?.challengeObservedAt ?? fallback;
-  const quests = current(questAt) && (!daily?.resetAt || daily.resetAt > now) ? daily?.quests : null;
-  const challenge = current(challengeAt) ? daily?.challenge : null;
+  const native = player.preview || daily?.questSource === 'profile';
+  const quests = native && current(questAt) && (!daily?.resetAt || daily.resetAt > now)
+    ? daily?.quests?.filter(quest => !quest.expiresAt || quest.expiresAt > now) : null;
+  const challenge = player.preview && current(challengeAt) ? daily?.challenge : null;
   if (unchanged('daily', [player.userId, quests, challenge, questAt, challengeAt, daily?.resetAt])) return;
   const content = byId('daily-content');
   const done = quest => quest.claimed || quest.completed || (quest.goal > 0 && quest.progress >= quest.goal);
   const complete = quests?.filter(done).length ?? 0;
-  byId('n-daily').textContent = quests?.length ? count(complete) + '/' + count(quests.length) : challenge?.completed ? '✓' : '—';
+  byId('n-daily').textContent = quests?.length ? count(complete) + '/' + count(quests.length) : Array.isArray(quests) ? '0' : challenge?.completed ? '✓' : '—';
   const summary = el('div', 'daily-summary');
   const questSummary = el('div', 'daily-overview');
   questSummary.append(el('span', 'daily-label', 'เควสรายวัน'));
@@ -553,7 +555,7 @@ function renderDaily(player) {
     if (daily.resetAt) questSummary.append(el('small', 'mut', 'รอบใหม่ ' + timestamp(daily.resetAt)));
     if (Number.isFinite(questAt)) questSummary.append(el('small', 'mut', 'อ่านล่าสุด ' + timestamp(questAt)));
   } else {
-    questSummary.append(el('p', 'mut daily-empty', 'เปิด Quests → Daily ในเกมขณะรัน Tracker'));
+    questSummary.append(el('p', 'mut daily-empty', Array.isArray(quests) ? 'เกมยังไม่มีเควสรายวันที่ใช้งานอยู่' : 'รอ Tracker อ่านเควสจากข้อมูลในเกม'));
   }
   const challengeSummary = el('div', 'daily-overview daily-challenge');
   challengeSummary.append(el('span', 'daily-label', 'Daily Challenge'));
@@ -562,15 +564,17 @@ function renderDaily(player) {
     challengeSummary.append(el('span', 'daily-headline', challenge.completed == null ? 'รอสถานะจากเกม' : challenge.completed ? '✓ ผ่านแล้ว' : 'ยังไม่ผ่าน'));
     if (Number.isFinite(challengeAt)) challengeSummary.append(el('small', 'mut', 'อ่านล่าสุด ' + timestamp(challengeAt)));
   } else {
-    challengeSummary.append(el('p', 'mut daily-empty', 'เปิดแผง Daily Challenge ในล็อบบีขณะรัน Tracker'));
+    challengeSummary.append(el('p', 'mut daily-empty', 'ยังไม่มีข้อมูลสถานะ Daily Challenge จากเกม'));
   }
   summary.append(questSummary, challengeSummary);
   const list = el('ul', 'daily-list');
   for (const quest of quests || []) {
     const row = el('li', 'daily-quest');
     row.dataset.done = String(done(quest));
-    const label = quest.claimed ? 'รับรางวัลแล้ว' : done(quest) ? 'สำเร็จ' : count(quest.progress) + ' / ' + count(quest.goal);
+    const label = quest.claimed ? 'รับรางวัลแล้ว' : done(quest) ? 'สำเร็จ'
+      : quest.goal > 0 ? count(quest.progress) + ' / ' + count(quest.goal) : 'ความคืบหน้า ' + count(quest.progress);
     row.append(el('strong', '', quest.name), el('span', 'mut', label));
+    if (quest.description) row.append(el('small', 'mut', quest.description));
     if (quest.goal > 0) {
       const progress = el('progress');
       progress.max = quest.goal;

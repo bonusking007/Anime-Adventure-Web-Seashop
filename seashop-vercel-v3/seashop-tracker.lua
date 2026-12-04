@@ -362,169 +362,80 @@ local function battlePassLevel(profile, definitions)
     return bestLevel
 end
 
-local function readDailyProfile(profile)
-    if type(profile) ~= "table" then return nil end
-    local quests = rawget(profile, "daily_quests")
-    local challenge = rawget(profile, "daily_challenge")
-    local snapshot = {}
-    if type(challenge) == "table" then
-        local label, completed = rawget(challenge, "name"), rawget(challenge, "completed")
-        if type(label) == "string" and label:match("%S") and type(completed) == "boolean" then
-            snapshot.challenge = {name = label:sub(1, 80), completed = completed}
-        end
-    end
-    if type(quests) == "table" then
-        local rows = {}
-        for _, quest in next, quests do
-            if type(quest) == "table" then
-                local label = rawget(quest, "name")
-                local progress, goal = rawget(quest, "progress"), rawget(quest, "goal")
-                if type(label) == "string" and label:match("%S")
-                    and type(progress) == "number" and progress >= 0 and progress <= 1e12 and progress % 1 == 0
-                    and type(goal) == "number" and goal > 0 and goal <= 1e12 and goal % 1 == 0 then
-                    local row = {name = label:sub(1, 80), progress = progress, goal = goal, claimed = rawget(quest, "claimed") == true}
-                    local rewards = rawget(quest, "rewards")
-                    if type(rewards) == "table" then
-                        row.rewards = {}
-                        for _, reward in ipairs(rewards) do
-                            if type(reward) == "table" and type(rawget(reward, "name")) == "string"
-                                and type(rawget(reward, "amount")) == "number" and reward.amount > 0 and reward.amount <= 1e12 and reward.amount % 1 == 0 then
-                                table.insert(row.rewards, {name = reward.name:sub(1, 80), amount = reward.amount})
-                                if #row.rewards == 8 then break end
-                            end
-                        end
-                    end
-                    table.insert(rows, row)
-                    if #rows == 50 then break end
-                end
-            end
-        end
-        if #rows > 0 then
-            table.sort(rows, function(a, b) return a.name < b.name end)
-            snapshot.quests = rows
-        end
-        local resetAt = rawget(quests, "reset_at")
-        if type(resetAt) == "number" and resetAt > 0 and resetAt < 1e13 then
-            snapshot.resetAt = math.floor(resetAt < 1e11 and resetAt * 1000 or resetAt)
-        end
-    end
-    if snapshot.quests or snapshot.challenge then return snapshot end
+local function questField(value, key)
+    if type(value) ~= "table" then return nil end
+    local ok, field = pcall(function() return value[key] end)
+    if ok then return field end
 end
 
-local function dailyText(object)
-    if not (object:IsA("TextLabel") or object:IsA("TextButton")) then return nil end
-    local value = object.ContentText or object.Text
+local function questNumber(value)
+    if type(value) == "number" and value >= 0 and value <= 1e12 then return value end
+end
+
+local function questText(value, limit)
     if type(value) ~= "string" then return nil end
-    return value:gsub("<[^>]*>", ""):match("^%s*(.-)%s*$")
-end
-
-local dailyQuestTitles = {
-    kills = true, multiplayer = true, summoning = true, story = true,
-    challenge = true, infinite = true, raids = true, raid = true,
-}
-
-local function dailyQuestName(value)
-    local family = value:lower():match("^(%a+)%s+[ivx]+$")
-    return dailyQuestTitles[family] == true or value:lower() == "free!"
-end
-
-local function dailyProgress(value)
-    local current, goal = value:lower():gsub(",", ""):match("^progress%s*:?%s*(%d+)%s*/%s*(%d+)%s*$")
-    if not current then current, goal = value:gsub(",", ""):match("^(%d+)%s*/%s*(%d+)%s*$") end
-    current, goal = tonumber(current), tonumber(goal)
-    if current and goal and goal > 0 and current <= 1e12 and goal <= 1e12 then return current, goal end
-end
-
-local function dailyPanelText(root, gui, cap)
-    local labels = {}
-    for _, object in ipairs(root:GetDescendants()) do
-        local text = dailyText(object)
-        if text and text ~= "" and shown(object, gui) then
-            table.insert(labels, text)
-            if #labels > cap then return nil end
-        end
-    end
-    return labels
-end
-
-local function readQuestCard(title, layer, gui)
-    local card = title.Parent
-    while card and card ~= layer do
-        local labels = dailyPanelText(card, gui, 18)
-        if not labels then return nil end
-        local countTitles, progress, goal = 0, nil, nil
-        local claimed, ready, rewards = false, false, {}
-        for _, value in ipairs(labels) do
-            local lower = value:lower()
-            if dailyQuestName(value) then countTitles = countTitles + 1 end
-            local current, target = dailyProgress(value)
-            if current and progress then return nil end
-            if current then progress, goal = current, target end
-            claimed = claimed or lower == "claimed" or lower == "already claimed" or lower == "reward claimed"
-            ready = ready or lower == "completed" or lower == "completed!"
-            local gems = lower:gsub(",", ""):match("^%+?%s*(%d+)%s+gems$")
-            if gems then rewards[1] = {name = "Gems", amount = tonumber(gems)} end
-        end
-        if countTitles > 1 then return nil end
-        if countTitles == 1 and (progress or claimed or ready) then
-            return {name = dailyText(title), progress = progress, goal = goal, claimed = claimed, completed = ready, rewards = rewards}
-        end
-        card = card.Parent
+    local text = value:match("^%s*(.-)%s*$")
+    if text ~= "" then
+        if #text <= limit then return text end
+        local cut = utf8.offset(text, 0, limit + 1)
+        if cut then return text:sub(1, cut - 1) end
     end
 end
 
-local function readChallengeCard(heading, layer, gui)
-    local card = heading.Parent
-    while card and card ~= layer do
-        local labels = dailyPanelText(card, gui, 18)
-        if not labels then return nil end
-        local titleCount, name, complete = 0, nil, nil
-        for _, value in ipairs(labels) do
-            local lower = value:lower()
-            if lower == "daily challenge" or lower == "challenge" or lower == "challenges" then titleCount = titleCount + 1 end
-            if lower:match("^map%s*:") or lower:match("^stage%s*:") then name = value:match(":%s*(.+)") end
-            if lower == "completed" or lower == "completed!" or lower == "cleared" or lower == "already completed" then complete = true end
-            if lower == "not completed" or lower == "not cleared" then complete = false end
-        end
-        if titleCount > 1 then return nil end
-        if titleCount == 1 and (name or complete ~= nil) then
-            return {name = name or "Daily Challenge", completed = complete}
-        end
-        card = card.Parent
-    end
-end
-
-local function readDailyGui(gui)
-    if not gui then return nil end
-    local output = {}
-    for _, layer in ipairs(gui:GetChildren()) do
-        if layer:IsA("ScreenGui") and layer.Enabled then
-            local questMenu, questTitles, seen = false, {}, {}
-            for _, object in ipairs(layer:GetDescendants()) do
-                local value = dailyText(object)
-                if value and shown(object, gui) then
-                    local lower = value:lower()
-                    questMenu = questMenu or lower == "your quests" or lower == "daily quests"
-                    if dailyQuestName(value) then table.insert(questTitles, object) end
-                    if lower == "daily challenge" and not output.challenge then
-                        output.challenge = readChallengeCard(object, layer, gui)
+local questGoalFields = {"amount", "count", "goal", "required"}
+local function readDailyProfile(profile, now)
+    local quests = questField(questField(profile, "quest_handler"), "quests")
+    if type(quests) ~= "table" then return nil end
+    local rows, unreadable, scanned = {}, false, 0
+    for _, quest in pairs(quests) do
+        scanned = scanned + 1
+        if scanned > 200 then return nil end
+        local kind = questField(quest, "quest_type")
+        if type(kind) == "string" and kind:lower() == "daily" then
+            local info = questField(quest, "quest_info")
+            local expiry = questNumber(questField(info, "expiry_time"))
+            if not expiry or expiry > now then
+                local label = questText(questField(info, "quest_name"), 80)
+                local progress = questNumber(questField(questField(quest, "quest_progress"), "amount"))
+                if label and progress then
+                    local class = questField(info, "quest_class")
+                    local goal
+                    for _, key in ipairs(questGoalFields) do
+                        local value = questNumber(questField(class, key))
+                        if value and value >= 1 then goal = math.floor(value) break end
                     end
+                    table.insert(rows, {
+                        name = label,
+                        description = questText(questField(info, "quest_desc"), 140),
+                        progress = math.floor(progress),
+                        goal = goal,
+                        expiresAt = expiry and math.floor(expiry * 1000),
+                    })
+                else
+                    unreadable = true
                 end
             end
-            if questMenu and #questTitles > 0 then
-                local quests = {}
-                for _, title in ipairs(questTitles) do
-                    local quest = readQuestCard(title, layer, gui)
-                    if quest and not seen[quest.name] then
-                        table.insert(quests, quest)
-                        seen[quest.name] = true
-                    end
-                end
-                if #quests > 0 and #quests <= 5 then output.quests = quests end
-            end
+        elseif type(kind) ~= "string" then
+            unreadable = true
         end
     end
-    if output.quests or output.challenge then return output end
+    if unreadable and #rows == 0 then return nil end
+    table.sort(rows, function(a, b)
+        local x, y = a.expiresAt or math.huge, b.expiresAt or math.huge
+        if x ~= y then return x < y end
+        return a.name < b.name
+    end)
+    local resetAt = rows[1] and rows[1].expiresAt
+    for _, row in ipairs(rows) do
+        if row.expiresAt ~= resetAt then resetAt = nil break end
+    end
+    return {
+        quests = rows,
+        resetAt = resetAt,
+        questSource = "profile",
+        questState = #rows > 0 and "ready" or "empty",
+        questObservedAt = now * 1000,
+    }
 end
 
 local function reward(entry)
@@ -854,21 +765,8 @@ local Tabs = {
 local running, enabled, busy = true, true, false
 local description, draft = "", ""
 local sessionBag, inventoryMessage, sessionBattlePass
-local sessionDaily = {}
-local dailyMessage = Tabs.Main:AddParagraph({Title = "Daily tracker", Content = "Open Quests > Daily and the Daily Challenge panel"})
-local function observeDaily(snapshot)
-    if not snapshot then return end
-    local now = DateTime.now().UnixTimestampMillis
-    if snapshot.quests then
-        sessionDaily.quests, sessionDaily.resetAt, sessionDaily.questObservedAt = snapshot.quests, snapshot.resetAt, now
-    end
-    if snapshot.challenge then
-        sessionDaily.challenge, sessionDaily.challengeObservedAt = snapshot.challenge, now
-    end
-    dailyMessage:SetDesc(string.format("Daily quests: %s | Daily Challenge: %s",
-        sessionDaily.quests and tostring(#sessionDaily.quests) .. " read" or "waiting",
-        sessionDaily.challenge and "read" or "waiting"))
-end
+local sessionDaily
+local dailyMessage = Tabs.Main:AddParagraph({Title = "Daily tracker", Content = "Waiting for quest data from the game"})
 local autoDumped = false
 local inventoryState, inventoryReason = "pending", "Waiting for first read"
 local sessionUnits, sessionTeam
@@ -1070,13 +968,9 @@ local function send()
         local units = sessionUnits
         local stats = child(Player, "_stats")
         local now = DateTime.now().UnixTimestampMillis
-        local daily = {}
-        if sessionDaily.questObservedAt and now - sessionDaily.questObservedAt < 86400000
-            and (not sessionDaily.resetAt or sessionDaily.resetAt > now) then
-            daily.quests, daily.questObservedAt, daily.resetAt = sessionDaily.quests, sessionDaily.questObservedAt, sessionDaily.resetAt
-        end
-        if sessionDaily.challengeObservedAt and now - sessionDaily.challengeObservedAt < 86400000 then
-            daily.challenge, daily.challengeObservedAt = sessionDaily.challenge, sessionDaily.challengeObservedAt
+        local daily = sessionDaily
+        if daily and (now - daily.questObservedAt >= 86400000 or (daily.resetAt and daily.resetAt <= now)) then
+            daily = nil
         end
         return SendRequest({
             Url = url, Method = "POST",
@@ -1086,7 +980,7 @@ local function send()
                 gameId = tostring(game.GameId), placeId = tostring(game.PlaceId),
                 gems = numberValue(stats, "gem_amount"), gold = numberValue(stats, "gold_amount"),
                 wave = numberValue(workspace, "_wave_num"),
-                playerLevel = playerLevel(stats), battlePassLevel = sessionBattlePass or false, daily = next(daily) and daily or nil,
+                playerLevel = playerLevel(stats), battlePassLevel = sessionBattlePass or false, daily = daily,
                 description = description, tracking = enabled, team = sessionTeam or readTeam(), inventory = inventory, units = units,
                 readStatus = {inventory = state, units = unitsState, reason = reason or unitsReason}
             })
@@ -1190,7 +1084,13 @@ task.spawn(function()
                 local session, why = findSession()
                 if not session then error(why or "session not found", 0) end
                 local profile = rawget(session, "profile_data")
-                observeDaily(readDailyProfile(profile))
+                local dailyOk, daily = pcall(readDailyProfile, profile, os.time())
+                if dailyOk and daily then
+                    sessionDaily = daily
+                    dailyMessage:SetDesc(tostring(#daily.quests) .. " daily quests read from game data")
+                else
+                    dailyMessage:SetDesc("Quest data is unavailable in the current session")
+                end
                 if type(profile) == "table" and type(rawget(profile, "battlepass_data")) == "table" then
                     if not passDefinitions then
                         local definitions = loadCatalog("BattlePass", {})
@@ -1234,15 +1134,6 @@ task.spawn(function()
             end
         end
         task.wait(1)
-    end
-end)
-task.spawn(function()
-    while running and not Fluent.Unloaded do
-        if enabled then
-            local ok, snapshot = pcall(readDailyGui, child(Player, "PlayerGui"))
-            if ok and running and not Fluent.Unloaded then observeDaily(snapshot) end
-        end
-        task.wait(3)
     end
 end)
 task.spawn(function()

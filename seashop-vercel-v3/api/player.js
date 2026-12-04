@@ -50,6 +50,7 @@ function cleanRewards(value, limit = 50) {
 
 function cleanDaily(value) {
   if (!value || typeof value !== 'object') return null;
+  const questSource = value.questSource === 'profile' ? 'profile' : null;
   const challengeName = name(value.challenge?.name).trim();
   const completed = value.challenge?.completed;
   const challenge = challengeName ? { name: challengeName, completed: typeof completed === 'boolean' ? completed : null } : null;
@@ -60,19 +61,22 @@ function cleanDaily(value) {
     const hasProgress = progress !== null && goal > 0;
     const claimed = quest?.claimed === true;
     const completed = quest?.completed === true;
-    return label && (hasProgress || claimed || completed)
-      ? [{ name: label, progress: hasProgress ? progress : null, goal: hasProgress ? goal : null, claimed, completed, rewards: cleanRewards(quest.rewards, 8) }]
+    const description = typeof quest?.description === 'string' ? quest.description.trim().slice(0, 140) : '';
+    return label && (progress !== null || claimed || completed)
+      ? [{ name: label, description, progress, goal: hasProgress ? goal : null, claimed, completed,
+        expiresAt: amount(quest.expiresAt), rewards: cleanRewards(quest.rewards, 8) }]
       : [];
   }) : null;
   const resetAt = amount(value.resetAt);
-  if (!quests?.length && !challenge) return null;
+  const empty = questSource && value.questState === 'empty' && !quests?.length;
+  if (!quests?.length && !challenge && !empty) return null;
   const observedAt = input => {
     const timestamp = amount(input);
     const now = Date.now();
     return timestamp && timestamp >= now - 7 * 86400000 && timestamp <= now + 60000 ? Math.min(timestamp, now) : null;
   };
   return {
-    challenge, quests: quests?.length ? quests : null,
+    challenge, quests: empty ? [] : quests?.length ? quests : null, questSource,
     resetAt: resetAt >= 1e12 && resetAt <= Date.now() + 7 * 86400000 ? resetAt : null,
     questObservedAt: observedAt(value.questObservedAt),
     challengeObservedAt: observedAt(value.challengeObservedAt),
@@ -85,10 +89,13 @@ function mergeDaily(incoming, prior, previousUpdate, now) {
   const oldChallenge = prior?.challengeObservedAt ?? Date.parse(previousUpdate);
   const questTime = incoming.questObservedAt ?? now;
   const challengeTime = incoming.challengeObservedAt ?? now;
-  const takeQuests = incoming.quests && (!oldQuests || questTime >= oldQuests);
+  const nativeUpgrade = incoming.questSource === 'profile' && prior?.questSource !== 'profile';
+  const legacyUpdate = incoming.questSource !== 'profile' && prior?.questSource === 'profile';
+  const takeQuests = incoming.quests && !legacyUpdate && (nativeUpgrade || !oldQuests || questTime >= oldQuests);
   const takeChallenge = incoming.challenge && (!oldChallenge || challengeTime >= oldChallenge);
   return {
     quests: takeQuests ? incoming.quests : prior?.quests ?? null,
+    questSource: takeQuests ? incoming.questSource : prior?.questSource ?? null,
     questObservedAt: takeQuests ? questTime : oldQuests || null,
     resetAt: takeQuests ? incoming.resetAt : prior?.resetAt ?? null,
     challenge: takeChallenge ? incoming.challenge : prior?.challenge ?? null,
