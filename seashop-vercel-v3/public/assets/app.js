@@ -416,6 +416,16 @@ async function loadHistory(id) {
   renderDetail();
 }
 
+const bundledStageIds = new Set(Object.values(globalThis.seashopStageImages || {}));
+function stagePictures(round) {
+  const catalog = globalThis.seashopStageImages || {};
+  const key = round.mapId || round.stage;
+  const mapped = Object.hasOwn(catalog,key) ? catalog[key] : null;
+  const ids = [...new Set([round.stageImage, mapped])].filter(id => /^[1-9][0-9]{0,15}$/.test(id || '')).map(String);
+  return [...ids.filter(id => bundledStageIds.has(id)).map(id => '/assets/stages/' + id + '.webp'),
+    ...ids.map(id => '/api/image?kind=asset&id=' + id)];
+}
+
 function renderRewards(player) {
   const state = histories.get(player.userId);
   const rounds = state?.rounds?.length ? state.rounds : player.round ? [player.round] : [];
@@ -434,11 +444,9 @@ function renderRewards(player) {
     const row = el('li', 'match-row');
     const rewards = [{name:'เพชร', key:'gems', amount:round.gems}, {name:'ทอง', key:'gold', amount:round.gold}, ...(round.items || [])].filter(r => r.amount != null);
     const art = el('div','match-art stage-art');
-    const catalog = globalThis.seashopStageImages || {};
-    const ids = [...new Set([round.stageImage, catalog[round.mapId || round.stage]])]
-      .filter(id => /^[1-9][0-9]{0,15}$/.test(id || ''));
+    const paths = stagePictures(round);
     art.append(el('span','stage-symbol','◇'));
-    if (ids.length) art.append(localPicture(ids.map(id => '/api/image?kind=asset&id=' + id),'stage-shot',''));
+    if (paths.length) art.append(localPicture(paths,'stage-shot',''));
     const body = el('div','match-body');
     const heading = el('div','match-heading');
     if (typeof round.won === 'boolean') heading.append(el('b',round.won ? 'match-win' : 'match-loss',round.won ? 'ชนะ' : 'แพ้'));
