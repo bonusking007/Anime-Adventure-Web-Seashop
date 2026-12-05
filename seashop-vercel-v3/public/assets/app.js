@@ -110,11 +110,18 @@ function localPicture(paths, className, alt = '') {
   image.src = candidates[0];
   return image;
 }
+const overviewResourceArt = {
+  gems: '/assets/artwork/items/gems.webp',
+  gold: '/assets/artwork/items/gold.webp',
+  wave: '/assets/ui/wave.svg',
+};
 function statChip(key, value, label) {
   const chip = el('span', 'stat-chip stat-' + key);
-  const path = key === 'wave' ? '/assets/ui/wave.svg' : gameImage('items', key);
-  if (path) chip.append(localPicture(path, 'stat-chip-icon'));
-  chip.append(el('span', 'stat-chip-label', label), el('b', '', value == null ? '—' : compact.format(value)));
+  chip.append(
+    localPicture(overviewResourceArt[key], 'stat-chip-icon'),
+    el('span', 'stat-chip-label', label),
+    el('b', '', value == null ? '—' : compact.format(value)),
+  );
   if (value != null) chip.title = label + ' · ' + count(value);
   return chip;
 }
@@ -304,25 +311,34 @@ function render() {
   const cards = filtered.map(player => {
     const card = el('article', 'aa-account');
     card.dataset.userId = player.userId;
-    card.dataset.live = String(active(player));
-    card.append(
-      avatar(player.userId, 'aa-initial', ['avatar']),
-      el('strong', '', displayName(player)),
-      el('span', 'card-badge', onlineLabel(player)),
-      el('span', 'custom-description', player.description || 'ยังไม่ได้ตั้งสถานะ'),
-      (() => { const stats = el('div', 'aa-stats'); stats.append(statChip('gems', player.gems, 'เพชร'), statChip('gold', player.gold, 'ทอง'), statChip('wave', player.wave, 'เวฟ')); return stats; })(),
-    );
+    const state = active(player) ? 'online' : player.tracking === false ? 'paused' : 'offline';
+    card.dataset.state = state;
+    const header = el('div', 'account-header');
+    const avatarFrame = el('span', 'account-avatar');
+    avatarFrame.append(avatar(player.userId, 'aa-initial', ['avatar']));
+    const name = el('h2', 'account-name', displayName(player));
+    const badge = el('span', 'card-badge', onlineLabel(player));
+    header.append(avatarFrame, name, badge);
+
+    const stats = el('div', 'aa-stats');
+    stats.append(statChip('gems', player.gems, 'เพชร'), statChip('gold', player.gold, 'ทอง'), statChip('wave', player.wave, 'เวฟ'));
     const button = el('button', 'card-action', 'ดูรายละเอียด');
     button.type = 'button';
     button.dataset.userId = player.userId;
     button.setAttribute('aria-label', 'ดูไอเทมของ ' + displayName(player));
     button.addEventListener('click', () => openPlayer(player.userId));
-    card.append(el('small', 'mut', 'รายงานล่าสุด ' + relative(player.updatedAt)), button);
+    const lastReport = el('small', 'account-report', 'รายงานล่าสุด ' + relative(player.updatedAt));
+    if (Number.isFinite(Date.parse(player.updatedAt))) lastReport.title = timestamp(player.updatedAt);
+    const footer = el('div', 'account-footer');
+    footer.append(lastReport, button);
+
+    card.append(header, el('p', 'custom-description', player.description || 'ยังไม่ได้ตั้งสถานะ'), stats, footer);
     return card;
   });
   byId('cards').replaceChildren(...cards);
   if (focusedId) cards.find(card => card.dataset.userId === focusedId)?.querySelector('button')?.focus();
-  byId('empty').hidden = filtered.length > 0;
+  byId('cards').hidden = filtered.length === 0;
+  byId('empty-wrap').hidden = filtered.length > 0;
   byId('empty').textContent = players.length ? 'ไม่พบบัญชีที่ตรงกับตัวกรอง' : 'ยังไม่มีบัญชีส่งข้อมูลจาก Tracker';
   byId('open-preview').hidden = players.length > 0;
   renderDetail();
